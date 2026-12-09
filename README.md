@@ -1,4 +1,6 @@
-# Academic Research Skills for Claude Code
+# Academic Research Skills for Agentic AI
+
+**Academic Research Skills for Agentic AI: research → write → review → revise → finalize**
 
 [![Version](https://img.shields.io/badge/version-v3.24.5-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.24.5)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
@@ -6,6 +8,8 @@
 [![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
 
 > **Fork Notice:** Maintained at [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) (forked from [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills), CC BY-NC 4.0) with planned extensions for Scopus, Web of Science, ERIC, IEEE, PubMed, and more. Support this fork via [Saweria](https://saweria.co/vnot01).
+
+**Keywords:** `academic-research`, `agentic-ai`, `literature-review`, `systematic-review`, `peer-review`, `scopus`, `web-of-science`, `pubmed`, `ieee`, `eric`, `scholarly-publishing`
 
 [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md)
 

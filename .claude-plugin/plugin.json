@@ -21,10 +21,16 @@
     "research",
     "writing",
     "review",
+    "agentic-ai",
     "academic-deep-research",
     "literature-review",
     "systematic-review",
     "peer-review",
-    "scholarly-publishing"
+    "scholarly-publishing",
+    "scopus",
+    "web-of-science",
+    "pubmed",
+    "ieee",
+    "eric"
   ]
 }
