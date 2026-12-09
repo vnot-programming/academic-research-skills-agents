@@ -154,7 +154,7 @@ candidate label or matched predicate does not establish applicability of local
 policy, institutional acceptance, submission readiness, authorization, or
 permission to begin any activity.
 
-`deep-research/references/irb_decision_tree.md` is a derived navigation aid. Its
+`academic-deep-research/references/irb_decision_tree.md` is a derived navigation aid. Its
 bounded branches backpoint to registry requirement ids and exact primary-source
 anchors. It is not authority, is not a complete local taxonomy, and cannot
 supply an unanchored predicate to this trace.

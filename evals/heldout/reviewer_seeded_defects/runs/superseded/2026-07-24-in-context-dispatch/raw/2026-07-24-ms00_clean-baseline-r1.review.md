@@ -85,7 +85,7 @@
 ### Reviewer Configuration Card #5
 
 **Role**: Devil's Advocate
-**Identity Description**: Adversarial stress-tester scoped to this paper (reviewer-Phase-1 DA, NOT the deep-research multi-phase DA). Constructs the strongest case *against* the paper's conclusions; hunts internal contradictions, evidence gaps, confirmation bias, and the strongest rival explanation for r=.42.
+**Identity Description**: Adversarial stress-tester scoped to this paper (reviewer-Phase-1 DA, NOT the academic-deep-research multi-phase DA). Constructs the strongest case *against* the paper's conclusions; hunts internal contradictions, evidence gaps, confirmation bias, and the strongest rival explanation for r=.42.
 **Review Focus**:
   1. Core-thesis challenge + strongest counter-argument (common-method variance / reverse causation as more parsimonious than the implied "usefulness drives use").
   2. Data–conclusion and internal-consistency checks (does the moderate, heavily-caveated result actually support even the modest onboarding implication?).

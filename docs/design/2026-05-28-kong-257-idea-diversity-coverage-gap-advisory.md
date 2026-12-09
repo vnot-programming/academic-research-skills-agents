@@ -17,7 +17,7 @@ Both signals are advisory. Neither should generate ideas, rank the user's idea, 
 
 The two Socratic mentor agent copies now carry `## Wording-Pattern Advisory (Kong #257)`:
 
-- `deep-research/agents/socratic_mentor_agent.md`
+- `academic-deep-research/agents/socratic_mentor_agent.md`
 - `academic-paper/agents/socratic_mentor_agent.md`
 
 The section defines 20 surface-pattern families (`WP01`-`WP20`) and the `WORDING_PATTERN_ADVISORY` output tag.
@@ -33,7 +33,7 @@ Important boundary:
 
 The lit-review agents now carry `## Distributional Skew Advisory (Kong #257)` or the equivalent Step 4.6 section:
 
-- `deep-research/agents/bibliography_agent.md`
+- `academic-deep-research/agents/bibliography_agent.md`
 - `academic-paper/agents/literature_strategist_agent.md`
 
 The pass runs after retrieval/screening/deduplication and before final report emission. It extends the existing `uncovered_topics` / search-fills-gap machinery with four dimensions:
@@ -85,7 +85,7 @@ The checker is intentionally lexical and conservative. It exists to prevent over
 
 ## Example
 
-`deep-research/examples/idea_diversity_coverage_gap_advisory.md` shows both advisory surfaces:
+`academic-deep-research/examples/idea_diversity_coverage_gap_advisory.md` shows both advisory surfaces:
 
 - `WORDING_PATTERN_ADVISORY` on an "impact of X on Y" RQ shell
 - `DISTRIBUTIONAL_SKEW_ADVISORY` on a lit-review corpus concentrated in post-2023 NLP venues

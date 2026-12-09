@@ -2,7 +2,7 @@
 
 **Spec:** v3.6.7 §7.2 — audit prompt template for downstream-agent deliverable cross-model audit.
 
-**Audience:** ARS pipeline orchestrator (academic-pipeline, deep-research, academic-paper) producing codex audit prompts for Phase 2 / Phase 3 deliverables. Human authors running ad-hoc cross-model review on a deliverable bundle.
+**Audience:** ARS pipeline orchestrator (academic-pipeline, academic-deep-research, academic-paper) producing codex audit prompts for Phase 2 / Phase 3 deliverables. Human authors running ad-hoc cross-model review on a deliverable bundle.
 
 **Why this template exists:** Live ARS pipeline runs surfaced 17 downstream-agent hallucination/drift patterns (spec §3) that single-file or single-dimension audit could not catch. The patterns interact across files (synthesis_agent's effect-inventory drift surfaces only when comparing two narrative sections; report_compiler_agent's compression overclaim surfaces only when comparing abstract against body). A multi-file audit prompt with explicit dimensions makes the cross-file checks first-class. Spec §4.1 (Lesson D1) records the empirical observation that multi-file parallel audit catches more findings per round than sequential single-file audit at comparable token cost.
 
@@ -226,7 +226,7 @@ Primary deliverables (audit target):
 
 Supporting context (do not audit; reference only):
 - shared/contracts/passport/literature_corpus_entry.schema.json
-- deep-research/agents/synthesis_agent.md (the agent prompt — for understanding patterns, not for audit)
+- academic-deep-research/agents/synthesis_agent.md (the agent prompt — for understanding patterns, not for audit)
 - chapter4_bibliography.json (bibliography_agent output, V2_CLEAN — verified upstream)
 
 Out-of-scope (do not read):

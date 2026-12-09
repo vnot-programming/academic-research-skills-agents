@@ -54,7 +54,7 @@ INTEGRITY_PROTOCOL = Path("academic-pipeline/references/integrity_review_protoco
 CORPUS_CONSUMER_PROTOCOL = Path(
     "academic-pipeline/references/literature_corpus_consumers.md"
 )
-BIBLIOGRAPHY_AGENT = Path("deep-research/agents/bibliography_agent.md")
+BIBLIOGRAPHY_AGENT = Path("academic-deep-research/agents/bibliography_agent.md")
 PIPELINE_SKILL = Path("academic-pipeline/SKILL.md")
 PIPELINE_ORCHESTRATOR = Path(
     "academic-pipeline/agents/pipeline_orchestrator_agent.md"

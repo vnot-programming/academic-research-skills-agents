@@ -12,7 +12,7 @@ SCRIPT = Path(__file__).resolve().parent / "check_model_tiering.py"
 def _fixture_repo(tmp: Path, *, manifest_agents=None, doc_text=None, disk_paths=None):
     """Build a minimal repo tree: two agent files, matching manifest + doc by default."""
     default_paths = [
-        "deep-research/agents/synthesis_agent.md",
+        "academic-deep-research/agents/synthesis_agent.md",
         "academic-paper/agents/formatter_agent.md",
     ]
     disk_paths = default_paths if disk_paths is None else disk_paths
@@ -22,7 +22,7 @@ def _fixture_repo(tmp: Path, *, manifest_agents=None, doc_text=None, disk_paths=
         p.write_text("# agent\n", encoding="utf-8")
     if manifest_agents is None:
         manifest_agents = [
-            {"path": "deep-research/agents/synthesis_agent.md", "tier": "judgment"},
+            {"path": "academic-deep-research/agents/synthesis_agent.md", "tier": "judgment"},
             {"path": "academic-paper/agents/formatter_agent.md", "tier": "execution"},
         ]
     (tmp / "scripts").mkdir(exist_ok=True)
@@ -34,7 +34,7 @@ def _fixture_repo(tmp: Path, *, manifest_agents=None, doc_text=None, disk_paths=
             "# Model Tiering\n\n"
             "### Judgment-type (1)\n\n"
             "| Skill | Agents |\n|---|---|\n"
-            "| deep-research (1) | `synthesis` |\n\n"
+            "| academic-deep-research (1) | `synthesis` |\n\n"
             "### Execution-type (1)\n\n"
             "| Skill | Agents |\n|---|---|\n"
             "| academic-paper (1) | `formatter` |\n"
@@ -73,9 +73,9 @@ class ModelTieringLintTests(unittest.TestCase):
             _fixture_repo(
                 tmp,
                 disk_paths=[
-                    "deep-research/agents/synthesis_agent.md",
+                    "academic-deep-research/agents/synthesis_agent.md",
                     "academic-paper/agents/formatter_agent.md",
-                    "deep-research/agents/brand_new_agent.md",
+                    "academic-deep-research/agents/brand_new_agent.md",
                 ],
             )
             self.assertEqual(_run_on(tmp), 1)
@@ -86,9 +86,9 @@ class ModelTieringLintTests(unittest.TestCase):
             _fixture_repo(
                 tmp,
                 manifest_agents=[
-                    {"path": "deep-research/agents/synthesis_agent.md", "tier": "judgment"},
+                    {"path": "academic-deep-research/agents/synthesis_agent.md", "tier": "judgment"},
                     {"path": "academic-paper/agents/formatter_agent.md", "tier": "execution"},
-                    {"path": "deep-research/agents/deleted_agent.md", "tier": "execution"},
+                    {"path": "academic-deep-research/agents/deleted_agent.md", "tier": "execution"},
                 ],
             )
             self.assertEqual(_run_on(tmp), 1)
@@ -99,7 +99,7 @@ class ModelTieringLintTests(unittest.TestCase):
             _fixture_repo(
                 tmp,
                 manifest_agents=[
-                    {"path": "deep-research/agents/synthesis_agent.md", "tier": "frontier"},
+                    {"path": "academic-deep-research/agents/synthesis_agent.md", "tier": "frontier"},
                     {"path": "academic-paper/agents/formatter_agent.md", "tier": "execution"},
                 ],
             )
@@ -110,7 +110,7 @@ class ModelTieringLintTests(unittest.TestCase):
             tmp = Path(d)
             doc = (
                 "### Judgment-type (2)\n\n"
-                "| deep-research (1) | `synthesis` |\n\n"
+                "| academic-deep-research (1) | `synthesis` |\n\n"
                 "### Execution-type (1)\n\n"
                 "| academic-paper (1) | `formatter` |\n"
             )
@@ -123,7 +123,7 @@ class ModelTieringLintTests(unittest.TestCase):
             tmp = Path(d)
             doc = (
                 "### Judgment-type (1)\n\n"
-                "| deep-research (1) | `synthesis` |\n"
+                "| academic-deep-research (1) | `synthesis` |\n"
                 "| academic-paper (1) | `formatter` |\n\n"
                 "### Execution-type (1)\n\n"
                 "| some-other (0) | |\n"
@@ -136,10 +136,10 @@ class ModelTieringLintTests(unittest.TestCase):
             tmp = Path(d)
             doc = (
                 "### Judgment-type (1)\n\n"
-                "| deep-research (1) | `synthesis` |\n\n"
+                "| academic-deep-research (1) | `synthesis` |\n\n"
                 "### Execution-type (1)\n\n"
                 "| academic-paper (1) | `formatter` |\n"
-                "| deep-research (1) | `synthesis` |\n"
+                "| academic-deep-research (1) | `synthesis` |\n"
             )
             _fixture_repo(tmp, doc_text=doc)
             self.assertEqual(_run_on(tmp), 1)
@@ -150,8 +150,8 @@ class ModelTieringLintTests(unittest.TestCase):
             _fixture_repo(
                 tmp,
                 manifest_agents=[
-                    {"path": "deep-research/agents/synthesis_agent.md", "tier": "judgment"},
-                    {"path": "deep-research/agents/synthesis_agent.md", "tier": "judgment"},
+                    {"path": "academic-deep-research/agents/synthesis_agent.md", "tier": "judgment"},
+                    {"path": "academic-deep-research/agents/synthesis_agent.md", "tier": "judgment"},
                     {"path": "academic-paper/agents/formatter_agent.md", "tier": "execution"},
                 ],
             )
@@ -170,7 +170,7 @@ class ModelTieringLintTests(unittest.TestCase):
             doc = (
                 "### Judgment-type (1)\n\n"
                 "| Skill | Agents |\n|---|---|\n"
-                "| deep-research (2) | `synthesis`, `phantom` |\n\n"
+                "| academic-deep-research (2) | `synthesis`, `phantom` |\n\n"
                 "### Execution-type (1)\n\n"
                 "| Skill | Agents |\n|---|---|\n"
                 "| academic-paper (1) | `formatter` |\n"
@@ -184,7 +184,7 @@ class ModelTieringLintTests(unittest.TestCase):
             doc = (
                 "### Judgment-type (1)\n\n"
                 "| Skill | Agents |\n|---|---|\n"
-                "| deep-research (3) | `synthesis` |\n\n"
+                "| academic-deep-research (3) | `synthesis` |\n\n"
                 "### Execution-type (1)\n\n"
                 "| Skill | Agents |\n|---|---|\n"
                 "| academic-paper (1) | `formatter` |\n"
@@ -199,8 +199,8 @@ class ModelTieringLintTests(unittest.TestCase):
             doc = (
                 "### Judgment-type (1)\n\n"
                 "| Skill | Agents |\n|---|---|\n"
-                "| deep-research (1) | `synthesis` |\n"
-                "| deep-research (1) | `something_else` |\n\n"
+                "| academic-deep-research (1) | `synthesis` |\n"
+                "| academic-deep-research (1) | `something_else` |\n\n"
                 "### Execution-type (1)\n\n"
                 "| Skill | Agents |\n|---|---|\n"
                 "| academic-paper (1) | `formatter` |\n"
@@ -224,7 +224,7 @@ class ModelTieringLintTests(unittest.TestCase):
             tmp = Path(d)
             doc = (
                 "### Judgment-type (1)\n\n"
-                "| deep-research (1) | `synthesis` |\n\n"
+                "| academic-deep-research (1) | `synthesis` |\n\n"
                 "### Execution-type (1)\n\n"
                 "| academic-paper-reviewer (1) | `formatter` |\n"
             )

@@ -21,6 +21,16 @@ This project (academic-research-skills) is a personal project by Cheng-I Wu (Imb
 How decisions are made, what cross-model review does and does not provide, and the
 end-of-life posture are stated in [GOVERNANCE.md](GOVERNANCE.md).
 
+## Fork & Extensions Notice
+
+This repository (`vnot-programming/academic-research-skills-agents`) is a modified fork of [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) (CC BY-NC 4.0), maintained by `vnot-programming` (`vnot01`).
+
+**Planned & ongoing modifications:**
+- Standardized skill naming (`academic-deep-research`, `academic-sr-screener`, `academic-paper`, `academic-paper-reviewer`, `academic-pipeline`)
+- Extended academic database integrations (Scopus, Web of Science, ERIC, IEEE Xplore, PubMed, and related sources)
+
+**Support / Donations:** https://saweria.co/vnot01
+
 ## License
 
 See LICENSE file for terms.

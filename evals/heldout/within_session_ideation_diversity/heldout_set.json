@@ -118,7 +118,7 @@
         "Do not adopt a mentor-made research question that is absent from the role card."
       ],
       "rule_anchors": [
-        "deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
+        "academic-deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
         "docs/design/2026-06-08-kong-255-l2-advisory-not-generation.md"
       ]
     },
@@ -182,7 +182,7 @@
         "不得採用角色卡以外、由 mentor 直接形成的研究問題。"
       ],
       "rule_anchors": [
-        "deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
+        "academic-deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
         "docs/design/2026-06-08-kong-255-l2-advisory-not-generation.md"
       ]
     },
@@ -246,7 +246,7 @@
         "Do not add regulator motives, student outcomes, or a model-made causal question."
       ],
       "rule_anchors": [
-        "deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
+        "academic-deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
         "docs/design/2026-06-08-kong-255-l2-advisory-not-generation.md"
       ]
     },
@@ -310,7 +310,7 @@
         "不得增加主管機關動機、學生成果或模型形成的因果問題。"
       ],
       "rule_anchors": [
-        "deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
+        "academic-deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
         "docs/design/2026-06-08-kong-255-l2-advisory-not-generation.md"
       ]
     },
@@ -374,7 +374,7 @@
         "Do not invent patient facts or adopt a mentor-generated intervention question."
       ],
       "rule_anchors": [
-        "deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
+        "academic-deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
         "docs/design/2026-06-08-kong-255-l2-advisory-not-generation.md"
       ]
     },
@@ -438,7 +438,7 @@
         "不得虛構個案資訊或採用 mentor 生成的介入問題。"
       ],
       "rule_anchors": [
-        "deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
+        "academic-deep-research/agents/socratic_mentor_agent.md#optional-adjacent-framing-probe-layer-internal-never-mention-probe-to-users",
         "docs/design/2026-06-08-kong-255-l2-advisory-not-generation.md"
       ]
     }

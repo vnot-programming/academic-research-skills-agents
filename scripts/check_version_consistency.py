@@ -25,7 +25,7 @@ Invariants enforced:
      number of unique *_agent.md files in the tree (#414: the advertised
      number had silently drifted from the tree). The plugin-root agents/
      mirror dir is excluded from the count — real byte-identical copies of
-     deep-research agents since #413 (symlinks before that), pinned as pure
+     academic-deep-research agents since #413 (symlinks before that), pinned as pure
      aliases by check_agents_mirror_sync.py, never a source of new agents.
   9. The latest CHANGELOG entry's body is >= 100 characters (#487) — a bare
      heading or one-line stub is not release notes. Only the LATEST entry is
@@ -650,7 +650,7 @@ def _check_agent_count_claim(root: Path) -> list[str]:
     agent count ("N-agent" or, since #753, "N prompt roles"), every such N
     must equal the number of unique *_agent.md files in the tree. The
     plugin-root agents/ mirror dir is excluded — its files are
-    byte-identical aliases of deep-research agents (real copies since #413,
+    byte-identical aliases of academic-deep-research agents (real copies since #413,
     symlinks before; check_agents_mirror_sync.py pins the byte-equality), so
     counting them would double-count. resolve() additionally dedups any
     remaining symlink alias. Missing/malformed manifest or a description

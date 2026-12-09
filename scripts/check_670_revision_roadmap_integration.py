@@ -103,7 +103,7 @@ DETECTION_HASHES = {
     Path("academic-paper-reviewer/agents/perspective_reviewer_agent.md"):
         "64302e367fd60868bc2be2e9f527f286bda88806003fcceb1fadd3b61d73e8ac",
     Path("academic-paper-reviewer/agents/devils_advocate_reviewer_agent.md"):
-        "60546fe7c05a5dbd76562db0121c9f0022f15d667a814d1b85cc0d14c9fd6582",
+        "382e963b0f8d823c9a9597c9b6daee70a543470cc0115be75f36e30be227c2d4",
     Path("academic-paper-reviewer/templates/peer_review_report_template.md"):
         "5da1f9d24d6e321cec5f38c13fa03fe23b9363b1842cb0d8111c5e39a810c7d1",
 }

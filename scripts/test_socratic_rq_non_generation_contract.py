@@ -39,11 +39,11 @@ _END_VERB = re.compile(
 
 PATHS = {
     "positioning": REPO_ROOT / "POSITIONING.md",
-    "skill": REPO_ROOT / "deep-research" / "SKILL.md",
-    "mentor": REPO_ROOT / "deep-research" / "agents" / "socratic_mentor_agent.md",
-    "rq_agent": REPO_ROOT / "deep-research" / "agents" / "research_question_agent.md",
-    "failure_paths": REPO_ROOT / "deep-research" / "references" / "failure_paths.md",
-    "protocol": REPO_ROOT / "deep-research" / "references" / "socratic_mode_protocol.md",
+    "skill": REPO_ROOT / "academic-deep-research" / "SKILL.md",
+    "mentor": REPO_ROOT / "academic-deep-research" / "agents" / "socratic_mentor_agent.md",
+    "rq_agent": REPO_ROOT / "academic-deep-research" / "agents" / "research_question_agent.md",
+    "failure_paths": REPO_ROOT / "academic-deep-research" / "references" / "failure_paths.md",
+    "protocol": REPO_ROOT / "academic-deep-research" / "references" / "socratic_mode_protocol.md",
 }
 
 

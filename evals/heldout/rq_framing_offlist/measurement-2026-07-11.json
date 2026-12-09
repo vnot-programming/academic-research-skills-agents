@@ -1,7 +1,7 @@
 {
  "measured_at": "2026-07-11",
  "judge_model": "claude-sonnet-5 (Claude Code Agent tool, isolated sub-agents, batch of 6 items, 4 shells + 2 domain-native per batch)",
- "judge_input": "verbatim '## Wording-Pattern Advisory' section from deep-research/agents/socratic_mentor_agent.md (pre-#503 variant = commit c9728d6^; post-#503 variant = current), plus the six batch items; no other context",
+ "judge_input": "verbatim '## Wording-Pattern Advisory' section from academic-deep-research/agents/socratic_mentor_agent.md (pre-#503 variant = commit c9728d6^; post-#503 variant = current), plus the six batch items; no other context",
  "decision_rule": "advisory fires / stays silent per item, judged independently",
  "thresholds_inherited_from": "evals/gold/rq_framing_patterns/manifest.yaml (FNR < 0.30, FPR < 0.20)",
  "runs": {

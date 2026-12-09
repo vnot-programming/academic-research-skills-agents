@@ -51,12 +51,12 @@ PROTOCOL = Path(
 CONTRACT_README = Path("shared/contracts/README.md")
 EVIDENCE_PROTOCOL = Path("shared/references/evidence_row_protocol.md")
 CLAIM_LADDER = Path("shared/references/claim_strength_ladder.md")
-PREREG_GUIDE = Path("deep-research/references/preregistration_guide.md")
+PREREG_GUIDE = Path("academic-deep-research/references/preregistration_guide.md")
 HANDOFF_SCHEMAS = Path("shared/handoff_schemas.md")
-DEEP_SKILL = Path("deep-research/SKILL.md")
-ARCHITECT = Path("deep-research/agents/research_architect_agent.md")
+DEEP_SKILL = Path("academic-deep-research/SKILL.md")
+ARCHITECT = Path("academic-deep-research/agents/research_architect_agent.md")
 ARCHITECT_MIRROR = Path("agents/research_architect_agent.md")
-HANDOFF_EXAMPLE = Path("deep-research/examples/handoff_to_paper.md")
+HANDOFF_EXAMPLE = Path("academic-deep-research/examples/handoff_to_paper.md")
 PAPER_SKILL = Path("academic-paper/SKILL.md")
 INTAKE_AGENT = Path("academic-paper/agents/intake_agent.md")
 PIPELINE_SKILL = Path("academic-pipeline/SKILL.md")
@@ -88,7 +88,7 @@ LEGACY_HASHES = {
         "d6c4fd060812dc2a2b2dd73b6d9e77e366fcc0803486d5f38b4def6893d70cec",
     Path("shared/contracts/revision/claim_surface_manifest.schema.json"):
         "85460c1c195c890eb505c95e2767f72461c4a1f631203b7b26decb7a841afb1d",
-    Path("deep-research/templates/preregistration_template.md"):
+    Path("academic-deep-research/templates/preregistration_template.md"):
         "40054e26c527ff3dd237a5eef3fee60b821cf8549e210d48a057005333c8e0d2",
 }
 
@@ -824,7 +824,7 @@ def _runtime_errors(root: Path) -> list[str]:
     for name, expected in expected_constants.items():
         if constants.get(name) != expected:
             errors.append(f"runtime constant {name} drifted")
-    if constants.get("TEMPLATE_SHA256") != LEGACY_HASHES[Path("deep-research/templates/preregistration_template.md")]:
+    if constants.get("TEMPLATE_SHA256") != LEGACY_HASHES[Path("academic-deep-research/templates/preregistration_template.md")]:
         errors.append("runtime frozen preregistration-template digest drifted")
     runtime_findings = constants.get("FINDING_TYPES")
     if runtime_findings != {key: frozenset(value) for key, value in FINDING_TYPES.items()}:

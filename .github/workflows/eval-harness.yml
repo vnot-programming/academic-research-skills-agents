@@ -20,9 +20,9 @@ on:
       - "scripts/check_silent_upgrade.py"
       - "shared/references/epistemic_status_vocabulary.md"
       # writer prompts governing prose register -> status_classification + summarization_adequacy
-      - "deep-research/agents/synthesis_agent.md"
+      - "academic-deep-research/agents/synthesis_agent.md"
       - "academic-paper/agents/draft_writer_agent.md"
-      - "deep-research/agents/report_compiler_agent.md"
+      - "academic-deep-research/agents/report_compiler_agent.md"
       # rq_framing_patterns scoring runner -> the harness dispatches to it, so
       # changes there must re-run the eval harness (else RQ scoring can drift
       # without the gate noticing).
@@ -46,9 +46,9 @@ on:
       - "scripts/epistemic_status_extractor.py"
       - "scripts/check_silent_upgrade.py"
       - "shared/references/epistemic_status_vocabulary.md"
-      - "deep-research/agents/synthesis_agent.md"
+      - "academic-deep-research/agents/synthesis_agent.md"
       - "academic-paper/agents/draft_writer_agent.md"
-      - "deep-research/agents/report_compiler_agent.md"
+      - "academic-deep-research/agents/report_compiler_agent.md"
       - "scripts/check_rq_framing_patterns.py"
       - "evals/gold/**"
       - "scripts/run_evals.py"

@@ -156,7 +156,7 @@ ARS Stage 2 WRITE     →  write paper with verified experiment results
 
 **Declaração de entrada na Etapa 1 (#260, #925)**: no checkpoint depois da Etapa 1, ou na entrada, quando uma execução começa depois da Etapa 1, o ARS pergunta se o artigo relata experimentos ou análises de dados que você mesmo executou e registra sua resposta, com as suas palavras, em um `experiment_intake_declaration` fail-closed no Material Passport. O ARS não deduz a resposta a partir do manuscrito. Se você executou experimentos externamente, o pesquisador registra uma entrada `experiment_provenance[]` por experimento (`experiment_id`, `repro_lock` aninhado, `planned_vs_executed[]`, `negative_results[]`, `known_limitations[]`) e a declaração fica como `experiments_declared`; caso contrário, fica como `no_experiments_declared`. A declaração é **obrigatória em todo passport posterior a #260** — uma execução que não envolve experimentos também declara `no_experiments_declared`, de modo que o gate de integridade nunca pode ser contornado em silêncio por um bloco de procedência esquecido. Os `experiment_id`s ficam congelados nesse ponto de entrada, que se fecha antes de o primeiro agente de escrita da Etapa 2 ser acionado (ou antes do primeiro gate de integridade, quando não há Etapa 2 pela frente); assim, você pode pausar depois da Etapa 1, executar os experimentos e registrá-los quando voltar. Mais tarde, os agentes de escrita fazem referência a eles por meio de `planned_experiment_ids[]`.
 
-**Complemento do lado do ensino**: [Teaching Skills](https://github.com/YujxZJCN/teaching-skills) aplica a arquitetura do ARS (conjuntos de skills, contratos compartilhados, gates por etapa, um Course Passport) ao lado docente da vida acadêmica — planejamento de curso → aulas → avaliação → execução → reflexão; seu modo `sotl` encaminha projetos de investigação em sala de aula para o deep-research / academic-paper do ARS na fase de publicação.
+**Complemento do lado do ensino**: [Teaching Skills](https://github.com/YujxZJCN/teaching-skills) aplica a arquitetura do ARS (conjuntos de skills, contratos compartilhados, gates por etapa, um Course Passport) ao lado docente da vida acadêmica — planejamento de curso → aulas → avaliação → execução → reflexão; seu modo `sotl` encaminha projetos de investigação em sala de aula para o academic-deep-research / academic-paper do ARS na fase de publicação.
 
 ---
 
@@ -252,7 +252,7 @@ You: "status"
 - **Inglês** — padrão quando o usuário escreve em inglês
 - Resumos bilíngues (chinês + inglês) para artigos acadêmicos
 
-> **Usa outro idioma?** O modo Socratic (deep-research) e o modo Plan (academic-paper) usam **ativação por intenção**: eles detectam o significado do seu pedido, não palavras-chave específicas. Por isso funcionam em **qualquer idioma** sem modificações.
+> **Usa outro idioma?** O modo Socratic (academic-deep-research) e o modo Plan (academic-paper) usam **ativação por intenção**: eles detectam o significado do seu pedido, não palavras-chave específicas. Por isso funcionam em **qualquer idioma** sem modificações.
 >
 > No entanto, a seção geral `Trigger Keywords` (que determina se a skill é ativada ou não) ainda lista palavras-chave em inglês e em chinês tradicional. Se a skill não estiver sendo ativada de forma confiável no seu idioma, você pode acrescentar palavras-chave do seu idioma à seção `### Trigger Keywords` de cada arquivo `SKILL.md` para aumentar a confiança da correspondência.
 
@@ -297,7 +297,7 @@ Orquestrador de 10 etapas com verificação de integridade, revisão em duas fas
 
 ### SR-Screener (v1.0.0)
 
-Triagem de estudos com 4 agentes entre o `deep-research` (pergunta, protocolo, busca) e o `academic-paper` (redação da revisão). Modos: protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report. Dois subagentes revisores cegos (apenas Read e Grep) avaliam cada registro com base no protocolo confirmado pelo usuário, um terceiro revisor resolve os conflitos entre avançar e excluir, e scripts em Python que usam só a biblioteca padrão leem exportações RIS / PubMed .nbib / Web of Science / CSV, removem duplicatas, dividem em lotes, combinam e geram o registro da triagem, os grupos RIS, as contagens PRISMA 2020, um rascunho da seção de métodos com campos `[TO COMPLETE]` e um arquivo `literature_corpus[]`. Regras que os agentes seguem (não garantias em tempo de execução): nenhum registro é triado antes de o usuário confirmar o protocolo, nenhuma chamada com falha vira uma "exclusão" padrão, e a equipe de revisão verifica as decisões antes que os números sejam relatados. Veja [`sr-screener/SKILL.md`](sr-screener/SKILL.md).
+Triagem de estudos com 4 agentes entre o `academic-deep-research` (pergunta, protocolo, busca) e o `academic-paper` (redação da revisão). Modos: protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report. Dois subagentes revisores cegos (apenas Read e Grep) avaliam cada registro com base no protocolo confirmado pelo usuário, um terceiro revisor resolve os conflitos entre avançar e excluir, e scripts em Python que usam só a biblioteca padrão leem exportações RIS / PubMed .nbib / Web of Science / CSV, removem duplicatas, dividem em lotes, combinam e geram o registro da triagem, os grupos RIS, as contagens PRISMA 2020, um rascunho da seção de métodos com campos `[TO COMPLETE]` e um arquivo `literature_corpus[]`. Regras que os agentes seguem (não garantias em tempo de execução): nenhum registro é triado antes de o usuário confirmar o protocolo, nenhuma chamada com falha vira uma "exclusão" padrão, e a equipe de revisão verifica as decisões antes que os números sejam relatados. Veja [`academic-sr-screener/SKILL.md`](academic-sr-screener/SKILL.md).
 
 ---
 
@@ -315,19 +315,19 @@ Enquanto usava o ARS para escrever um artigo de reflexão sobre IA no ensino sup
 
 ### O que mudamos (v3.0)
 
-**Devil's Advocate — Protocolo de limiar de concessão** (`deep-research` + `academic-paper-reviewer`)
+**Devil's Advocate — Protocolo de limiar de concessão** (`academic-deep-research` + `academic-paper-reviewer`)
 - O DA agora precisa dar uma nota de 1 a 5 a cada réplica antes de responder
 - Só pode ceder com nota ≥4 (a réplica responde diretamente ao ataque central, com evidências)
 - Nota ≤3: manter a posição e reformular o ataque original
 - Regras contra bajulação: nada de concessões consecutivas, acompanhamento da taxa de concessão e detecção de frame-lock após cada checkpoint
 
-**Socratic Mentor — Camada de detecção de intenção** (`deep-research`)
+**Socratic Mentor — Camada de detecção de intenção** (`academic-deep-research`)
 - Classifica a intenção do usuário como exploratória ou orientada a objetivo no início do diálogo e a cada 3 turnos
 - Modo exploratório: desativa a convergência automática, aumenta o máximo de rodadas para 60 e proíbe perguntas do tipo "quer que eu resuma?"
 - Modo orientado a objetivo: comportamento de convergência padrão
 - Regras contra encerramento prematuro: no modo exploratório, é o usuário quem decide quando parar
 
-**Socratic Mentor — Indicador de saúde do diálogo** (`deep-research`)
+**Socratic Mentor — Indicador de saúde do diálogo** (`academic-deep-research`)
 - Autoavaliação silenciosa a cada 5 turnos em três dimensões: concordância persistente, evitação de conflito e convergência prematura
 - Insere automaticamente perguntas desafiadoras quando detecta um padrão de concordância
 - Invisível para o usuário (para evitar manipulação), mas o log fica disponível para análise após a sessão
@@ -376,7 +376,7 @@ https://github.com/Imbad0202/academic-research-skills
 
 **[devCharlotte](https://github.com/devCharlotte)** — Colaboradora. Traduziu o README para o coreano ([`README.ko-KR.md`](README.ko-KR.md)) ([PR #469](https://github.com/Imbad0202/academic-research-skills/pull/469)).
 
-**[Yaobin29](https://github.com/Yaobin29)** — Colaborador. Propôs ferramentas de resposta a revisores no [PR #433](https://github.com/Imbad0202/academic-research-skills/pull/433); o modo `three-way-scan` do `deep-research` e o modo `rebuttal-audit` do `academic-paper` (recuperado do conceito `audit` daquele PR) foram integrados a partir dessa contribuição na v3.12.1.
+**[Yaobin29](https://github.com/Yaobin29)** — Colaborador. Propôs ferramentas de resposta a revisores no [PR #433](https://github.com/Imbad0202/academic-research-skills/pull/433); o modo `three-way-scan` do `academic-deep-research` e o modo `rebuttal-audit` do `academic-paper` (recuperado do conceito `audit` daquele PR) foram integrados a partir dessa contribuição na v3.12.1.
 
 **[ktao732084-arch](https://github.com/ktao732084-arch)** — Colaborador. Ampliou o sistema de declaração (disclosure) do `academic-paper` com nove alvos de políticas de publicação médica, coleta de informações obrigatórias específica para cada alvo e renderização autônoma fail-closed ([Issue #596](https://github.com/Imbad0202/academic-research-skills/issues/596), [PR #599](https://github.com/Imbad0202/academic-research-skills/pull/599)); ampliou a referência de relato clínico EQUATOR com orientações condensadas do CARE, STARD e TRIPOD+AI, além de uma sequência de roteamento fail-closed por desenho de estudo ([Issue #594](https://github.com/Imbad0202/academic-research-skills/issues/594), [PR #601](https://github.com/Imbad0202/academic-research-skills/pull/601)); e projetou e contribuiu com o resolvedor autônomo de literatura em chinês, o protocolo de API e o conjunto sintético de fixtures de transporte ([Issue #595](https://github.com/Imbad0202/academic-research-skills/issues/595), [PR #600](https://github.com/Imbad0202/academic-research-skills/pull/600)).
 

@@ -22,10 +22,10 @@ Consuming agents should validate input and request re-generation if schema viola
 
 ---
 
-## Schema 1: RQ Brief (deep-research -> academic-paper)
+## Schema 1: RQ Brief (academic-deep-research -> academic-paper)
 
-**Producer**: `deep-research/research_question_agent` | `deep-research/socratic_mentor_agent`
-**Consumer**: `deep-research/research_architect_agent` | `academic-paper/intake_agent`
+**Producer**: `academic-deep-research/research_question_agent` | `academic-deep-research/socratic_mentor_agent`
+**Consumer**: `academic-deep-research/research_architect_agent` | `academic-paper/intake_agent`
 
 ### Required Fields
 
@@ -86,10 +86,10 @@ Consuming agents should validate input and request re-generation if schema viola
 
 ---
 
-## Schema 2: Bibliography (deep-research -> academic-paper)
+## Schema 2: Bibliography (academic-deep-research -> academic-paper)
 
-**Producer**: `deep-research/bibliography_agent`
-**Consumer**: `deep-research/synthesis_agent` | `deep-research/source_verification_agent` | `academic-paper/literature_strategist_agent`
+**Producer**: `academic-deep-research/bibliography_agent`
+**Consumer**: `academic-deep-research/synthesis_agent` | `academic-deep-research/source_verification_agent` | `academic-paper/literature_strategist_agent`
 
 ### Required Fields
 
@@ -151,10 +151,10 @@ Consuming agents should validate input and request re-generation if schema viola
 
 ---
 
-## Schema 3: Synthesis Report (deep-research -> academic-paper)
+## Schema 3: Synthesis Report (academic-deep-research -> academic-paper)
 
-**Producer**: `deep-research/synthesis_agent`
-**Consumer**: `deep-research/report_compiler_agent` | `academic-paper/argument_builder_agent`
+**Producer**: `academic-deep-research/synthesis_agent`
+**Consumer**: `academic-deep-research/report_compiler_agent` | `academic-paper/argument_builder_agent`
 
 ### Required Fields
 
@@ -716,7 +716,7 @@ conformance, not a manuscript verdict or integrity/checkpoint input. See
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `origin_skill` | string | Which skill produced this artifact (e.g., `deep-research`, `academic-paper`) |
+| `origin_skill` | string | Which skill produced this artifact (e.g., `academic-deep-research`, `academic-paper`) |
 | `origin_mode` | string | Which mode was used (e.g., `full`, `socratic`, `pre-review`) |
 | `origin_date` | string | ISO 8601 timestamp of production |
 | `verification_status` | enum | `"VERIFIED"` / `"UNVERIFIED"` / `"STALE"` |
@@ -735,7 +735,7 @@ conformance, not a manuscript verdict or integrity/checkpoint input. See
 | `inquiry_ledger_ref` | object | Optional pointer to the separate opt-in `inquiry-branch-ledger/1.0` user-project artifact. Closed shape: `{ledger_path, ledger_version, content_sha256}` per [`shared/contracts/passport/inquiry_ledger_ref.schema.json`](contracts/passport/inquiry_ledger_ref.schema.json). It carries no branch copy. A missing or digest-mismatched target is `LEDGER-BINDING-BROKEN`; a file without this pointer is ignored with a visible notice. Added #743. |
 | `literature_corpus` | list[object] | Optional append-friendly literature corpus. Each entry conforms to [`shared/contracts/passport/literature_corpus_entry.schema.json`](contracts/passport/literature_corpus_entry.schema.json). Produced by user-written adapters (see [`academic-pipeline/references/adapters/overview.md`](../academic-pipeline/references/adapters/overview.md)); ARS does not produce these entries itself. Added v3.6.4+. |
 | `audit_artifact` | list[object] | Optional append-only ledger of cross-model audit runs for v3.6.7 downstream-agent deliverables. Each entry conforms to [`shared/contracts/passport/audit_artifact_entry.schema.json`](contracts/passport/audit_artifact_entry.schema.json). Produced by the pipeline orchestrator after Layer 2 + Layer 3 verification of wrapper-emitted proposal entries; only `persisted` entries are stored here. Added v3.6.7+. |
-| `slr_lineage` | boolean | Run-level provenance flag set by `pipeline_orchestrator_agent` at the Stage 1 → Stage 2 handoff. `true` iff any stage in this run history was produced by `deep-research` in systematic-review mode. Consumed by `disclosure` mode renderer (`--policy-anchor=prisma-trAIce` track gate per `policy_anchor_disclosure_protocol.md` §3.1). Absence = `false` = cold-start path (renderer requires explicit `mode=` per §4.3 G2 invariant fallback rule). Added v3.7.4+. See [Run-level lineage signal (v3.7.4)](#run-level-lineage-signal-v374) below. |
+| `slr_lineage` | boolean | Run-level provenance flag set by `pipeline_orchestrator_agent` at the Stage 1 → Stage 2 handoff. `true` iff any stage in this run history was produced by `academic-deep-research` in systematic-review mode. Consumed by `disclosure` mode renderer (`--policy-anchor=prisma-trAIce` track gate per `policy_anchor_disclosure_protocol.md` §3.1). Absence = `false` = cold-start path (renderer requires explicit `mode=` per §4.3 G2 invariant fallback rule). Added v3.7.4+. See [Run-level lineage signal (v3.7.4)](#run-level-lineage-signal-v374) below. |
 | `experiment_intake_declaration` | object | Passport-level intake decision (#260, D7). `status` ∈ `{experiments_declared, no_experiments_declared, legacy_unknown}` + `declared_at` + `declared_by: scholar` + optional `scholar_answer` (the scholar's words, unchanged; a non-empty string when present, #925). Set at intake by the intake/orchestrator layer for that entry path, NOT by the three manifest writers; in pipeline runs the orchestrator asks the scholar after Stage 1 or at a later entry point (`academic-pipeline/agents/pipeline_orchestrator_agent.md` § Experiment Intake Question (#925)). **Fail-closed**: a passport treated-as-post-#260 (the default — only a passport-level `repro_lock.ars_version` proven `< 3.12.0`, the release that shipped #260, is `legacy_unknown`) with this field ABSENT, or with `status: legacy_unknown`, is a gate FAIL. Even a literature-only run must carry a declaration with `status: no_experiments_declared`, `declared_by: scholar`, and `declared_at`. EP-INV-4 enforces declaration↔provenance symmetry. See [Experiment Provenance Intake (#260)](#experiment-provenance-intake-260) below. |
 | `experiment_provenance` | list[object] | Optional scholar-entered ledger of experiments run EXTERNALLY (#260, D1). Each entry conforms to [`shared/contracts/passport/experiment_provenance_entry.schema.json`](contracts/passport/experiment_provenance_entry.schema.json) — `experiment_id` (passport-flat, frozen at intake) + nested `repro_lock` (or `null` with `repro_lock_reason`, #1049) + `planned_vs_executed[]` + `negative_results[]` + `known_limitations[]`. ARS does not run experiments, does not auto-fill provenance, does not judge experiment correctness. Joined from claims via `claim_intent_manifest.planned_experiment_ids[]`. Gated at the integrity verification stage (Stage 2.5/4.5, D6). Added #260. |
 | `experiment_alignment_results` | list[object] | Optional aggregate of claim→experiment alignment verdicts (#260, D4) — the FOURTH ref_slug-less claim-finding aggregate (alongside `uncited_assertions` / `claim_drifts` / `constraint_violations`). Each entry conforms to [`shared/contracts/passport/experiment_alignment_result.schema.json`](contracts/passport/experiment_alignment_result.schema.json); `alignment_verdict` ∈ `{ALIGNED, OVERSTATED, NOT_SUPPORTED_BY_PROVENANCE, PROVENANCE_INSUFFICIENT}`. **Produced by the integrity verification agent AT the gate** (mirrors #261 C3), NOT by the claim-alignment audit agent. EA-INV-1/2 enforce id-uniqueness + reference resolution. Carried forward by `pipeline_orchestrator_agent`'s aggregate hand-off. Added #260. |
@@ -830,7 +830,7 @@ The optional `literature_corpus[]` field is Schema 9's input port for user-owned
 
 ARS does not produce these entries. User-written adapters read their own corpus source (Zotero, Obsidian, folder, Notion, etc.) and emit a passport with `literature_corpus[]` populated. Three reference adapters ship with v3.6.4 under [`scripts/adapters/`](../scripts/adapters/).
 
-Consumer integration ships in v3.6.5: `bibliography_agent` (deep-research, Phase 1) and `literature_strategist_agent` (academic-paper, Phase 1) read `literature_corpus[]` via the corpus-first, search-fills-gap flow. See [`academic-pipeline/references/literature_corpus_consumers.md`](../academic-pipeline/references/literature_corpus_consumers.md) for the full consumer protocol, the four Iron Rules, and per-consumer reading instructions.
+Consumer integration ships in v3.6.5: `bibliography_agent` (academic-deep-research, Phase 1) and `literature_strategist_agent` (academic-paper, Phase 1) read `literature_corpus[]` via the corpus-first, search-fills-gap flow. See [`academic-pipeline/references/literature_corpus_consumers.md`](../academic-pipeline/references/literature_corpus_consumers.md) for the full consumer protocol, the four Iron Rules, and per-consumer reading instructions.
 
 See [`academic-pipeline/references/adapters/overview.md`](../academic-pipeline/references/adapters/overview.md) for the adapter contract.
 
@@ -881,7 +881,7 @@ Academic-paper intake and every pipeline transition strict-parse, digest-check,
 and replay the exact `preregistration-artifact/1.0` sidecar and provided companion
 before carrying both byte-for-byte. Consumers do not infer a missing status,
 repair a digest, reinterpret provenance, follow a stored path, or replace the
-artifact with `deep-research/templates/preregistration_template.md`. Later
+artifact with `academic-deep-research/templates/preregistration_template.md`. Later
 explicit user supply creates a new sidecar through the same builder.
 
 At Stage 4.5, the #672 source manifest projects the exact sidecar: `provided`
@@ -962,7 +962,7 @@ Schema 9 gains the **intake + alignment** layer for experiments — NOT an execu
 
    In pipeline runs the orchestrator asks the scholar once, after Stage 1 or when a run enters after Stage 1, and records the answer here (`academic-pipeline/agents/pipeline_orchestrator_agent.md` § Experiment Intake Question (#925)). The status comes from the scholar's answer, never from the manuscript.
 
-   **Fail-closed legacy boundary (D7).** The default is treat-as-post-#260, NOT treat-as-legacy. A passport is `legacy_unknown` (advisory) ONLY with positive proof it predates #260 — passport-level `repro_lock.ars_version` present AND `< 3.12.0`, the release that shipped #260. Everything else — including a passport with no `repro_lock` or a `repro_lock` with no `ars_version` — is treated as post-#260, so the declaration is REQUIRED, and its absence or a `legacy_unknown` status is a gate FAIL. Version-unprovable ≠ legacy. This shuts the back door: a new run cannot dodge the declaration by omitting `repro_lock` to make its version unprovable. Even a pure-literature run (e.g. `deep-research lit-review`) must emit a declaration with `status: no_experiments_declared`, `declared_by: scholar`, and `declared_at`; EP-INV-5 rejects one without them.
+   **Fail-closed legacy boundary (D7).** The default is treat-as-post-#260, NOT treat-as-legacy. A passport is `legacy_unknown` (advisory) ONLY with positive proof it predates #260 — passport-level `repro_lock.ars_version` present AND `< 3.12.0`, the release that shipped #260. Everything else — including a passport with no `repro_lock` or a `repro_lock` with no `ars_version` — is treated as post-#260, so the declaration is REQUIRED, and its absence or a `legacy_unknown` status is a gate FAIL. Version-unprovable ≠ legacy. This shuts the back door: a new run cannot dodge the declaration by omitting `repro_lock` to make its version unprovable. Even a pure-literature run (e.g. `academic-deep-research lit-review`) must emit a declaration with `status: no_experiments_declared`, `declared_by: scholar`, and `declared_at`; EP-INV-5 rejects one without them.
 
 2. `experiment_provenance[]` (scholar-entered list) — one [`experiment_provenance_entry.schema.json`](contracts/passport/experiment_provenance_entry.schema.json) per experiment:
 
@@ -996,12 +996,12 @@ See [`docs/design/2026-06-08-260-experiment-provenance-intake-spec.md`](../docs/
 Schema 9 gains an optional boolean `slr_lineage` field carrying run-level provenance for downstream renderers that need to know whether the pipeline run included a systematic-review stage.
 
 ```yaml
-slr_lineage: true   # any pipeline stage was deep-research in systematic-review mode
+slr_lineage: true   # any pipeline stage was academic-deep-research in systematic-review mode
 ```
 
 **Semantics:**
 
-- `true` iff `bool(incoming_passport.slr_lineage) or any(stage.skill == "deep-research" and stage.mode in {"systematic-review", "slr"} for stage in state_tracker.stages.values())` at the time the passport is written. The OR is monotonic — a true value persists across resume / mid-entry passports whose `state_tracker.stages` was reconstructed from the ledger and may be empty. Run-level, not artifact-level — distinct from `origin_mode` which records the directly-producing skill's mode.
+- `true` iff `bool(incoming_passport.slr_lineage) or any(stage.skill == "academic-deep-research" and stage.mode in {"systematic-review", "slr"} for stage in state_tracker.stages.values())` at the time the passport is written. The OR is monotonic — a true value persists across resume / mid-entry passports whose `state_tracker.stages` was reconstructed from the ledger and may be empty. Run-level, not artifact-level — distinct from `origin_mode` which records the directly-producing skill's mode.
 - Producer: `pipeline_orchestrator_agent` writes the field at every handoff transition; in practice only the Stage 1 → Stage 2 transition can flip `false` → `true`, and the OR keeps the value monotonic thereafter. Reference helper: `scripts/slr_lineage.py` `emit(stages, incoming_slr_lineage)` (or the underlying `resolve_from_stages(stages)` when callers need the pre-OR fragment alone).
 - Consumer: `disclosure` mode renderer reads it as `RendererInput.slr_lineage` to dispatch `--policy-anchor=prisma-trAIce` per the §4.3 G2 invariant track gate documented in [`academic-paper/references/policy_anchor_disclosure_protocol.md`](../academic-paper/references/policy_anchor_disclosure_protocol.md) §3.1.
 - Backward compat: passports written before v3.7.4 lack the field; renderer treats absence as `false` (cold-start path requiring explicit `mode_param='systematic-review'`). Identical to pre-v3.7.4 behavior.
@@ -1037,7 +1037,7 @@ Spec: [`docs/design/2026-05-15-issue-103-claim-alignment-audit-spec.md`](../docs
 ## Schema 10: Style Profile (intake -> draft_writer / report_compiler)
 
 **Producer**: `academic-paper/agents/intake_agent` (Step 10)
-**Consumer**: `academic-paper/agents/draft_writer_agent`, `deep-research/agents/report_compiler_agent`
+**Consumer**: `academic-paper/agents/draft_writer_agent`, `academic-deep-research/agents/report_compiler_agent`
 **Carried by**: `academic-pipeline` Material Passport (optional field)
 
 ### Required Fields

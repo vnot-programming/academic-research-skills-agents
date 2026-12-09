@@ -120,7 +120,7 @@ evals/heldout/cross_document_consistency/README.md
 ```
 
 `preregistration-artifact/1.0` is the closed, persistent handoff sidecar created by
-deep-research and carried byte-for-byte through academic-paper and the pipeline. Its
+academic-deep-research and carried byte-for-byte through academic-paper and the pipeline. Its
 root contains exactly:
 
 ```text
@@ -184,7 +184,7 @@ Caller provenance is closed to `author_provided_manuscript`,
 artifact requires `not_provided`. These are explicit caller claims, not independent
 authenticity findings. The runtime additionally rejects blank content and the exact
 shipped blank guidance template at
-`deep-research/templates/preregistration_template.md`, whose frozen SHA-256 is
+`academic-deep-research/templates/preregistration_template.md`, whose frozen SHA-256 is
 `40054e26c527ff3dd237a5eef3fee60b821cf8549e210d48a057005333c8e0d2`;
 the integration guard freezes both canonical path and digest. The runtime does not
 otherwise judge preregistration authenticity or completeness.
@@ -740,7 +740,7 @@ The carrier must not enter or alter:
 - revision-roadmap, author-adjudication, or patch-authorization state; or
 - automatic correction routing.
 
-If a completed preregistration artifact exists, the deep-research handoff carries
+If a completed preregistration artifact exists, the academic-deep-research handoff carries
 its exact artifact identity/hash and explicit session content through academic-paper
 to the Stage 4.5 checkpoint without modifying it. If it is not provided, the
 manuscript/preregistration pair remains explicitly not checked. The repository

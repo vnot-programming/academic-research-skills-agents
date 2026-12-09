@@ -69,7 +69,7 @@ Re-emission sites in the current suite (first-party verified 2026-06-10):
 |---|---|---|
 | `academic-paper` revision mode (standalone; also what pipeline revision stages dispatch — "Resolved next stage: 4 (mode: revision)", `pipeline_orchestrator_agent.md:87`) | reviewer feedback → `draft_writer_agent` re-emits complete draft | `academic-paper/SKILL.md` mode table ("Revised draft with tracked changes"); `draft_writer_agent.md` § Output Format requires "[Complete paper text with all sections...]" |
 | `academic-paper full` in-pair Phase 6 → Phase 4 revision loop (max 2 rounds) | evaluator block → writer Phase 4b re-emits `## Draft Body` | `academic-paper/SKILL.md` § v3.6.6 protocol — Phase 4b lint **requires** a full `## Draft Body` section, so this site cannot adopt patches without touching the contract structure; deferred to the Item 9 boundary (§7) |
-| Four further internal loops (integrity FAIL correction, post-review Socratic coaching, deep-research internal, `academic-paper full` writer/evaluator attempts) | various | #89 Item 8 — explicitly NOT this spec's scope (§5.2) |
+| Four further internal loops (integrity FAIL correction, post-review Socratic coaching, academic-deep-research internal, `academic-paper full` writer/evaluator attempts) | various | #89 Item 8 — explicitly NOT this spec's scope (§5.2) |
 
 The current revision-round preservation story is entirely behavioral: the v3.7.1 finalizer idempotency clause promises "When evidence is unchanged across a revision pass, every marker is preserved byte-identical" (`pipeline_orchestrator_agent.md:718`) — but under full re-emission that promise rests on the LLM choosing to reproduce every untouched character faithfully. DELEGATE-52's frontier-distortion finding says precisely that this is the assumption that fails, and fails subtly. Under patch apply, the same promise becomes a property of the apply script: untouched blocks are not re-generated at all.
 
@@ -269,7 +269,7 @@ One sentence, because every summary of this feature must survive it: **diff/patc
 ### 5.2 Explicitly NOT in scope
 
 - **`academic-paper full` in-pair Phase 6→4 loop** — its Phase 4b lint contractually requires a full `## Draft Body`; patching it means redesigning the writer contract, which is the Item 9 boundary (§7). Deferred with rationale, not forgotten.
-- **#89 Item 8's four internal round-trip loops** (integrity FAIL correction, Socratic coaching, deep-research internal, full-mode writer/evaluator attempts) — Item 8 audits those and applies this spec's shape "where structurally possible" per #89; each adoption is its own change.
+- **#89 Item 8's four internal round-trip loops** (integrity FAIL correction, Socratic coaching, academic-deep-research internal, full-mode writer/evaluator attempts) — Item 8 audits those and applies this spec's shape "where structurally possible" per #89; each adoption is its own change.
 - **`revision-coach` mode** — produces a roadmap from unstructured comments; emits no draft; nothing to patch.
 - **Reviewer-side block references** (reviewers citing `BNNNN` directly in roadmap items) — forward-scope (§9); MVP keeps Schema 7 untouched and lets the writer map `target_section` → block IDs, since "which blocks to change" is already the writer's decision.
 - Any runtime-enforcement claim beyond the apply script's own checks (no new hooks; #134 remains the write-path guard).

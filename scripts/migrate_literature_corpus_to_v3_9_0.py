@@ -17,7 +17,7 @@ Concurrency (#138): when both fields are missing for an entry, the OpenAlex and
 Crossref lookups run in parallel via a 2-worker thread pool. This requires
 `concurrent.futures`. The library-layer sequential-fallback contract ("run
 sequentially if parallelism is not available") documented in
-deep-research/agents/bibliography_agent.md is a separate concern — this one-shot
+academic-deep-research/agents/bibliography_agent.md is a separate concern — this one-shot
 tool simply requires threading and does not fall back.
 
 Design: docs/design/2026-05-17-ars-v3.9.0-cross-index-triangulation-measurement-spec.md §3.7

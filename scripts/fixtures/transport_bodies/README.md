@@ -13,7 +13,7 @@ cross-check → gate reduction.
 ## Provenance / redaction
 
 Every body is authored from the publicly documented response shape of the
-corresponding API (see `deep-research/references/*_api_protocol.md`), with all
+corresponding API (see `academic-deep-research/references/*_api_protocol.md`), with all
 metadata SYNTHETIC:
 
 - DOI `10.5555/ars.tfx.2026.42` uses the `10.5555` example/test prefix — it

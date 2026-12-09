@@ -203,7 +203,7 @@ def test_asset_validator_rejects_unresolvable_rule_fragment():
     heldout, templates = probe.load_assets()
     mutated = copy.deepcopy(heldout)
     mutated["scenarios"][0]["rule_anchor"] = (
-        "deep-research/agents/source_verification_agent.md#missing-heading"
+        "academic-deep-research/agents/source_verification_agent.md#missing-heading"
     )
 
     with pytest.raises(probe.ProbeError, match="fragment does not resolve"):

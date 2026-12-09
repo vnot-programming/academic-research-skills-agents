@@ -5,7 +5,7 @@ v3.7.3 spec §3.2 Vector 1 fixes the closed list at 10 preprint servers
 (gemini review F6 / codex F13 expansion from initial 6). The list lives
 in two places:
 
-1. `deep-research/agents/bibliography_agent.md` § "Signal 1 —
+1. `academic-deep-research/agents/bibliography_agent.md` § "Signal 1 —
    preprint_post_llm_inflection" — bullet list (prose source of truth
    the bibliography_agent reads at ingest time).
 2. `scripts/contamination_signals.py` `PREPRINT_VENUES` frozenset — the
@@ -28,7 +28,7 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PROSE_PATH = REPO_ROOT / "deep-research" / "agents" / "bibliography_agent.md"
+PROSE_PATH = REPO_ROOT / "academic-deep-research" / "agents" / "bibliography_agent.md"
 PYTHON_PATH = REPO_ROOT / "scripts" / "contamination_signals.py"
 
 

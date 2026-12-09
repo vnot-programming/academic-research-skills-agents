@@ -56,17 +56,17 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # Bucket A — 23 single-phase agents that MUST have Phase Boundary block.
 # Source: docs/design/2026-05-18-ars-v3.9.2-agent-phase-classification.md
 BUCKET_A_AGENTS = [
-    # deep-research/agents/ (10)
-    "deep-research/agents/research_question_agent.md",
-    "deep-research/agents/research_architect_agent.md",
-    "deep-research/agents/bibliography_agent.md",
-    "deep-research/agents/source_verification_agent.md",
-    "deep-research/agents/synthesis_agent.md",
-    "deep-research/agents/timeline_extraction_agent.md",  # v3.9.4 Phase 2 sibling
-    "deep-research/agents/editor_in_chief_agent.md",
-    "deep-research/agents/ethics_review_agent.md",
-    "deep-research/agents/risk_of_bias_agent.md",
-    "deep-research/agents/meta_analysis_agent.md",
+    # academic-deep-research/agents/ (10)
+    "academic-deep-research/agents/research_question_agent.md",
+    "academic-deep-research/agents/research_architect_agent.md",
+    "academic-deep-research/agents/bibliography_agent.md",
+    "academic-deep-research/agents/source_verification_agent.md",
+    "academic-deep-research/agents/synthesis_agent.md",
+    "academic-deep-research/agents/timeline_extraction_agent.md",  # v3.9.4 Phase 2 sibling
+    "academic-deep-research/agents/editor_in_chief_agent.md",
+    "academic-deep-research/agents/ethics_review_agent.md",
+    "academic-deep-research/agents/risk_of_bias_agent.md",
+    "academic-deep-research/agents/meta_analysis_agent.md",
     # academic-paper/agents/ (7)
     "academic-paper/agents/literature_strategist_agent.md",
     "academic-paper/agents/structure_architect_agent.md",
@@ -85,28 +85,28 @@ BUCKET_A_AGENTS = [
 ]
 
 # Buckets B/C/D — 20 agents that MUST NOT have the block.
-# B (4): multi-phase; C (12): phase-orthogonal (8 + sr-screener's 4); D (4): cross-phase-meta.
+# B (4): multi-phase; C (12): phase-orthogonal (8 + academic-sr-screener's 4); D (4): cross-phase-meta.
 BUCKET_BCD_AGENTS = [
     # Bucket B — multi-phase (4)
-    "deep-research/agents/devils_advocate_agent.md",          # P1, 3, 5 + Socratic L2, 4
-    "deep-research/agents/report_compiler_agent.md",          # P4, 6
+    "academic-deep-research/agents/devils_advocate_agent.md",          # P1, 3, 5 + Socratic L2, 4
+    "academic-deep-research/agents/report_compiler_agent.md",          # P4, 6
     "academic-paper/agents/argument_builder_agent.md",        # P3 + Plan Step 3
     "academic-paper/agents/visualization_agent.md",           # P4 + P7
     # Bucket C — phase-orthogonal (8)
-    "deep-research/agents/socratic_mentor_agent.md",          # Socratic Layer 1-5
+    "academic-deep-research/agents/socratic_mentor_agent.md",          # Socratic Layer 1-5
     "academic-paper/agents/socratic_mentor_agent.md",         # Plan Step 0-3
-    "deep-research/agents/monitoring_agent.md",               # post-pipeline
+    "academic-deep-research/agents/monitoring_agent.md",               # post-pipeline
     "academic-paper/agents/revision_coach_agent.md",          # Revision-Coach standalone
     "academic-pipeline/agents/integrity_verification_agent.md",  # Stage 2.5 / 4.5 gates
     "academic-pipeline/agents/collaboration_depth_agent.md",  # FULL/SLIM advisory
     "academic-pipeline/agents/claim_ref_alignment_audit_agent.md",  # opt-in audit
     "shared/agents/compliance_agent.md",                      # cross-skill stage gates
-    # Bucket C — sr-screener (4): its own screening phases 0-6, outside the
+    # Bucket C — academic-sr-screener (4): its own screening phases 0-6, outside the
     # numbered pipeline phase-directory axis; none writes a phase<N>_*/ dir.
-    "sr-screener/agents/protocol_architect_agent.md",         # screening Phase 0, main session
-    "sr-screener/agents/screening_reviewer_agent.md",         # screening Phases 2-5, read-only subagent
-    "sr-screener/agents/qc_auditor_agent.md",                 # screening Phases 2 and 5, main session
-    "sr-screener/agents/reporter_agent.md",                   # screening Phase 6, main session
+    "academic-sr-screener/agents/protocol_architect_agent.md",         # screening Phase 0, main session
+    "academic-sr-screener/agents/screening_reviewer_agent.md",         # screening Phases 2-5, read-only subagent
+    "academic-sr-screener/agents/qc_auditor_agent.md",                 # screening Phases 2 and 5, main session
+    "academic-sr-screener/agents/reporter_agent.md",                   # screening Phase 6, main session
     # Bucket D — cross-phase / meta (4)
     "academic-paper/agents/intake_agent.md",                  # Phase 0 cross-phase config
     "academic-pipeline/agents/pipeline_orchestrator_agent.md",  # orchestrator
@@ -261,7 +261,7 @@ def main() -> int:
     if len(BUCKET_BCD_AGENTS) != 20:
         errors.append(
             f"BUCKET_BCD_AGENTS has {len(BUCKET_BCD_AGENTS)} entries but "
-            f"classification doc requires 20 (sr-screener added 4 Bucket C agents)"
+            f"classification doc requires 20 (academic-sr-screener added 4 Bucket C agents)"
         )
 
     if errors:

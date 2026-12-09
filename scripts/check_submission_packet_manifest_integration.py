@@ -18,9 +18,9 @@ CONTRACT_README = Path("shared/contracts/README.md")
 AUTHORITY_PROTOCOL = Path("shared/references/human_subjects_authority_protocol.md")
 PACKET_PROTOCOL = Path("shared/references/submission_packet_manifest_protocol.md")
 DESIGN_SPEC = Path("docs/design/2026-08-09-667-submission-packet-manifest-spec.md")
-DEEP_SKILL = Path("deep-research/SKILL.md")
-ETHICS_AGENT = Path("deep-research/agents/ethics_review_agent.md")
-ARCHITECT = Path("deep-research/agents/research_architect_agent.md")
+DEEP_SKILL = Path("academic-deep-research/SKILL.md")
+ETHICS_AGENT = Path("academic-deep-research/agents/ethics_review_agent.md")
+ARCHITECT = Path("academic-deep-research/agents/research_architect_agent.md")
 ARCHITECT_MIRROR = Path("agents/research_architect_agent.md")
 
 FOOTER = (

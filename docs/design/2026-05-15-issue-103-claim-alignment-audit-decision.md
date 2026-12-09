@@ -156,7 +156,7 @@ Independence is also valuable for migrations: #103 schema can evolve without cou
 
 This is restating the issue body's "critical scope boundary" for clarity in this decision doc, because it has downstream effects on schema 13.1 zero-touch verification.
 
-**Decision:** `claim_intent_manifest` is emitted by `synthesis_agent` (deep-research) / `draft_writer_agent` (academic-paper) **after** paper-visible context loads, **before** prose generation. It is a separate downstream artifact persisted alongside the draft, NOT a field on the v3.6.6 `pre_commitment_artifacts` contract.
+**Decision:** `claim_intent_manifest` is emitted by `synthesis_agent` (academic-deep-research) / `draft_writer_agent` (academic-paper) **after** paper-visible context loads, **before** prose generation. It is a separate downstream artifact persisted alongside the draft, NOT a field on the v3.6.6 `pre_commitment_artifacts` contract.
 
 Schema 13.1 `pre_commitment_artifacts` field (on `sprint_contract` baseline) is **untouched**. `claim_intent_manifest` is a separate runtime artifact persisted as `claim_intent_manifests[]` in the orchestrator passport-tracking, backed by new per-entry schema `shared/contracts/passport/claim_intent_manifest.schema.json`.
 

@@ -2265,7 +2265,7 @@ def test_pipeline_prompt_integration_pins_all_three_summary_owners() -> None:
     ).read_text(encoding="utf-8")
     architect = (
         REPO_ROOT
-        / "deep-research"
+        / "academic-deep-research"
         / "agents"
         / "research_architect_agent.md"
     ).read_text(encoding="utf-8")

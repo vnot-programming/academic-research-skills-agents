@@ -41,7 +41,7 @@ input sections of every selected agent and of the higher-signal unselected ones 
 read. The other unselected agents were classified from the `SKILL.md` tables and the
 keyword counts without a full read.
 
-The first pass missed four agents (deep-research `review` mode and the compliance
+The first pass missed four agents (academic-deep-research `review` mode and the compliance
 agent) that a second pass found. A cross-model review then found the devil's advocate
 prompt and two wrong exclusion reasons (the formatter and the citation compliance
 agent), and a follow-up keyword scan corrected two more (the monitoring agent and the
@@ -94,9 +94,9 @@ consequence.
 | Reviewer Phase 0 | the whole manuscript | `field_analyst_agent` | the skill-level untrusted-materials rule, which the agent's own prompt does not carry | high: configures the reviewer identities |
 | Reviewer Phase 2 | manuscript text, reviewer cards | `editorial_synthesizer_agent` | a call-level boundary in the evaluation harness only | high: editorial decision |
 | Systematic-review Phase 2 | study reports, protocols, registrations | `risk_of_bias_agent` | none | high: risk-of-bias ratings feed certainty grading |
-| deep-research Phase 2 temporal extraction | corpus entries, Crossref metadata, first-page PDF text | `timeline_extraction_agent` | none | medium: temporal verification sidecars |
-| deep-research `review` mode | a paper the user provides, often written by someone else | `editor_in_chief_agent`, `devils_advocate_agent`, `ethics_review_agent` | none | high: editorial verdict, challenge verdict, integrity verdict |
-| Cross-model devil's advocate critique (`ARS_CROSS_MODEL` set and the user consents) | the reviewed material: a paper the user provides in deep-research `review` mode, or the manuscript in panel review | the cross-model verifier, which receives only the simplified DA prompt in `shared/cross_model_verification.md` and the material | none | medium: its novel findings enter the DA report as `[CROSS-MODEL-FINDING]` |
+| academic-deep-research Phase 2 temporal extraction | corpus entries, Crossref metadata, first-page PDF text | `timeline_extraction_agent` | none | medium: temporal verification sidecars |
+| academic-deep-research `review` mode | a paper the user provides, often written by someone else | `editor_in_chief_agent`, `devils_advocate_agent`, `ethics_review_agent` | none | high: editorial verdict, challenge verdict, integrity verdict |
+| Cross-model devil's advocate critique (`ARS_CROSS_MODEL` set and the user consents) | the reviewed material: a paper the user provides in academic-deep-research `review` mode, or the manuscript in panel review | the cross-model verifier, which receives only the simplified DA prompt in `shared/cross_model_verification.md` and the material | none | medium: its novel findings enter the DA report as `[CROSS-MODEL-FINDING]` |
 
 ### 4.2 Covered earlier or by another mechanism
 
@@ -236,7 +236,7 @@ retained evidence and a measurement row.
 | Field analyst, editorial synthesizer | PDF or manuscript ingestion | class overlap; generic prompt |
 | Risk of bias | PDF or manuscript ingestion (study reports) | class overlap; generic prompt |
 | Timeline extraction | bibliography intake, PDF ingestion | class overlap; generic prompt |
-| deep-research `review` mode | PDF or manuscript ingestion, other pasted text | class overlap; generic prompt |
+| academic-deep-research `review` mode | PDF or manuscript ingestion, other pasted text | class overlap; generic prompt |
 | Cross-model devil's advocate prompt | PDF or manuscript ingestion (the receiver is the cross-model verifier) | class overlap; generic prompt |
 
 ## 7. What stays open

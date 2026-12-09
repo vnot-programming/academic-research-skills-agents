@@ -1,4 +1,4 @@
-"""Regression tests for deep-research/agents/source_verification_agent.md (#1137).
+"""Regression tests for academic-deep-research/agents/source_verification_agent.md (#1137).
 
 Guards two invariants:
 1. The Output Format report template includes a dedicated per-claim verdict
@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-AGENT_DOC = REPO_ROOT / "deep-research" / "agents" / "source_verification_agent.md"
+AGENT_DOC = REPO_ROOT / "academic-deep-research" / "agents" / "source_verification_agent.md"
 
 
 def _section(text: str, heading: str) -> str:

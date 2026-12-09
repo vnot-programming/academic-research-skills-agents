@@ -8,7 +8,7 @@ The deterministic implementation is
 
 The family consists of:
 
-- `preregistration-artifact/1.0`, the persistent deep-research handoff sidecar;
+- `preregistration-artifact/1.0`, the persistent academic-deep-research handoff sidecar;
 - `cross-document-source-manifest/1.0`, the exact two-artifact source authority;
 - `cross-document-consistency-advisory-draft/1.0`, untrusted semantic input;
 - `cross-document-consistency-advisory/1.0`, the replay-finalized carrier; and
@@ -44,7 +44,7 @@ caller status and, for a completed supplied artifact, the explicitly named
 companion handle. It must not hash the file, guess a digest, copy the repository
 template into the handoff, or construct/update the sidecar itself.
 
-Before the deep-research handoff, a shell-capable orchestrator invokes:
+Before the academic-deep-research handoff, a shell-capable orchestrator invokes:
 
 ```bash
 python scripts/build_cross_document_consistency_advisory.py \
@@ -65,7 +65,7 @@ explicit RFC3339 declaration time.
 
 The companion is explicitly named by the caller. The sidecar never embeds,
 locates, fetches, or follows it. The repository file
-`deep-research/templates/preregistration_template.md` is guidance only and can
+`academic-deep-research/templates/preregistration_template.md` is guidance only and can
 never be evidence or a replacement companion.
 
 Academic-paper intake and every pipeline handoff strict-parse and replay the

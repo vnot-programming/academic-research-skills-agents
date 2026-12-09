@@ -8,7 +8,7 @@ Last updated: v3.24.5 (2026-11-26)
 
 ---
 
-## deep-research (8 modes)
+## academic-deep-research (8 modes)
 
 | Mode | Spectrum | Output | Oversight | Triggers |
 |------|----------|--------|-----------|----------|
@@ -55,7 +55,7 @@ Last updated: v3.24.5 (2026-11-26)
 | (pipeline) | Balanced | 10-stage orchestrated workflow | Very High | "academic pipeline", "research to paper", "full paper workflow" |
 | `resume_from_passport=<hash>` | Fidelity | Resume a prior pipeline run from a Material Passport reset boundary. Opt-in (`ARS_PASSPORT_RESET=1`). See `academic-pipeline/references/passport_as_reset_boundary.md`. | High | "resume from passport", "continue pipeline from reset boundary" |
 
-## sr-screener (8 modes)
+## academic-sr-screener (8 modes)
 
 | Mode | Spectrum | Output | Oversight | Triggers |
 |------|----------|--------|-----------|----------|

@@ -23,7 +23,7 @@ from tests.test_helpers import run_script
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LINT = REPO_ROOT / "scripts" / "check_method_weaknesses_sync.py"
-AGENT = Path("deep-research/agents/bibliography_agent.md")
+AGENT = Path("academic-deep-research/agents/bibliography_agent.md")
 PHRASE = "Small sample"
 
 

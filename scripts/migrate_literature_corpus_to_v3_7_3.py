@@ -211,7 +211,7 @@ def migrate_directory(
 
 
 def _build_default_ss_client() -> cs.SemanticScholarClient:
-    """Production SS client per deep-research/references/semantic_scholar_api_protocol.md
+    """Production SS client per academic-deep-research/references/semantic_scholar_api_protocol.md
     (DOI-first then title-similarity, 429 → 2s backoff × 3, S2_API_KEY env
     var optional). Lazy-imported so test code (which injects a mock)
     doesn't trigger a network-dependent module load."""

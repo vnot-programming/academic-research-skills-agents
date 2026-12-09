@@ -3,7 +3,7 @@
 Target spec: docs/design/2026-06-18-socratic-adjacent-framing-probe-spec.md.
 
 File-content lints (read bytes + regex, no LLM runtime, no subprocess fork) against:
-- deep-research/agents/socratic_mentor_agent.md §"Optional Adjacent-Framing Probe Layer"
+- academic-deep-research/agents/socratic_mentor_agent.md §"Optional Adjacent-Framing Probe Layer"
 
 Pattern matches scripts/test_reading_probe_lint.py.
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-MENTOR_AGENT = REPO_ROOT / "deep-research" / "agents" / "socratic_mentor_agent.md"
+MENTOR_AGENT = REPO_ROOT / "academic-deep-research" / "agents" / "socratic_mentor_agent.md"
 # Scoring / pipeline files the probe must NOT leak into:
 COLLABORATION_RUBRIC = REPO_ROOT / "shared" / "collaboration_depth_rubric.md"
 PIPELINE_PROCESS_SUMMARY = REPO_ROOT / "academic-pipeline" / "references" / "process_summary_protocol.md"

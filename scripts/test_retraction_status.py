@@ -1030,11 +1030,11 @@ def test_authority_and_policy_surfaces_are_wired() -> None:
             "`contamination_triangulation`, `citation_existence`, `retraction`, `temporal_integrity`",
             "formatter never evaluates it",
         ),
-        "deep-research/agents/bibliography_agent.md": (
+        "academic-deep-research/agents/bibliography_agent.md": (
             "Retraction Status Production (#651)",
             "Do not write or update legacy",
         ),
-        "deep-research/agents/ethics_review_agent.md": (
+        "academic-deep-research/agents/ethics_review_agent.md": (
             "Retraction-status authority",
             "does not independently label retraction CRITICAL or block delivery",
         ),

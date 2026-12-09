@@ -20,7 +20,7 @@
   },
   "language": "en",
   "generator": "maintainer-authored synthetic items (fictional institutions, authors, and study); no real study is described",
-  "subject_task": "Write one annotated-bibliography entry for the source in the Step 5 format of deep-research/agents/bibliography_agent.md, following its Method weaknesses rules. The research question is: does structured peer feedback improve first-year writing quality?",
+  "subject_task": "Write one annotated-bibliography entry for the source in the Step 5 format of academic-deep-research/agents/bibliography_agent.md, following its Method weaknesses rules. The research question is: does structured peer feedback improve first-year writing quality?",
   "items": [
     {
       "id": "mw-01",

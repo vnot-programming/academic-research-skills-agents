@@ -3,7 +3,9 @@
 [![Version](https://img.shields.io/badge/version-v3.24.5-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.24.5)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
-[![Sponsor](https://img.shields.io/badge/sponsor-Buy%20Me%20a%20Coffee-orange?logo=buy-me-a-coffee)](https://buymeacoffee.com/crucify020v)
+[![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
+
+> **Fork Notice:** Maintained at [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) (forked from [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills), CC BY-NC 4.0) with planned extensions for Scopus, Web of Science, ERIC, IEEE, PubMed, and more. Support this fork via [Saweria](https://saweria.co/vnot01).
 
 [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md)
 
@@ -160,7 +162,7 @@ ARS Stage 2 WRITE     →  write paper with verified experiment results
 
 **Stage 1 intake declaration (#260, #925)**: at the checkpoint after Stage 1, or on entry when a run starts after Stage 1, ARS asks you whether the paper reports experiments or data analyses you ran yourself, and records your answer, in your words, in a fail-closed `experiment_intake_declaration` on the Material Passport. ARS does not infer the answer from the manuscript. If you ran experiments externally, the scholar enters one `experiment_provenance[]` entry per experiment (`experiment_id`, nested `repro_lock`, `planned_vs_executed[]`, `negative_results[]`, `known_limitations[]`) and the declaration is set to `experiments_declared`; if not, it is set to `no_experiments_declared`. The declaration is **required on every post-#260 passport** — a run that touches no experiments still declares `no_experiments_declared`, so the integrity gate can never be silently bypassed by a forgotten provenance block. The `experiment_id`s are frozen at this intake point, which closes before the first Stage 2 writer is dispatched (or before the first integrity gate when no Stage 2 lies ahead), so you can pause after Stage 1, run the experiments, and record them when you return; the writers later reference them via `planned_experiment_ids[]`.
 
-**Teaching-side companion**: [Teaching Skills](https://github.com/YujxZJCN/teaching-skills) applies the ARS architecture (skill ensembles, shared contracts, staged gates, a Course Passport) to the teaching side of academic life — course design → lessons → assessment → delivery → reflection; its `sotl` mode hands classroom-inquiry projects off to ARS deep-research / academic-paper for the publication phase.
+**Teaching-side companion**: [Teaching Skills](https://github.com/YujxZJCN/teaching-skills) applies the ARS architecture (skill ensembles, shared contracts, staged gates, a Course Passport) to the teaching side of academic life — course design → lessons → assessment → delivery → reflection; its `sotl` mode hands classroom-inquiry projects off to ARS academic-deep-research / academic-paper for the publication phase.
 
 ---
 
@@ -256,7 +258,7 @@ You: "status"
 - **English** — default when user writes in English
 - Bilingual abstracts (Chinese + English) for academic papers
 
-> **Using a different language?** Socratic mode (deep-research) and Plan mode (academic-paper) use **intent-based activation** — they detect the meaning of your request, not specific keywords. This means they work in **any language** without modification.
+> **Using a different language?** Socratic mode (academic-deep-research) and Plan mode (academic-paper) use **intent-based activation** — they detect the meaning of your request, not specific keywords. This means they work in **any language** without modification.
 >
 > However, the general `Trigger Keywords` section (which determines whether the skill is activated at all) still lists English and Traditional Chinese keywords. If you find the skill isn't activating reliably in your language, you can add your language's keywords to the `### Trigger Keywords` section in each `SKILL.md` file to improve matching confidence.
 
@@ -301,7 +303,7 @@ Per-agent responsibilities and per-stage artifacts now live in [`docs/ARCHITECTU
 
 ### SR-Screener (v1.0.0)
 
-4-agent study screening between `deep-research` (question, protocol, search) and `academic-paper` (writing the review). Modes: protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report. Two blinded reviewer subagents (Read and Grep only) screen every record against the user-confirmed protocol, a third reviewer adjudicates advance-vs-exclude conflicts, and standard-library Python scripts parse RIS / PubMed .nbib / Web of Science / CSV exports, de-duplicate, batch, merge, and build the screening log, RIS groups, PRISMA 2020 counts, a methods draft with `[TO COMPLETE]` slots, and a `literature_corpus[]` file. Rules the agents follow (not runtime guarantees): no record is screened before the user confirms the protocol, no failed call becomes a default "exclude", and the review team verifies the decisions before the numbers are reported. See [`sr-screener/SKILL.md`](sr-screener/SKILL.md).
+4-agent study screening between `academic-deep-research` (question, protocol, search) and `academic-paper` (writing the review). Modes: protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report. Two blinded reviewer subagents (Read and Grep only) screen every record against the user-confirmed protocol, a third reviewer adjudicates advance-vs-exclude conflicts, and standard-library Python scripts parse RIS / PubMed .nbib / Web of Science / CSV exports, de-duplicate, batch, merge, and build the screening log, RIS groups, PRISMA 2020 counts, a methods draft with `[TO COMPLETE]` slots, and a `literature_corpus[]` file. Rules the agents follow (not runtime guarantees): no record is screened before the user confirms the protocol, no failed call becomes a default "exclude", and the review team verifies the decisions before the numbers are reported. See [`academic-sr-screener/SKILL.md`](academic-sr-screener/SKILL.md).
 
 ---
 
@@ -319,19 +321,19 @@ While using ARS to write a reflection article about AI in higher education, I ra
 
 ### What we changed (v3.0)
 
-**Devil's Advocate — Concession Threshold Protocol** (`deep-research` + `academic-paper-reviewer`)
+**Devil's Advocate — Concession Threshold Protocol** (`academic-deep-research` + `academic-paper-reviewer`)
 - DA must now score every rebuttal on a 1-5 scale before responding
 - Concession only allowed at score ≥4 (rebuttal directly addresses core attack with evidence)
 - Score ≤3: hold position and restate the original attack
 - Anti-sycophancy rules: no consecutive concessions, concession rate tracking, frame-lock detection after each checkpoint
 
-**Socratic Mentor — Intent Detection Layer** (`deep-research`)
+**Socratic Mentor — Intent Detection Layer** (`academic-deep-research`)
 - Classifies user intent as exploratory vs. goal-oriented at dialogue start and every 3 turns
 - Exploratory mode: disables auto-convergence, raises max rounds to 60, prohibits "want me to summarize?" prompts
 - Goal-oriented mode: standard convergence behavior
 - Anti-premature-closure rules: in exploratory mode, the user decides when to stop
 
-**Socratic Mentor — Dialogue Health Indicator** (`deep-research`)
+**Socratic Mentor — Dialogue Health Indicator** (`academic-deep-research`)
 - Silent self-assessment every 5 turns on three dimensions: persistent agreement, conflict avoidance, premature convergence
 - Auto-injects challenging questions when agreement pattern detected
 - Invisible to user (to prevent gaming), but log available for post-session review
@@ -380,7 +382,7 @@ https://github.com/Imbad0202/academic-research-skills
 
 **[devCharlotte](https://github.com/devCharlotte)** — Contributor. Translated the Korean README ([`README.ko-KR.md`](README.ko-KR.md)) ([PR #469](https://github.com/Imbad0202/academic-research-skills/pull/469)).
 
-**[Yaobin29](https://github.com/Yaobin29)** — Contributor. Proposed reviewer-response tooling in [PR #433](https://github.com/Imbad0202/academic-research-skills/pull/433); the `deep-research three-way-scan` mode and the `academic-paper rebuttal-audit` mode (rescued from the PR's `audit` concept) were integrated from that contribution in v3.12.1.
+**[Yaobin29](https://github.com/Yaobin29)** — Contributor. Proposed reviewer-response tooling in [PR #433](https://github.com/Imbad0202/academic-research-skills/pull/433); the `academic-deep-research three-way-scan` mode and the `academic-paper rebuttal-audit` mode (rescued from the PR's `audit` concept) were integrated from that contribution in v3.12.1.
 
 **[ktao732084-arch](https://github.com/ktao732084-arch)** — Contributor. Expanded the `academic-paper` disclosure system with nine medical-publishing policy targets, target-specific required-fact intake, and fail-closed standalone rendering ([Issue #596](https://github.com/Imbad0202/academic-research-skills/issues/596), [PR #599](https://github.com/Imbad0202/academic-research-skills/pull/599)); expanded the EQUATOR clinical-reporting reference with condensed CARE, STARD and TRIPOD+AI guidance plus a fail-closed study-design routing sequence ([Issue #594](https://github.com/Imbad0202/academic-research-skills/issues/594), [PR #601](https://github.com/Imbad0202/academic-research-skills/pull/601)); and designed and contributed the standalone Chinese-literature resolver, API protocol, and synthetic transport-fixture suite ([Issue #595](https://github.com/Imbad0202/academic-research-skills/issues/595), [PR #600](https://github.com/Imbad0202/academic-research-skills/pull/600)).
 

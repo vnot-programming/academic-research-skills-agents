@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for Crossref client per deep-research/references/crossref_api_protocol.md."""
+"""Tests for Crossref client per academic-deep-research/references/crossref_api_protocol.md."""
 from __future__ import annotations
 
 import http.client

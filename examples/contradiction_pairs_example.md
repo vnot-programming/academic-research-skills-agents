@@ -2,7 +2,7 @@
 
 A documentation example (not an executable fixture) showing how the `synthesis_agent` emits a `cross_paper_tensions[]` inventory in its Step 3b / Contradictions & Resolutions section, and how a scholar reads it. The corpus is a fictional review of *"remote-work productivity"*, with six papers.
 
-Reference: `deep-research/agents/synthesis_agent.md` (Step 3b — Cross-Paper Tension Inventory). The inventory is a **prose contract** — there is no JSON Schema or lint behind it (mirroring the #214 / #261 prose-layer decision, not the #213 schema-layer one): the producer (`synthesis_agent`) and the readers (the scholar, plus the downstream report/integrity LLM agents) all read prose, so machine-validating the YAML shape would prove field presence, not contradiction fidelity.
+Reference: `academic-deep-research/agents/synthesis_agent.md` (Step 3b — Cross-Paper Tension Inventory). The inventory is a **prose contract** — there is no JSON Schema or lint behind it (mirroring the #214 / #261 prose-layer decision, not the #213 schema-layer one): the producer (`synthesis_agent`) and the readers (the scholar, plus the downstream report/integrity LLM agents) all read prose, so machine-validating the YAML shape would prove field presence, not contradiction fidelity.
 
 ---
 

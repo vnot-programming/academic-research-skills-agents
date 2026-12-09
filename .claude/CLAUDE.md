@@ -6,11 +6,11 @@ A suite of Claude Code skills for rigorous academic research, paper writing, pee
 
 | Skill | Purpose | Key Modes |
 |-------|---------|-----------|
-| `deep-research` v2.12.1 | 13-agent research team | full, quick, socratic, review, lit-review, three-way-scan, fact-check, systematic-review |
+| `academic-deep-research` v2.12.1 | 13-agent research team | full, quick, socratic, review, lit-review, three-way-scan, fact-check, systematic-review |
 | `academic-paper` v3.3.1 | 12-agent paper writing | full, plan, outline-only, revision, revision-coach, abstract-only, lit-review, format-convert, citation-check, disclosure, rebuttal-audit |
 | `academic-paper-reviewer` v1.11.1 | Multi-perspective paper review (5 reviewers + optional cross-model DA critique) | full, re-review, quick, methodology-focus, guided, calibration |
 | `academic-pipeline` v3.24.5 | Full pipeline orchestrator | (coordinates all above) |
-| `sr-screener` v1.0.0 | Protocol-driven study screening (2 blinded AI reviewers + adjudicator) | protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report |
+| `academic-sr-screener` v1.0.0 | Protocol-driven study screening (2 blinded AI reviewers + adjudicator) | protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report |
 
 ## v3.24.5 Key Additions (a citation re-check after revision + an exact-title Tier 0 rule + a premise check for a claim the user names)
 
@@ -34,17 +34,17 @@ A suite of Claude Code skills for rigorous academic research, paper writing, pee
 - **The Phase 1 checks count Chinese and Japanese text (#1077).** A Han or kana letter is 1 point and a word is 2, so `[PHASE1-TRIGGER-SHORT]` measures a short Chinese or Japanese trigger, and the manuscript-leak check finds a copied Chinese or Japanese passage in 24-point shingles, still exempt when it also occurs in a metadata-envelope value or the contract. Korean keeps the whitespace count. For text with no Han or kana letter after NFKC, both checks now run NFKC first, and the trigger count also stops counting a lone mark as a word. The leak check has synthetic tests only; no rate on real reviews is measured.
 - **Smaller changes.** The reviewer claim check applies NFC before it matches a quotation (#1074). `citation_compliance_agent` edits the paper draft only in `full` mode, where its Corrected Draft now goes to Phase 6, and returns proposals in `revision` mode (#1068); its Phase Boundary block names both outputs (#1067); standalone citation-check returns a report and rewrites the user's text only on request (#1062). The Zotero and Obsidian adapters send an item or note that fails the schema or a type check to the rejection log instead of writing it to the passport or stopping the run; a Zotero `date` or `issued` that holds a number (such as `"date": 2024`) is now rejected; all three adapters, `folder_scan.py` included, now need `jsonschema`; no real Zotero export or Obsidian vault was run (#1055, #1056, #1058, #1059). Claude Fable 5.2 is a supported session model, with a system-card audit and a routing smoke test but no full pipeline run or reviewer calibration (#1063). A harness-retirement audit trims three sentences (#1034), and `THIRD_PARTY.md` corrects the md-to-word row (#1073, by @ls-open). The prompt-level changes are unmeasured.
 
-## v3.24.2 Key Additions (an honest null for experiment locks + repro_lock alignment + a corrected sr-screener methods sentence)
+## v3.24.2 Key Additions (an honest null for experiment locks + repro_lock alignment + a corrected academic-sr-screener methods sentence)
 
 - **An experiment with no honest lock values can say so (#1049).** An `experiment_provenance[]` entry keeps the `repro_lock` key, and its value may be `null` with a `repro_lock_reason`; a reason beside a populated lock is rejected. Earlier ARS releases reject this form.
 - **`repro_lock` docs, example, gate, and validators agree (#1050).** `check_repro_lock.py` fails a required value that breaks its field's type or value rule (`cross_model.secondary_model_id` may still be null), `planned_vs_executed[].value` accepts only a number or a string, and the D7 text names 3.12.0 as the boundary and fails a post-#260 passport with `legacy_unknown`. Some passports that passed before now fail. The gate text is prompt-level and unmeasured.
-- **The `sr-screener` methods text states what the tool list enforces (#1039).** The reviewers have read-only file tools and no web access; reading only the given file is an instruction.
+- **The `academic-sr-screener` methods text states what the tool list enforces (#1039).** The reviewers have read-only file tools and no web access; reading only the given file is an instruction.
 - **Smaller changes.** SETUP records two checks in which an uploaded skill dispatched a built-in sub-agent in a conversation after a retry, with multi-agent stages untested (#1040); `SETUP.zh-TW` and `README.zh-TW` drop their double em dashes (PR #1044).
 
 ## v3.24.1 Key Additions (plugin installs from a claude.ai account marketplace + reviewer card confirmation + Brazilian Portuguese README)
 
 - **A claude.ai account-marketplace install loads the five core skills (#1035, reported by @thepogodude).** The sync drops symlinks, so `.claude-plugin/plugin.json` now declares the five skill paths and the `skills/` symlink directory is gone; `scripts/check_skill_inventory_parity.py` checks `plugin.json` `skills[]` and fails if a `skills` path exists.
-- **The four plugin agents have hyphenated names, which claude.ai accepts (#1037).** `synthesis-agent`, `research-architect-agent`, `report-compiler-agent`, and `screening-reviewer-agent`; file names and role IDs do not change. The write-scope guard fences old and new names, and an `sr-screener` config with the old plugin-scoped reviewer name dispatches to the new one and keeps its stage identity. On Claude Desktop after the merge, a project session listed all four plugin agents and directly dispatched `academic-research-skills:synthesis-agent`; plain chat lists no plugin agents.
+- **The four plugin agents have hyphenated names, which claude.ai accepts (#1037).** `synthesis-agent`, `research-architect-agent`, `report-compiler-agent`, and `screening-reviewer-agent`; file names and role IDs do not change. The write-scope guard fences old and new names, and an `academic-sr-screener` config with the old plugin-scoped reviewer name dispatches to the new one and keeps its stage identity. On Claude Desktop after the merge, a project session listed all four plugin agents and directly dispatched `academic-research-skills:synthesis-agent`; plain chat lists no plugin agents.
 - **SETUP documents the claude.ai and Claude Desktop install (#1041).** The account marketplace is the recommended claude.ai route and skill upload is the fallback; `docs/CONTROL_AVAILABILITY.md` adds plain-chat and Desktop project/folder columns, with the write-scope guard, tools allowlist, and a full pipeline run marked untested.
 - **Smaller changes.** The reviewer waits for the user to confirm the Reviewer Configuration Cards before Phase 1 (#1030); the README has a Brazilian Portuguese translation (#1032, by @laqueiroz).
 
@@ -62,16 +62,16 @@ A suite of Claude Code skills for rigorous academic research, paper writing, pee
 - **The SessionStart announce shows the update reminder to the user (#999).** Startup and clear set `systemMessage`; the model-facing announce lists command and agent names on two lines, about 2.1 KB less per session.
 - **Smaller changes.** The Obsidian adapter accepts unquoted ISO date years and rejects boolean and superscript-digit years (#988 by @harshajv7981, #989); six lints compare repository paths in POSIX form on Windows (#964, #978 by @daniyyell-dev); the Pi wrapper composes with Pi's structured prompt sections (#985 by @daniyyell-dev); the Socratic mentor's example no longer ranks the user's ideas (#992); `CITATION.cff` gives the author's ORCID iD (#1007).
 
-## v3.23.1 Key Additions (write-scope guard repairs + RFC 4180 CSV reading in `sr-screener` + Gemini 4 Argon as a provisional verifier)
+## v3.23.1 Key Additions (write-scope guard repairs + RFC 4180 CSV reading in `academic-sr-screener` + Gemini 4 Argon as a provisional verifier)
 
 - **Two write-scope guard fail-open paths closed (#972), and the docs state where the fence engages (#974).** Plugin-dispatched Bucket A agents are reported as `academic-research-skills:<agent>`; the guard now strips this plugin's own prefix before the manifest lookup (#971). `hooks/run_guard.sh` no longer trusts a `timeout` that rejects the GNU form, such as Windows `timeout.exe`, which had left every write unchecked (#970). Inline main-session roles carry no agent type and are not fenced; the docs now say so.
-- **`sr-screener` reads CSV exports by RFC 4180 quoting (#979, reported by @paololimo).** `parse_csv` sniffs only the delimiter; quote rules no longer come from a 5,000-character sample, which had split later quoted fields, guessed `'` as the quote character, and read single-column exports with semicolons as semicolon-delimited.
+- **`academic-sr-screener` reads CSV exports by RFC 4180 quoting (#979, reported by @paololimo).** `parse_csv` sniffs only the delimiter; quote rules no longer come from a 5,000-character sample, which had split later quoted fields, guessed `'` as the quote character, and read single-column exports with semicolons as semicolon-delimited.
 - **Gemini 4 Argon is a provisional Google verifier and the recommended Google id (#980).** `gemini-3.1-pro-preview` stays validated; no Gemini smoke script ships, so the Promotion Bakeoff entry gate for a Gemini candidate is pending.
 - **Smaller changes.** A mid-message `[direct-mode]` token is not the escape hatch (#892); lint type checks for `exception_reason` (#965, #977) and a Windows path comparison (#963), contributed by @SID-6921 and @daniyyell-dev; `THIRD_PARTY.md` lists md-to-word (#969, @ls-open). The #892 smoke test does not meet its acceptance rule (Claude Fable 5.1 on a plugin install still honored the token in 3 of 6 sessions), so #892 stays open; no accuracy or performance claim ships.
 
-## v3.23.0 Key Additions (`sr-screener` as a fifth skill + repairs from a pipeline walk-through + evidence and ledger hardening)
+## v3.23.0 Key Additions (`academic-sr-screener` as a fifth skill + repairs from a pipeline walk-through + evidence and ledger hardening)
 
-- **A fifth skill, `sr-screener` v1.0.0 (#919, contributed by @erfanz97).** It turns a review protocol into eligibility rules the user confirms, then screens titles/abstracts and full texts with two blinded reviewer subagents and a third-reviewer adjudicator; reviewers default to Sonnet, never a smaller model. Standard-library scripts parse, de-duplicate, merge, and write a screening log, RIS groups, PRISMA 2020 counts, a methods draft, and a `literature_corpus[]` file; spreadsheet exports neutralise formula text, including after a `;`, tab, quote, or line break (#951). Tests use synthetic records; no screening-accuracy claim ships.
+- **A fifth skill, `academic-sr-screener` v1.0.0 (#919, contributed by @erfanz97).** It turns a review protocol into eligibility rules the user confirms, then screens titles/abstracts and full texts with two blinded reviewer subagents and a third-reviewer adjudicator; reviewers default to Sonnet, never a smaller model. Standard-library scripts parse, de-duplicate, merge, and write a screening log, RIS groups, PRISMA 2020 counts, a methods draft, and a `literature_corpus[]` file; spreadsheet exports neutralise formula text, including after a `;`, tab, quote, or line break (#951). Tests use synthetic records; no screening-accuracy claim ships.
 - **Repairs from a paper walk-through of a default pipeline run (#925-#929).** The v3.6.7 Audit Artifact Gate is opt-in (`ARS_AUDIT_ARTIFACT_GATE=1` plus consent), and the orchestrator asks once whether the paper reports the scholar's own experiments (#925). Constraints set for a run live in `standing_constraints[]` in the user's words and are quoted to each later dispatch whose stage they apply to (Stage 3/3' reviewer dispatches excepted; there they act at the checkpoints); a declined-only Major re-review gets a limitations-only revision path (#927). The integrity gates follow one rule set and treat `UNVERIFIABLE_ACCESS` as a note (#926); Stages 5-6 produce only requested files (#928); opt-in switches surface Stage 5 refusals at Stage 4.5 (#929).
 - **Evidence and ledger hardening.** The Stage 2.5/4.5 checkpoints replay evidence rows from a folder the orchestrator names, and a report naming another folder does not pass (#933, #948); the evidence-row CLI refuses advisory rows by name (#947). A source the gate judges `NOT_FOUND` goes into `excluded_sources[]` and stays out of later writer dispatches, and abstracts are checked against the revised body (#936). Ledger readers report parse failures without quoting file text, and the run ledger is read only through `show` or `report` (#898, #945); writers share one atomic write (#946).
 - **Smaller changes.** Per-source method weaknesses in reading outputs (#916); a review-form note at a fixed point, with no default (#921); held-out overclaim cases from ScientistTwo (#915); Schema 1 aligned with `research_question_agent` (#938); `/ars-citation-check` inherits the session model (#912); acronym-check and marker-lint repairs (#906, #923); a `MODE_REGISTRY` count fix (#944); an OpenClaw port listed in `THIRD_PARTY.md` (#910). Prompt-level changes are unmeasured.
@@ -175,7 +175,7 @@ A suite of Claude Code skills for rigorous academic research, paper writing, pee
 
 ## v3.15 Key Additions (release-gate hardening + prompt-debt retirement round 2 + defrift locks)
 
-- **Prompt-debt retirement round 2 (#489 → #490).** Deep-scanned the 17 agents the #476 pass deferred (all 5 academic-pipeline, 5 deep-research, 5 academic-paper, field_analyst, compliance_agent) via 4 parallel batches + codex cross-model challenge. 13 findings (2 P1 + 11 P2, 2 user-rejected): both `socratic_mentor` agents carried live self-contradictions (stale "quit after 15 rounds" vs documented typical 20-30) — auto-end machinery merged to a single authority per file, threshold 30; the repo-wide stale "hook deferred to #134" enforcement sentence (false since PR #294) rewritten at 29 surfaces; few-shot/duplication trims across 7 agents. The 2026-06-10 F-007 negative-framing deferred item closes as verified-no-rewrite-needed. Report: `audits/harness-retirement-2026-07-04.md`.
+- **Prompt-debt retirement round 2 (#489 → #490).** Deep-scanned the 17 agents the #476 pass deferred (all 5 academic-pipeline, 5 academic-deep-research, 5 academic-paper, field_analyst, compliance_agent) via 4 parallel batches + codex cross-model challenge. 13 findings (2 P1 + 11 P2, 2 user-rejected): both `socratic_mentor` agents carried live self-contradictions (stale "quit after 15 rounds" vs documented typical 20-30) — auto-end machinery merged to a single authority per file, threshold 30; the repo-wide stale "hook deferred to #134" enforcement sentence (false since PR #294) rewritten at 29 surfaces; few-shot/duplication trims across 7 agents. The 2026-06-10 F-007 negative-framing deferred item closes as verified-no-rewrite-needed. Report: `audits/harness-retirement-2026-07-04.md`.
 - **Defrift locks (#491 → #492).** `check_v3_9_2_phase_boundary.py` invariant 4 pins the canonical enforcement sentence verbatim across all 23 Bucket A blocks (the drift class that sat wrong for a month now fails CI); new `check_setup_cross_model_parity.py` pins SETUP en/zh-TW `ARS_CROSS_MODEL` examples to each other and to the canonical model tables (table-column-scoped after a codex P1); local pytest manifest gains the v3.9.4 temporal test whose CI-only coverage caused a local-green/CI-red split (58 → 60 entries).
 - **Release-gate hardening (#483, #487, #486).** `check_changelog_covers_merges.py` pre-tag gate (every release-worthy merge since the previous tag must be documented in CHANGELOG, fail-closed); version-consistency invariants 9-11 (release-notes body ≥100 chars, Last-Updated within ±7 days of the CHANGELOG date, Key-Additions heading matches suite version) + a `tag-version-match.yml` gate re-running the full lint at tag time; command-invariants gate pinning the SessionStart announce list to the actual 16-command inventory (announce list had drifted twice).
 - **DOI badge fix (#482).** Served from shields.io (Zenodo's badge endpoint rate-limits GitHub's image proxy); link target stays the concept DOI.
@@ -193,7 +193,7 @@ A suite of Claude Code skills for rigorous academic research, paper writing, pee
 - **Write-scope guard: `CLAUDE.md` dropped from infra-protected globs (#459).** Closes the residual half of #448/#449. Under the git-clone + symlink install layout `plugin_root` collapses onto `workspace_root`, so the bare `CLAUDE.md` / `.claude/CLAUDE.md` infra globs re-denied the user's own `CLAUDE.md`. `CLAUDE.md` is documentation, not a load-bearing enforcement file, so it is removed from the infra list; every load-bearing file (guard script, manifest, hooks, plugin metadata, agent frontmatter, lint) stays protected.
 - **Windows Python hook portability + graceful no-Python degradation (#454).** The PreToolUse write-scope guard is now launched via a cross-platform `hooks/run_guard.sh` that finds a real interpreter (rejecting the 0-byte Microsoft Store `python3` stub) and runs the guard as a time-bounded supervised subprocess; if no interpreter is found or the guard misbehaves, the launcher emits a valid pass-through and never spams the hook log.
 - **Provider-agnostic cross-model verification (#455).** The cross-model verification layer accepts OpenAI-compatible endpoints (MiMo, DeepSeek, self-hosted) alongside first-party OpenAI, with the grounded first-party path preserved and never silently downgraded.
-- **Opt-in Socratic adjacent-framing probe (#461; `deep-research` 2.10.0 → 2.11.0).** When `ARS_SOCRATIC_ADJACENT_PROBE=1`, the Socratic Mentor may surface ONE adjacent research framing as a pure question during exploratory Layer-1 framing (STORM-borrowed perspective expansion). Default OFF, prose-layer only, Kong L2 verb-test bounded.
+- **Opt-in Socratic adjacent-framing probe (#461; `academic-deep-research` 2.10.0 → 2.11.0).** When `ARS_SOCRATIC_ADJACENT_PROBE=1`, the Socratic Mentor may surface ONE adjacent research framing as a pure question during exploratory Layer-1 framing (STORM-borrowed perspective expansion). Default OFF, prose-layer only, Kong L2 verb-test bounded.
 
 Spec: `docs/design/2026-06-16-448-infra-protection-plugin-root-scope-spec.md` (+ the #454/#453/adjacent-probe design docs).
 
@@ -267,8 +267,8 @@ Spec: `docs/design/2026-05-12-ars-v3.7.3-claim-faithfulness-and-contaminated-sou
 **External motivation:** Zhao et al. arXiv:2605.07723 (2026-05) §3 — cross-index triangulation across multiple bibliographic indexes is a viable false-positive-reduction strategy for hallucinated-citation detection. v3.7.3 shipped single-index (Semantic Scholar) detection; v3.9.0 extends to three-index triangulation (S2 + OpenAlex + Crossref) as **advisory evidence only**. Terminal gate behavior unchanged from v3.7.3.
 
 **Schema additions (additive):**
-- `contamination_signals.openalex_unmatched` (optional bool) — per `deep-research/references/openalex_api_protocol.md`.
-- `contamination_signals.crossref_unmatched` (optional bool) — per `deep-research/references/crossref_api_protocol.md`.
+- `contamination_signals.openalex_unmatched` (optional bool) — per `academic-deep-research/references/openalex_api_protocol.md`.
+- `contamination_signals.crossref_unmatched` (optional bool) — per `academic-deep-research/references/crossref_api_protocol.md`.
 - Manual-entry not-rule extends from `required: [semantic_scholar_unmatched]` to `anyOf: [s2, openalex, crossref]` — manual entries cannot carry any lookup unmatched field. Preprint flag remains exempt (heuristic, not lookup).
 
 **Finalizer 4-tier advisory matrix (all advisory, gate unchanged):**
@@ -294,7 +294,7 @@ Spec: `docs/design/2026-05-17-ars-v3.9.0-cross-index-triangulation-measurement-s
 
 - **Claude Code plugin packaging**: ARS now installs in one line via `/plugin marketplace add Imbad0202/academic-research-skills` + `/plugin install academic-research-skills`. The traditional `git clone + symlink to ~/.claude/skills/` flow continues to work — both tracks are first-class. Repo gains four top-level directories: `.claude-plugin/`, `commands/`, `agents/`, `hooks/`, plus a `skills/` symlink dir; existing 4 skill directories untouched.
 - **10 slash commands** (`commands/ars-*.md`) mapping `MODE_REGISTRY.md` entries to `/ars-<mode>` triggers — `sonnet` pinned in frontmatter for the light modes (cost routing); the heavy modes (`full`, `reviewer`, `revision-coach`) inherit the session model (the original v3.7.0 `opus` floor was retired in the 2026-06 Fable 5 harness pass — under a stronger session model a floor becomes a downgrade ceiling), no Haiku.
-- **3 plugin-shipped agents** (`agents/*_agent.md`) as relative symlinks to the v3.6.7-hardened downstream agents in `deep-research/agents/` (materialized to real byte-identical copies in #413 — symlinks break Windows checkouts and zip installs; `scripts/check_agents_mirror_sync.py` now pins the byte-equality in CI). Source frontmatter gains `model: inherit` so an Opus session keeps Opus agents while the user's PreToolUse `warn-agent-no-model.sh` hook gates Haiku at dispatch.
+- **3 plugin-shipped agents** (`agents/*_agent.md`) as relative symlinks to the v3.6.7-hardened downstream agents in `academic-deep-research/agents/` (materialized to real byte-identical copies in #413 — symlinks break Windows checkouts and zip installs; `scripts/check_agents_mirror_sync.py` now pins the byte-equality in CI). Source frontmatter gains `model: inherit` so an Opus session keeps Opus agents while the user's PreToolUse `warn-agent-no-model.sh` hook gates Haiku at dispatch.
 - **SessionStart announce hook** (`hooks/hooks.json` + `scripts/announce-ars-loaded.sh`) lists the 10 slash commands + 3 agents + token-budget pointer when the plugin loads. Bash 3.2 compatible.
 - **Phase 2.2 scope reduction note**: a `SubagentStop → run_codex_audit.sh` cross-model audit hook was scoped out for v3.7.0 (contract gap: hook payload carries no stage/deliverable; invoker boundary: same-session in-LLM Bash forbidden by the wrapper). Deferred to a future release.
 
@@ -323,7 +323,7 @@ Spec: `docs/design/2026-05-17-ars-v3.9.0-cross-index-triangulation-measurement-s
 
 ## v3.6.5 Key Additions
 
-- **Material Passport `literature_corpus[]` consumer integration in Phase 1**: `deep-research/agents/bibliography_agent.md` and `academic-paper/agents/literature_strategist_agent.md` now read `literature_corpus[]` via the **corpus-first, search-fills-gap** flow when the passport carries a non-empty corpus. Both consumers follow the same five-step shared flow (Step 0 presence detection → Step 1 pre-screen → Step 2 search-fills-gap → Step 3 merge → Step 4 emit Search Strategy report) and the same four Iron Rules (Same criteria / No silent skip / No corpus mutation / Graceful fallback on parse failure).
+- **Material Passport `literature_corpus[]` consumer integration in Phase 1**: `academic-deep-research/agents/bibliography_agent.md` and `academic-paper/agents/literature_strategist_agent.md` now read `literature_corpus[]` via the **corpus-first, search-fills-gap** flow when the passport carries a non-empty corpus. Both consumers follow the same five-step shared flow (Step 0 presence detection → Step 1 pre-screen → Step 2 search-fills-gap → Step 3 merge → Step 4 emit Search Strategy report) and the same four Iron Rules (Same criteria / No silent skip / No corpus mutation / Graceful fallback on parse failure).
 - **PRE-SCREENED reproducibility block**: Search Strategy reports gain a PRE-SCREENED FROM USER CORPUS block enumerating included / excluded / skipped corpus entries, with F3 zero-hit note and F4a–F4f provenance reporting that compose around partial declaration of `obtained_via` / `obtained_at`. `final_included = pre_screened_included[] ∪ external_included[]` stays neutral — no provenance tags on bibliography entries or literature matrix rows.
 - **Consumer protocol reference**: `academic-pipeline/references/literature_corpus_consumers.md` carries the canonical PRE-SCREENED template, BAD/GOOD examples, four Iron Rules, and per-consumer reading instructions. Both consumer agents backpoint to this reference.
 - **CI lint** `scripts/check_corpus_consumer_protocol.py` enforcing nine protocol invariants with manifest-driven consumer list (`scripts/corpus_consumer_manifest.json`).
@@ -352,7 +352,7 @@ Spec: `docs/design/2026-05-17-ars-v3.9.0-cross-index-triangulation-measurement-s
 
 ## v3.5.1 Key Additions
 
-- **Opt-in Socratic reading-check probe**: new §"Optional Reading Probe Layer" in `deep-research/agents/socratic_mentor_agent.md`. Gated by `ARS_SOCRATIC_READING_PROBE=1`. Fires at most once per goal-oriented Socratic session when the user has cited a specific paper. Decline is logged without penalty. Outcome is recorded inline in the Research Plan Summary and carried into the Stage 6 AI Self-Reflection Report. No new agent, no new mode, no schema change. See `docs/design/2026-04-22-ars-v3.7.3-reading-check-probe-design.md`.
+- **Opt-in Socratic reading-check probe**: new §"Optional Reading Probe Layer" in `academic-deep-research/agents/socratic_mentor_agent.md`. Gated by `ARS_SOCRATIC_READING_PROBE=1`. Fires at most once per goal-oriented Socratic session when the user has cited a specific paper. Decline is logged without penalty. Outcome is recorded inline in the Research Plan Summary and carried into the Stage 6 AI Self-Reflection Report. No new agent, no new mode, no schema change. See `docs/design/2026-04-22-ars-v3.7.3-reading-check-probe-design.md`.
 
 ## v3.5 Key Additions
 
@@ -367,7 +367,7 @@ Spec: `docs/design/2026-05-17-ars-v3.9.0-cross-index-triangulation-measurement-s
 
 ## v3.3 Key Additions
 
-- **Semantic Scholar API Verification**: Tier 0 programmatic reference verification. See `deep-research/references/semantic_scholar_api_protocol.md`.
+- **Semantic Scholar API Verification**: Tier 0 programmatic reference verification. See `academic-deep-research/references/semantic_scholar_api_protocol.md`.
 - **Anti-Leakage Protocol**: Knowledge isolation prioritizing session materials over LLM memory. See `academic-paper/references/anti_leakage_protocol.md`.
 - **VLM Figure Verification**: Optional closed-loop figure verification via vision LLM. See `academic-paper/references/vlm_figure_verification.md`.
 - **Score Trajectory Protocol**: Per-dimension rubric score delta tracking across revision rounds. See `academic-pipeline/references/score_trajectory_protocol.md`.
@@ -410,7 +410,7 @@ Otherwise, classify the user's input:
 3. **Ambiguous intent, no materials** — user provides no artifacts and no clear request:
    → Clarify per `shared/references/intent_clarification_protocol.md`.
 
-**Screening boundary (sr-screener):** a request to screen records the user already has (database exports, pasted abstracts, full-text PDFs) against a review's eligibility criteria, or to build a screening protocol, pilot the screening, adjudicate screening conflicts, audit exclusions, or report the selection counts, routes to `sr-screener`. A request to write a literature review, or to run a systematic review, meta-analysis, or PRISMA report, does not route to `sr-screener`. Screening starts only when the user asks for it: `deep-research` `systematic-review` mode may mention `sr-screener`, but never hands over to it automatically.
+**Screening boundary (academic-sr-screener):** a request to screen records the user already has (database exports, pasted abstracts, full-text PDFs) against a review's eligibility criteria, or to build a screening protocol, pilot the screening, adjudicate screening conflicts, audit exclusions, or report the selection counts, routes to `academic-sr-screener`. A request to write a literature review, or to run a systematic review, meta-analysis, or PRISMA report, does not route to `academic-sr-screener`. Screening starts only when the user asks for it: `academic-deep-research` `systematic-review` mode may mention `academic-sr-screener`, but never hands over to it automatically.
 
 **Anti-pattern (caused #133):** Receiving ambiguous cross-phase materials and silently auto-routing to a single-phase agent based on which phase the materials "look closest to." This bypasses orchestrator-level reconciliation and lets the subagent inherit the full ambiguity without independent oversight.
 <!-- routing-core:end -->
@@ -421,9 +421,9 @@ Otherwise, classify the user's input:
 
 1. **academic-pipeline vs individual skills**: academic-pipeline = full pipeline orchestrator (research → write → integrity → review → revise → final integrity → finalize). If the user only needs a single function (just research, just write, just review), trigger the corresponding skill directly without the pipeline.
 
-2. **deep-research vs academic-paper**: Complementary. deep-research = upstream research engine (investigation + fact-checking), academic-paper = downstream publication engine (paper writing + bilingual abstracts). Recommended flow: deep-research → academic-paper.
+2. **academic-deep-research vs academic-paper**: Complementary. academic-deep-research = upstream research engine (investigation + fact-checking), academic-paper = downstream publication engine (paper writing + bilingual abstracts). Recommended flow: academic-deep-research → academic-paper.
 
-3. **deep-research socratic vs full**: socratic = guided Socratic dialogue to help users clarify their research question. full = direct production of research report. When the user's research question is unclear, suggest socratic mode.
+3. **academic-deep-research socratic vs full**: socratic = guided Socratic dialogue to help users clarify their research question. full = direct production of research report. When the user's research question is unclear, suggest socratic mode.
 
 4. **academic-paper plan vs full**: plan = chapter-by-chapter guided planning via Socratic dialogue. full = direct paper production. When the user wants to think through their paper structure, suggest plan mode.
 
@@ -431,7 +431,7 @@ Otherwise, classify the user's input:
 
 6. **rebuttal-audit vs revision-coach (input-shape gate)**: both touch reviewer comments, so route by INPUT SHAPE, not verbs. Route to `academic-paper rebuttal-audit` ONLY when the user supplies BOTH the reviewer comments AND an existing rebuttal/response draft to evaluate (it does advisory QA, generates nothing). If only reviewer comments are present (no draft yet), route to `revision-coach` (it generates a Response Letter Skeleton). If unclear which, clarify rather than guess. `rebuttal-audit` is standalone/advisory and never emits Schema 11 or marks anything verified.
 7. **research-ethics correspondence vs peer review (#668, #907)**: when the user says, or the pasted text shows, that the comments may come from a research ethics or human-subjects protection review (for example, from a research ethics committee or an institutional review board (IRB)), load `academic-paper/references/committee_correspondence_protocol.md` for the `revision-coach` committee-correspondence variant. The Activation gate in `committee_correspondence_protocol.md` decides which comments this variant covers and what to quote from the user before taking it; comments that the gate excludes take normal `revision-coach` (#907). Formal tone and words such as “required” do not establish authority. That branch preserves the source and emits its separate concern tracker; it never emits reviewer priority/severity, Schema 11, a determination, or a resolution claim.
-8. **sr-screener vs deep-research systematic-review**: route to `sr-screener` when the user wants eligibility decisions on records they already have (database exports, pasted abstracts, full-text PDFs), or a screening protocol, pilot, conflict adjudication, exclusion audit, or selection-process report. Route to `deep-research` `systematic-review` when the user wants the review itself (question, search, synthesis, PRISMA report). A bare "systematic review" or "PRISMA" request stays with `deep-research`; PRISMA flow numbers for a finished screening go to `sr-screener` `report`. `sr-screener` owns screening decisions; the other skills read its `literature_corpus[]` output and do not re-screen it. Screening starts only when the user asks for it; `systematic-review` mode never hands over to `sr-screener` automatically (routing core, Screening boundary).
+8. **academic-sr-screener vs academic-deep-research systematic-review**: route to `academic-sr-screener` when the user wants eligibility decisions on records they already have (database exports, pasted abstracts, full-text PDFs), or a screening protocol, pilot, conflict adjudication, exclusion audit, or selection-process report. Route to `academic-deep-research` `systematic-review` when the user wants the review itself (question, search, synthesis, PRISMA report). A bare "systematic review" or "PRISMA" request stays with `academic-deep-research`; PRISMA flow numbers for a finished screening go to `academic-sr-screener` `report`. `academic-sr-screener` owns screening decisions; the other skills read its `literature_corpus[]` output and do not re-screen it. Screening starts only when the user asks for it; `systematic-review` mode never hands over to `academic-sr-screener` automatically (routing core, Screening boundary).
 
 ## Key Rules
 
@@ -444,7 +444,7 @@ Otherwise, classify the user's input:
 ## Full Academic Pipeline
 
 ```
-deep-research (socratic/full)
+academic-deep-research (socratic/full)
   → academic-paper (plan/full)
     → integrity check (Stage 2.5)
       → academic-paper-reviewer (full/guided)
@@ -457,7 +457,7 @@ deep-research (socratic/full)
 
 ## Handoff Protocol
 
-### deep-research → academic-paper
+### academic-deep-research → academic-paper
 Materials: RQ Brief, Methodology Blueprint, Annotated Bibliography, Synthesis Report, INSIGHT Collection
 
 ### academic-paper → academic-paper-reviewer
@@ -466,7 +466,7 @@ Materials: Complete paper text. field_analyst_agent auto-detects domain and conf
 ### academic-paper-reviewer → academic-paper (revision)
 Materials: Editorial Decision Letter, Revision Roadmap, Per-reviewer detailed comments
 
-### deep-research → sr-screener → academic-paper (systematic reviews)
+### academic-deep-research → academic-sr-screener → academic-paper (systematic reviews)
 Materials in: screening protocol source (proposal, PROSPERO record, or `systematic-review` mode protocol), database exports (RIS, PubMed .nbib, Web of Science, CSV), full-text PDFs. Materials out: `*_literature_corpus.yaml` (`literature_corpus[]` entries for the Material Passport), PRISMA 2020 counts, methods draft, exclusion reasons, screening log.
 
 ## Version Info

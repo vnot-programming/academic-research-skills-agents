@@ -3,7 +3,7 @@
  "variant_round1": "post-#505 exemption sharpening, intermediate wording (before the codex-review P2 refinement)",
  "variant_final": "post-#505 FINAL shipped wording (adds: generic demographic descriptor is not a named population; decorated-title rule covers single-topic subtitles 'X in/among Z')",
  "judge_model": "claude-sonnet-5 (Claude Code Agent tool, isolated sub-agents, batch of 6 items, 4 shells + 2 domain-native per batch)",
- "judge_input": "verbatim '## Wording-Pattern Advisory' section from deep-research/agents/socratic_mentor_agent.md (variant under test), plus the six batch items; no other context",
+ "judge_input": "verbatim '## Wording-Pattern Advisory' section from academic-deep-research/agents/socratic_mentor_agent.md (variant under test), plus the six batch items; no other context",
  "decision_rule": "advisory fires / stays silent per item, judged independently; boolean JSON verdict is the record even where an agent's prose contradicts it (one such prose-verdict inversion observed in post_505_final_rep1 on the ti-002/ti-004/ti-007 batch)",
  "thresholds_inherited_from": "evals/gold/rq_framing_patterns/manifest.yaml (FNR < 0.30, FPR < 0.20)",
  "baseline": "measurement-2026-07-11.json (pre-#503 / post-#503 variants)",

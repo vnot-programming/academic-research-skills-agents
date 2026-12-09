@@ -62,8 +62,8 @@ AUTHORITATIVE_REL = "shared/ground_truth_isolation_pattern.md"
 
 # Files that must inline the principle verbatim + carry a backpoint.
 HOTSPOT_AGENTS = (
-    "deep-research/agents/source_verification_agent.md",
-    "deep-research/agents/bibliography_agent.md",
+    "academic-deep-research/agents/source_verification_agent.md",
+    "academic-deep-research/agents/bibliography_agent.md",
     "academic-paper/agents/revision_coach_agent.md",  # #883
     # #890: dispatch and passport-import surfaces; the inventory, ranking, and
     # uncovered surfaces are in
@@ -74,30 +74,30 @@ HOTSPOT_AGENTS = (
     "academic-paper/agents/literature_strategist_agent.md",
     "academic-paper-reviewer/agents/field_analyst_agent.md",
     "academic-paper-reviewer/agents/editorial_synthesizer_agent.md",
-    "deep-research/agents/risk_of_bias_agent.md",
-    "deep-research/agents/timeline_extraction_agent.md",
-    "deep-research/agents/editor_in_chief_agent.md",
-    "deep-research/agents/devils_advocate_agent.md",
-    "deep-research/agents/ethics_review_agent.md",
+    "academic-deep-research/agents/risk_of_bias_agent.md",
+    "academic-deep-research/agents/timeline_extraction_agent.md",
+    "academic-deep-research/agents/editor_in_chief_agent.md",
+    "academic-deep-research/agents/devils_advocate_agent.md",
+    "academic-deep-research/agents/ethics_review_agent.md",
     "shared/agents/compliance_agent.md",
     # #894: receivers that fetch or read third-party text through their own tool
     # calls; see docs/design/2026-09-24-894-instruction-data-boundary-tool-calls.md.
     "academic-paper/agents/formatter_agent.md",
     "academic-paper/agents/citation_compliance_agent.md",
-    "deep-research/agents/synthesis_agent.md",
+    "academic-deep-research/agents/synthesis_agent.md",
     "academic-paper/agents/draft_writer_agent.md",
-    "deep-research/agents/report_compiler_agent.md",
+    "academic-deep-research/agents/report_compiler_agent.md",
     # #894: the main session's home. Every install path loads a skill's
     # SKILL.md when the skill runs; .claude/CLAUDE.md loads only in a checkout.
     "academic-paper/SKILL.md",
     "academic-paper-reviewer/SKILL.md",
     "academic-pipeline/SKILL.md",
-    "deep-research/SKILL.md",
-    # sr-screener: every screening call reads third-party record text
+    "academic-deep-research/SKILL.md",
+    # academic-sr-screener: every screening call reads third-party record text
     # (titles, abstracts, full-text PDFs). The reviewer subagent is the
     # receiver; SKILL.md is the main session's home (quick mode).
-    "sr-screener/SKILL.md",
-    "sr-screener/agents/screening_reviewer_agent.md",
+    "academic-sr-screener/SKILL.md",
+    "academic-sr-screener/agents/screening_reviewer_agent.md",
 )
 
 

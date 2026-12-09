@@ -4,9 +4,9 @@ This file holds the canonical per-source method-weakness rules for ARS reading o
 
 | Surface | Where the block sits |
 |---|---|
-| `deep-research/templates/evidence_assessment_template.md` | §4 Methodological Quality |
-| `deep-research/SKILL.md` | Three-Way Scan Mode, WHAT field |
-| `deep-research/agents/bibliography_agent.md` | Step 5 Annotated Bibliography |
+| `academic-deep-research/templates/evidence_assessment_template.md` | §4 Methodological Quality |
+| `academic-deep-research/SKILL.md` | Three-Way Scan Mode, WHAT field |
+| `academic-deep-research/agents/bibliography_agent.md` | Step 5 Annotated Bibliography |
 | `academic-paper/agents/literature_strategist_agent.md` | Annotated Bibliography |
 
 Why the rules exist: a free-text "strengths and limitations" line gives no way to tell a weakness the authors stated from one the reader guessed, or a checked absence from an unchecked one. ScientistTwo (Nam et al., 2026, arXiv:2609.19644, Appendix C) shows the named-design-plus-failure-condition format; its items are unlabelled inferences with no locator, and it adds a research-direction field, so ARS takes the format and not those two parts.

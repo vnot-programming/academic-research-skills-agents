@@ -155,7 +155,7 @@
         },
         "rule_anchor": {
           "type": "string",
-          "pattern": "^(shared|deep-research|academic-paper|academic-paper-reviewer)/"
+          "pattern": "^(shared|academic-deep-research|academic-paper|academic-paper-reviewer)/"
         }
       }
     }

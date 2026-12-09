@@ -1,7 +1,7 @@
 # Example Material Passport with populated repro_lock block.
 # Validates with `python scripts/check_repro_lock.py examples/passport_with_repro_lock.yaml`.
 
-origin_skill: deep-research
+origin_skill: academic-deep-research
 origin_mode: full
 origin_date: "2026-04-15T10:00:00Z"
 verification_status: VERIFIED

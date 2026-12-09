@@ -12,7 +12,7 @@ from pathlib import Path
 TARGETS = {
     "ars-full": "academic-pipeline",
     "ars-reviewer": "academic-paper-reviewer",
-    "ars-3w": "deep-research",
+    "ars-3w": "academic-deep-research",
     **{f"ars-{mode}": "academic-paper" for mode in (
         "plan", "outline", "revision", "revision-coach", "rebuttal-audit",
         "abstract", "lit-review", "format-convert", "citation-check", "disclosure",

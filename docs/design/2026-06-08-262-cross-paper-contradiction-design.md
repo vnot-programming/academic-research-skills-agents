@@ -2,7 +2,7 @@
 
 **Status**: design (2026-06-08)
 **Issue**: [#262](https://github.com/Imbad0202/academic-research-skills/issues/262) (Kong et al. 2026 META #255, Tier B)
-**Target agent**: `deep-research/agents/synthesis_agent.md`
+**Target agent**: `academic-deep-research/agents/synthesis_agent.md`
 **Paper anchor**: Kong et al. 2026 (arXiv:2605.18661, L. Kong, "Roadmap & User Guide") §7.4.2 — "systems increasingly retrieve and summarize individual papers well, but still struggle with multi-paper relational reasoning, methodological lineage, and cross-paper contradictions."
 **Sibling precedent**: [#261](https://github.com/Imbad0202/academic-research-skills/issues/261) (figure/table fidelity, prose-layer) and [#214](https://github.com/Imbad0202/academic-research-skills/issues/214) (synthesis sub-claim inventory, prose-layer) — both shipped prose-layer-only because producer and consumer are LLM agents, not a deterministic parser.
 

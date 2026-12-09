@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for arXiv client per deep-research/references/arxiv_api_protocol.md.
+"""Tests for arXiv client per academic-deep-research/references/arxiv_api_protocol.md.
 
 Mirrors test_crossref_client.py. arXiv API differs from Crossref in three
 ways the tests exercise: (1) the response is Atom XML, not JSON; (2) the

@@ -296,7 +296,7 @@ Higher letter = better trade-off on that axis. No option is universally `H/H/H/H
 **Options:**
 
 - **B1: Closed enum (canonical stage_id)** — one fixed list (e.g., PRISMA-trAIce 6 stages + a "drafting" alias) applied universally.
-- **B2: Open enum (any string, recommended values per ARS mode)** — user supplies stage label freely; ARS validates against recommended-list per mode (deep-research / academic-paper / etc.) but does not reject novel values.
+- **B2: Open enum (any string, recommended values per ARS mode)** — user supplies stage label freely; ARS validates against recommended-list per mode (academic-deep-research / academic-paper / etc.) but does not reject novel values.
 - **B3: Closed enum + `other_label` escape hatch** — fixed list with a single fallback bucket carrying user-provided free text.
 - **B4: Two-track schema (PRISMA-trAIce SLR stages vs general writing stages, by mode)** — `systematic-review` mode uses PRISMA-trAIce 6-stage enum; other modes use a 4-stage writing enum (research / drafting / revision / copyediting).
 - **B5: Hierarchical taxonomy (controlled top-level + mode-specific substage aliases)** — top-level (research / production / review) with mode-specific aliases (`research → search → screening` for SLR; `production → outlining → drafting` for academic-paper).
@@ -442,7 +442,7 @@ The 4-anchor matrix gives no clear answer. The four anchors' disclosure-location
 
 **Q2 — Should stage taxonomy be SLR-centric, general, or hierarchical?**
 
-PRISMA-trAIce specifies a 6-stage SLR taxonomy (M3.a); ICMJE / Nature / IEEE all use unstructured stage language. The matrix supports SLR-centric (B1) only for `systematic-review` mode; for other ARS modes (deep-research / academic-paper), a B2/B3/B4/B5 option may serve better. Open question: should ARS treat `systematic-review` mode as a special case, or unify under one hierarchical taxonomy (B5) that absorbs SLR as a sub-tree?
+PRISMA-trAIce specifies a 6-stage SLR taxonomy (M3.a); ICMJE / Nature / IEEE all use unstructured stage language. The matrix supports SLR-centric (B1) only for `systematic-review` mode; for other ARS modes (academic-deep-research / academic-paper), a B2/B3/B4/B5 option may serve better. Open question: should ARS treat `systematic-review` mode as a special case, or unify under one hierarchical taxonomy (B5) that absorbs SLR as a sub-tree?
 
 **Q3 — Is per-stage prompt disclosure mandatory or conditional on policy choice?**
 

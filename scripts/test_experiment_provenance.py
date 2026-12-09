@@ -61,9 +61,9 @@ MANIFEST_SCHEMA = PASSPORT / "claim_intent_manifest.schema.json"
 INTEGRITY_AGENT = REPO / "academic-pipeline/agents/integrity_verification_agent.md"
 ORCHESTRATOR = REPO / "academic-pipeline/agents/pipeline_orchestrator_agent.md"
 WRITER_PROMPTS = {
-    "synthesis_agent": REPO / "deep-research/agents/synthesis_agent.md",
+    "synthesis_agent": REPO / "academic-deep-research/agents/synthesis_agent.md",
     "draft_writer_agent": REPO / "academic-paper/agents/draft_writer_agent.md",
-    "report_compiler_agent": REPO / "deep-research/agents/report_compiler_agent.md",
+    "report_compiler_agent": REPO / "academic-deep-research/agents/report_compiler_agent.md",
 }
 
 MANIFEST_ID = "M-2026-06-08T09:10:00Z-1a2b"

@@ -27,9 +27,9 @@ from _skill_lint import check_marker_copies  # noqa: E402
 
 CANONICAL = Path("shared/references/per_source_method_weaknesses.md")
 SURFACES = (
-    Path("deep-research/templates/evidence_assessment_template.md"),
-    Path("deep-research/SKILL.md"),
-    Path("deep-research/agents/bibliography_agent.md"),
+    Path("academic-deep-research/templates/evidence_assessment_template.md"),
+    Path("academic-deep-research/SKILL.md"),
+    Path("academic-deep-research/agents/bibliography_agent.md"),
     Path("academic-paper/agents/literature_strategist_agent.md"),
 )
 BEGIN = "<!-- method-weaknesses:begin -->"

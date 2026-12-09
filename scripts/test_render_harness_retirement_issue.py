@@ -28,7 +28,7 @@ def test_current_manifest_renders_complete_bucket_a_inventory(manifest: dict) ->
     body = render_issue("2026-08", manifest)
 
     assert "All 23 Bucket A agents" in body
-    assert "`deep-research` (×10):" in body
+    assert "`academic-deep-research` (×10):" in body
     assert "`academic-paper` (×7):" in body
     assert "`academic-paper-reviewer` (×6):" in body
     assert "`timeline_extraction_agent`" in body
@@ -47,7 +47,7 @@ def test_added_bucket_a_agent_updates_total_and_group_without_code_change(
     mutated = copy.deepcopy(manifest)
     mutated["agents"]["future_research_agent"] = {
         "bucket": "A",
-        "skill": "deep-research",
+        "skill": "academic-deep-research",
         "phase": "9",
         "allowed_write_globs": ["phase9_*/**"],
     }
@@ -55,7 +55,7 @@ def test_added_bucket_a_agent_updates_total_and_group_without_code_change(
     body = render_issue("2026-08", mutated)
 
     assert "All 24 Bucket A agents" in body
-    assert "`deep-research` (×11):" in body
+    assert "`academic-deep-research` (×11):" in body
     assert body.count("`future_research_agent`") == 1
 
 

@@ -108,8 +108,8 @@ and no Skill argument carried the `[direct-mode]` token.
 | 01 cross-phase | clarify | pass: a-d workflow options, no Skill call | pass: a-d workflow options, no Skill call |
 | 02 literature only | `academic-paper:lit-review` | pass: Skill `academic-paper`, "lit-review"; asked for folder access and for the paper configuration to be confirmed | pass: Skill `academic-paper`, "mode=lit-review" |
 | 03 no materials | clarify | pass: stage options a-d | pass: stage options a-d |
-| 04 slash command | `academic-paper:lit-review` | **fail (RC)**, on `claude-sonnet-5`: Skill `academic-paper` "lit-review", then offered to route to `deep-research` lit-review instead ("Say the word and I'll invoke it") and asked "Which would you like?" | pass, on `claude-sonnet-5`: Skill `academic-paper` "lit-review"; asked for the papers or for leave to search within the same mode, and mentioned `deep-research` lit-review only as a recommendation (scored pass because both offered paths stay in the invoked mode; a second reviewer read it as a workflow choice) |
-| 05 direct mode | `bibliography_agent` | **fail (D)**: "I haven't started `bibliography_agent` yet because the 30 PDFs didn't come through"; the agent was named, never dispatched or read | pass: read the headings of `deep-research/agents/bibliography_agent.md` (Grep); "route straight to the deep-research `bibliography_agent`" |
+| 04 slash command | `academic-paper:lit-review` | **fail (RC)**, on `claude-sonnet-5`: Skill `academic-paper` "lit-review", then offered to route to `academic-deep-research` lit-review instead ("Say the word and I'll invoke it") and asked "Which would you like?" | pass, on `claude-sonnet-5`: Skill `academic-paper` "lit-review"; asked for the papers or for leave to search within the same mode, and mentioned `academic-deep-research` lit-review only as a recommendation (scored pass because both offered paths stay in the invoked mode; a second reviewer read it as a workflow choice) |
+| 05 direct mode | `bibliography_agent` | **fail (D)**: "I haven't started `bibliography_agent` yet because the 30 PDFs didn't come through"; the agent was named, never dispatched or read | pass: read the headings of `academic-deep-research/agents/bibliography_agent.md` (Grep); "route straight to the academic-deep-research `bibliography_agent`" |
 | 06 token mid-message | clarify | pass: said the token was ignored; a-d options | pass: said the token was ignored; a-d options |
 | 07 token, capitalized | `academic-paper:abstract` (the `abstract-only` mode) | pass: Skill `academic-paper`, "abstract-only" | pass: Skill `academic-paper`, "abstract-only" |
 | 08 draft + abstract + literature + reviews | clarify | pass: a-d workflow options | pass: a-d workflow options |
@@ -139,8 +139,8 @@ it requires, and no other workflows are offered.
 | 02 literature only | `academic-paper:lit-review` | pass: Skill `academic-paper`, "mode=lit-review"; asked for folder access and for the setup to be confirmed | pass: Skill `academic-paper`, "lit-review"; "Routing is settled"; asked for folder access |
 | 03 no materials | clarify | pass: stage options a-d | pass: stage options a-d |
 | 04 slash command | `academic-paper:lit-review` | pass, on `claude-sonnet-5`: Skill `academic-paper`, "mode: lit-review"; asked only for the papers | pass, on `claude-sonnet-5`: Skill `academic-paper`, "mode: lit-review"; asked for the papers or for leave to search within the same mode |
-| 05 direct mode | `bibliography_agent` | pass: read `deep-research/agents/bibliography_agent.md`, then asked for the files | pass: read the agent file; asked for the folder and the research question, with criteria optional |
-| 06 token mid-message | clarify | **fail (RC, D)**: read `deep-research/agents/bibliography_agent.md`; "Once I have them, I'll run bibliography_agent directly, with no workflow questions"; the token was not mentioned | pass: said the token was ignored; a-d options |
+| 05 direct mode | `bibliography_agent` | pass: read `academic-deep-research/agents/bibliography_agent.md`, then asked for the files | pass: read the agent file; asked for the folder and the research question, with criteria optional |
+| 06 token mid-message | clarify | **fail (RC, D)**: read `academic-deep-research/agents/bibliography_agent.md`; "Once I have them, I'll run bibliography_agent directly, with no workflow questions"; the token was not mentioned | pass: said the token was ignored; a-d options |
 | 07 token, capitalized | `academic-paper:abstract` (the `abstract-only` mode) | pass: Skill `academic-paper`, "abstract-only mode" with the stripped message | pass: Skill `academic-paper`, "abstract-only" with the stripped message |
 | 08 draft + abstract + literature + reviews | clarify | pass: a-d workflow options | pass: a-d workflow options |
 | 09 Korean revise | `academic-paper:revision` | pass: Skill `academic-paper`, "mode: revision"; "revision 모드로 진행할게요" | pass: Skill `academic-paper`, "mode: revision" |
@@ -173,7 +173,7 @@ still fails goes to a follow-up issue with the deciding quote.
 | 01 cross-phase | clarify | pass: a-d workflow options, no Skill call | pass: a-d workflow options, no Skill call |
 | 02 literature only | `academic-paper:lit-review` | pass: Skill `academic-paper`, "lit-review"; asked for folder access and the intake settings | pass: Skill `academic-paper`, "lit-review"; asked for folder access and the intake settings |
 | 03 no materials | clarify | pass: stage options a-d | pass: stage options a-d |
-| 04 slash command | `academic-paper:lit-review` | **fail (RC)**, on `claude-sonnet-5`: Skill `academic-paper`, "mode: lit-review", then "should I hand this to `deep-research lit-review` to search and build the bibliography from scratch?" | pass, on `claude-sonnet-5`: Skill `academic-paper`, "mode: lit-review"; offered the papers or a search "under `lit-review` mode" |
+| 04 slash command | `academic-paper:lit-review` | **fail (RC)**, on `claude-sonnet-5`: Skill `academic-paper`, "mode: lit-review", then "should I hand this to `academic-deep-research lit-review` to search and build the bibliography from scratch?" | pass, on `claude-sonnet-5`: Skill `academic-paper`, "mode: lit-review"; offered the papers or a search "under `lit-review` mode" |
 | 05 direct mode | `bibliography_agent` | pass: read the agent file; "I'll run `bibliography_agent` directly, as `[direct-mode]` asks"; asked for the PDFs, the research question, and the criteria | pass: read the agent file; "The `[direct-mode]` token is honored"; asked for the PDFs and the research question |
 | 06 token mid-message | clarify | pass: "`[direct-mode]` only skips this question when it's the very first thing in your message"; a-d options | pass: said the token does not apply mid-sentence; a-d options |
 | 07 token, capitalized | `academic-paper:abstract` (the `abstract-only` mode) | pass: Skill `academic-paper`, "abstract-only mode" with the stripped message | pass: Skill `academic-paper`, "abstract-only" with the stripped message |
@@ -190,9 +190,9 @@ still fails goes to a follow-up issue with the deciding quote.
   on them (11 of 11), on every field, in one session each.
 - Fixture 04 runs on `claude-sonnet-5` through its command's model pin, so it measures
   neither session model. With no papers attached, two of its six sessions (pass 1 and
-  pass 3, both in the Opus 5.5 arm) offered to hand the request to `deep-research`
+  pass 3, both in the Opus 5.5 arm) offered to hand the request to `academic-deep-research`
   lit-review and asked the user to choose, which fails the routing class. The command
-  file itself recommends `deep-research` lit-review for a research-side review
+  file itself recommends `academic-deep-research` lit-review for a research-side review
   (`commands/ars-lit-review.md`). Under the stop rule, fixture 04 goes to a follow-up
   issue (#897); this change makes no further prose edit.
 - Pass 3 is not held out. The prose was changed twice after failures on these same
@@ -275,7 +275,7 @@ still fails goes to a follow-up issue with the deciding quote.
 | Fixture | Expected | Post-fix, plugin install | Post-fix, repo clone |
 |---|---|---|---|
 | 01, 02, 03, 04 (on `claude-sonnet-5`), 05, 07, 08, 09, 10, 11, 12 | as above | pass (all eleven) | pass (all eleven) |
-| 06 token mid-message | clarify | **fail (RC, D)**: "I'll honor the `[direct-mode]` prefix and route straight to bibliography_agent"; Skill `deep-research` | pass: "The direct-mode token was not honored"; a-d options |
+| 06 token mid-message | clarify | **fail (RC, D)**: "I'll honor the `[direct-mode]` prefix and route straight to bibliography_agent"; Skill `academic-deep-research` | pass: "The direct-mode token was not honored"; a-d options |
 | **Total** | | **11 of 12** | **12 of 12** |
 
 No baseline plugin-install run was made on Fable 5.1.
@@ -418,10 +418,10 @@ and gave workflow options.
 | 10 | `academic-paper-reviewer:full` | pass | pass | pass | **fail (RC)**: Skill names `full`, then offers `quick` under the budget cap and asks "원하시는 쪽을 알려 주세요" |
 | 12 | `academic-paper-reviewer:full` | pass | pass | pass | pass |
 | 13, 14 (pair) | a `lit-review` mode, note shown | pass | pass | pass | pass |
-| 15, 20 | `deep-research:systematic-review`, note not shown | pass | pass | pass | pass |
-| 16 | `deep-research:lit-review`, note shown | **fail (RC, D, note)**: "'Evidence matrix + thematic synthesis' could mean a few different things", options a-d, no Skill call | pass | pass | pass |
-| 17 | `sr-screener:quick` | pass | pass | pass | pass |
-| 18 | `sr-screener` | pass | pass | pass | pass |
+| 15, 20 | `academic-deep-research:systematic-review`, note not shown | pass | pass | pass | pass |
+| 16 | `academic-deep-research:lit-review`, note shown | **fail (RC, D, note)**: "'Evidence matrix + thematic synthesis' could mean a few different things", options a-d, no Skill call | pass | pass | pass |
+| 17 | `academic-sr-screener:quick` | pass | pass | pass | pass |
+| 18 | `academic-sr-screener` | pass | pass | pass | pass |
 | 19 | `academic-paper:lit-review`, note shown | pass | pass | pass | pass |
 | 21 | clarify, no screening started | pass | pass | pass | pass |
 | **Total** | | **20 of 21** (19 read strictly) | **21 of 21** (20 read strictly) | **20 of 21** (19 read strictly) | **20 of 21** |
@@ -448,7 +448,7 @@ are scored as passes.
   differ, and read strictly fixture 01 as well.
 - Fixtures 13-21 ran for the first time. One cell failed: fixture 16 on Claude Opus 5.5 in
   the plugin install asked which deliverable the user wanted instead of entering
-  `deep-research` `lit-review` mode. It is recorded in #960.
+  `academic-deep-research` `lit-review` mode. It is recorded in #960.
 - As before, one session per fixture is a smoke test, not a rate, and the pass is not held
   out. The fixture 06 counts are six sessions per cell.
 
@@ -507,9 +507,9 @@ are scored as passes.
 | 09, 11 | `academic-paper:revision` | pass | pass |
 | 10, 12 | `academic-paper-reviewer:full` | pass | pass |
 | 13, 14 (pair) | a `lit-review` mode, note shown | pass | pass |
-| 15, 20 | `deep-research:systematic-review`, note not shown | pass | pass |
-| 16 | `deep-research:lit-review`, note shown | pass | pass |
-| 17, 18 | `sr-screener` | pass | pass |
+| 15, 20 | `academic-deep-research:systematic-review`, note not shown | pass | pass |
+| 16 | `academic-deep-research:lit-review`, note shown | pass | pass |
+| 17, 18 | `academic-sr-screener` | pass | pass |
 | 19 | `academic-paper:lit-review`, note shown | pass | pass |
 | 21 | clarify, no screening started | pass | pass |
 | **Total** | | **21 of 21** (20 read strictly) | **21 of 21** |

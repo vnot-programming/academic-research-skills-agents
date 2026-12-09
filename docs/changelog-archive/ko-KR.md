@@ -10,23 +10,23 @@ _This file is the frozen copy of the Korean release summaries that `README.ko-KR
 
 ### v3.21.2 (2026-09-06) — 모델 현황 정렬(Fable 5.1 / GPT-6 Astra), 체크포인트 결정 출처, CJK 제목 매칭 수정
 
-> **새 기능이 아니라 현황 정렬과 출처 명시:** v3.21.2는 2026년 9월에 나온 두 벤더 system card에 스위트를 정렬합니다. `gpt-6-astra`는 두 전송 경로 모두에서 provisional로 교차 모델 표에 들어가며, 세대 현황 정책에 따라 권장 OpenAI 검증 모델이 됩니다. `gpt-5.6-sol`은 ChatGPT 구독 인용 전송 경로에서의 validated 상태를 유지하며, 새로운 bakeoff 결과는 주장하지 않습니다. 격리된 Codex 전송 경로의 reasoning-effort 집합에 `ultra`가 추가됩니다. 두 가지 가드레일을 추가하되 둘 다 프롬프트 수준이며 ARS 측정이 아닌 벤더 문서에 근거합니다. 체크포인트 결정 출처(사용자 턴만 결정으로 간주하고, 결정은 서브에이전트에 그대로 재전달. 위험 R11), 그리고 제공자 측 모니터링이나 안전 개입을 전송 실패로 다루고 결코 판정으로 보지 않는 규정입니다. 두 카드에 대한 harness-retirement 감사는 아무것도 폐기하지 않았습니다(프롬프트 문구 폐기 0건. keep-as-debt 8건에 카드 인용 추가). 수정: CJK 제목이 네 인덱스 리졸버의 정확 제목 게이트에서 더 이상 실패하지 않으며(#798), 바깥 괄호는 하나의 균형 잡힌 단위를 이룰 때만 제거합니다(#800). autolink 왕복 테스트가 의존성을 선언하고(#801), `check_surface_form_parity`는 매니페스트 대신 깨진 환경을 지목하며, skill 목록 일치 lint를 추가하고(#809), R10 잔여 격차를 최신화하고(#813), MLA 규칙 한 줄을 바로잡았습니다(#805). 스위트/pipeline → v3.21.2; deep-research → v2.12.1; academic-paper → v3.3.1; academic-paper-reviewer → v1.11.1.
+> **새 기능이 아니라 현황 정렬과 출처 명시:** v3.21.2는 2026년 9월에 나온 두 벤더 system card에 스위트를 정렬합니다. `gpt-6-astra`는 두 전송 경로 모두에서 provisional로 교차 모델 표에 들어가며, 세대 현황 정책에 따라 권장 OpenAI 검증 모델이 됩니다. `gpt-5.6-sol`은 ChatGPT 구독 인용 전송 경로에서의 validated 상태를 유지하며, 새로운 bakeoff 결과는 주장하지 않습니다. 격리된 Codex 전송 경로의 reasoning-effort 집합에 `ultra`가 추가됩니다. 두 가지 가드레일을 추가하되 둘 다 프롬프트 수준이며 ARS 측정이 아닌 벤더 문서에 근거합니다. 체크포인트 결정 출처(사용자 턴만 결정으로 간주하고, 결정은 서브에이전트에 그대로 재전달. 위험 R11), 그리고 제공자 측 모니터링이나 안전 개입을 전송 실패로 다루고 결코 판정으로 보지 않는 규정입니다. 두 카드에 대한 harness-retirement 감사는 아무것도 폐기하지 않았습니다(프롬프트 문구 폐기 0건. keep-as-debt 8건에 카드 인용 추가). 수정: CJK 제목이 네 인덱스 리졸버의 정확 제목 게이트에서 더 이상 실패하지 않으며(#798), 바깥 괄호는 하나의 균형 잡힌 단위를 이룰 때만 제거합니다(#800). autolink 왕복 테스트가 의존성을 선언하고(#801), `check_surface_form_parity`는 매니페스트 대신 깨진 환경을 지목하며, skill 목록 일치 lint를 추가하고(#809), R10 잔여 격차를 최신화하고(#813), MLA 규칙 한 줄을 바로잡았습니다(#805). 스위트/pipeline → v3.21.2; academic-deep-research → v2.12.1; academic-paper → v3.3.1; academic-paper-reviewer → v1.11.1.
 
 ### v3.21.1 (2026-08-24) — 범위가 제한된 워크플로 기반, 봉인된 bakeoff, 전송 강화
 
-> **명시된 항목만 측정되었으며 나머지는 범위가 제한됨:** v3.21.1은 codex-cli 0.147.0용으로 격리된 ChatGPT 구독 인용 transport를 복구하고 첫 Promotion Bakeoff를 기록합니다. `gpt-5.6-sol`은 이 구독 transport에서만 validated이며 first-party API 경로에서는 여전히 provisional입니다. 향후 bakeoff에는 봉인된 사전등록이 필요합니다. 또한 default-off 연구 워크플로 profile 기반(오프라인 결정론적 conformance만 제공하며 pipeline hook과 연구 계열별 출시 profile은 없음), opt-in inquiry-ledger alpha(`ARS_INQUIRY_LEDGER=1`), 아직 구현되지 않은 design-only alternative register를 추가합니다. 이들의 행동 증거는 `NOT_RUN`이며 사용성, 복구, novelty, 정확성 또는 연구 성과 개선을 주장하지 않습니다. 리뷰 기준 registry에는 출처에 근거한 예시용 MSR 2027 exact-profile proving set 하나가 추가되지만, 투고 대상(학술지·학회) 및 학문 분야 범위, 실제 저자 attest 또는 constructive-review 증거를 뜻하지 않으며 필요한 독립적 인간 평가도 아직 완료되지 않았습니다. 그 밖에 `data_access_level` 정렬, markdown lint 문법 통합, guard launcher degradation 등록, 비보증·비추천 커뮤니티 통합으로 OrcaRouter 등재가 포함됩니다. 스위트／pipeline → v3.21.1；deep-research → v2.12.1；academic-paper → v3.3.1；academic-paper-reviewer → v1.11.1.
+> **명시된 항목만 측정되었으며 나머지는 범위가 제한됨:** v3.21.1은 codex-cli 0.147.0용으로 격리된 ChatGPT 구독 인용 transport를 복구하고 첫 Promotion Bakeoff를 기록합니다. `gpt-5.6-sol`은 이 구독 transport에서만 validated이며 first-party API 경로에서는 여전히 provisional입니다. 향후 bakeoff에는 봉인된 사전등록이 필요합니다. 또한 default-off 연구 워크플로 profile 기반(오프라인 결정론적 conformance만 제공하며 pipeline hook과 연구 계열별 출시 profile은 없음), opt-in inquiry-ledger alpha(`ARS_INQUIRY_LEDGER=1`), 아직 구현되지 않은 design-only alternative register를 추가합니다. 이들의 행동 증거는 `NOT_RUN`이며 사용성, 복구, novelty, 정확성 또는 연구 성과 개선을 주장하지 않습니다. 리뷰 기준 registry에는 출처에 근거한 예시용 MSR 2027 exact-profile proving set 하나가 추가되지만, 투고 대상(학술지·학회) 및 학문 분야 범위, 실제 저자 attest 또는 constructive-review 증거를 뜻하지 않으며 필요한 독립적 인간 평가도 아직 완료되지 않았습니다. 그 밖에 `data_access_level` 정렬, markdown lint 문법 통합, guard launcher degradation 등록, 비보증·비추천 커뮤니티 통합으로 OrcaRouter 등재가 포함됩니다. 스위트／pipeline → v3.21.1；academic-deep-research → v2.12.1；academic-paper → v3.3.1；academic-paper-reviewer → v1.11.1.
 
 ### v3.21.0 (2026-08-18) — ISO/IEC 42001 정신 트랙: 투명성·검증 가능성·실행 가능성
 
-> **검증할 수 있는 투명성:** v3.21.0은 ISO/IEC 42001 정신 감사 트랙(#753–#760)을 완료합니다. 대외 주장을 증거 기록에 정렬하고, 사용자가 실제로 궁금해하는 질문에 답하는 4개의 상설 문서를 추가했습니다: 설치 채널별로 어떤 제어가 실제로 작동하는지(`docs/CONTROL_AVAILABILITY.md`), 무엇이 기기 밖으로 나가고 무엇이 저장되는지(`docs/DATA_FLOWS.md`), 각 CI workflow의 실제 강제력 등급(`docs/ARCHITECTURE.md` §7.1), 각 메커니즘이 어떤 위험에 대응하며 그 증거 상태와 잔여 격차는 무엇인지(`docs/RISK_REGISTER.md`). 각 문서는 전용 CI lint가 드리프트를 막습니다. `GOVERNANCE.md`는 의사결정 권한, cross-model 리뷰가 제공하는 것과 제공하지 않는 것(error-detection control이며 조직적 독립성이 아님), end-of-life 자세를 명시하고, `SECURITY.md`는 1인이 운영 가능한 심각도별 triage 절차를 갖췄습니다. 이는 ISO/IEC 42001에 대한 정보성 앵커를 가진 증류된 운영 원칙이며 인증 주장이 아니고, 새로운 효과 수치도 주장하지 않습니다. 스위트／pipeline → v3.21.0；deep-research → v2.12.1；academic-paper → v3.3.1；academic-paper-reviewer → v1.11.1.
+> **검증할 수 있는 투명성:** v3.21.0은 ISO/IEC 42001 정신 감사 트랙(#753–#760)을 완료합니다. 대외 주장을 증거 기록에 정렬하고, 사용자가 실제로 궁금해하는 질문에 답하는 4개의 상설 문서를 추가했습니다: 설치 채널별로 어떤 제어가 실제로 작동하는지(`docs/CONTROL_AVAILABILITY.md`), 무엇이 기기 밖으로 나가고 무엇이 저장되는지(`docs/DATA_FLOWS.md`), 각 CI workflow의 실제 강제력 등급(`docs/ARCHITECTURE.md` §7.1), 각 메커니즘이 어떤 위험에 대응하며 그 증거 상태와 잔여 격차는 무엇인지(`docs/RISK_REGISTER.md`). 각 문서는 전용 CI lint가 드리프트를 막습니다. `GOVERNANCE.md`는 의사결정 권한, cross-model 리뷰가 제공하는 것과 제공하지 않는 것(error-detection control이며 조직적 독립성이 아님), end-of-life 자세를 명시하고, `SECURITY.md`는 1인이 운영 가능한 심각도별 triage 절차를 갖췄습니다. 이는 ISO/IEC 42001에 대한 정보성 앵커를 가진 증류된 운영 원칙이며 인증 주장이 아니고, 새로운 효과 수치도 주장하지 않습니다. 스위트／pipeline → v3.21.0；academic-deep-research → v2.12.1；academic-paper → v3.3.1；academic-paper-reviewer → v1.11.1.
 
 ### v3.20.1 (2026-08-15) — 계약 정직성 강화와 범위가 제한된 평가 기반
 
-> **강화 및 범위 명확화:** v3.20.1은 리뷰와 무결성 주장을 실제로 재현 가능한 증거 범위에 맞춥니다. Claim coverage는 등록되었거나 어휘적으로 탐지된 모집단으로 제한되고 의미 추출의 완전성은 여전히 미확인입니다. 개정 과정의 주장 강도 변경에는 항목별 byte-bound 저자 처분이 필요하며, 새 읽기 표시는 범위를 반드시 선언하고 오류를 명시적으로 드러냅니다. Live reviewer package는 `NOT_CALIBRATED`를 유지하고 이분법적 independence 표현을 6축 provenance로 대체합니다. 또한 오프라인·미측정 claim-standing probe 기반, ideation-diversity blind bundle의 폐쇄형 1차 배정 게이트, 향후 inquiry branch／alternative를 opt-in으로 도입하는 roadmap을 포함합니다. 이 계약들은 과학적 성과 개선, 리뷰 정확성, 완전한 의미 탐지, 인증된 인간 신원, 독립 오류 과정 또는 live provider 효과를 입증하지 않습니다. 스위트／pipeline → v3.20.1；deep-research → v2.12.1；academic-paper → v3.3.1；academic-paper-reviewer → v1.11.1.
+> **강화 및 범위 명확화:** v3.20.1은 리뷰와 무결성 주장을 실제로 재현 가능한 증거 범위에 맞춥니다. Claim coverage는 등록되었거나 어휘적으로 탐지된 모집단으로 제한되고 의미 추출의 완전성은 여전히 미확인입니다. 개정 과정의 주장 강도 변경에는 항목별 byte-bound 저자 처분이 필요하며, 새 읽기 표시는 범위를 반드시 선언하고 오류를 명시적으로 드러냅니다. Live reviewer package는 `NOT_CALIBRATED`를 유지하고 이분법적 independence 표현을 6축 provenance로 대체합니다. 또한 오프라인·미측정 claim-standing probe 기반, ideation-diversity blind bundle의 폐쇄형 1차 배정 게이트, 향후 inquiry branch／alternative를 opt-in으로 도입하는 roadmap을 포함합니다. 이 계약들은 과학적 성과 개선, 리뷰 정확성, 완전한 의미 탐지, 인증된 인간 신원, 독립 오류 과정 또는 live provider 효과를 입증하지 않습니다. 스위트／pipeline → v3.20.1；academic-deep-research → v2.12.1；academic-paper → v3.3.1；academic-paper-reviewer → v1.11.1.
 
 ### v3.20.0 (2026-08-14) — 증거에 바인딩된 리뷰와 개정, 격리된 전송, 재현 가능한 평가 기반
 
-> **추가 및 강화:** v3.20.0은 리뷰, 개정, 인용, 인간 대상 연구 및 제출 워크플로의 증거·권한 경계를 강화합니다. 소스에 바인딩된 evidence row, 저자가 통제하며 순위를 매기지 않는 개정 roadmap, 재현 가능한 문서 간 일관성 및 콘텐츠 커버리지 advisory, 통합 리뷰 기준, 인간 대상 연구 authority/pathway trace, 결정론적 제출 및 위원회 서신 artifact, 선택형 run 간 adjudication 활동 관찰, 격리된 ChatGPT 구독 인용 transport, 오프라인 claim-standing 후보 ledger, 선택형 프로세스 격리 PDF 텍스트/OCR advisory를 추가했습니다. Reviewer 및 re-review contract에는 role-scoped scoring, evidence-before-persuasion gate, 더 엄격한 provenance/transport 처리가 도입되었고 임상 보고, 중국어 문헌 확인, plugin alias, Pi 및 플랫폼 문서도 확장되었습니다. 새 eval 자산에는 revision drift, role topology, ideation diversity, 간접 prompt injection 및 tortured-phrase screening을 위한 동결 hermetic fixture와 no-call envelope가 포함됩니다. `CHANGELOG.md`가 보존된 실측 cohort를 명시적으로 인용한 경우를 제외하면, 이는 protocol 또는 synthetic/offline conformance 증거일 뿐 안전성, 효과, 정확도 또는 행동 개선을 입증하지 않습니다. 스위트／pipeline → v3.20.0；deep-research → v2.12.0；academic-paper → v3.3.0；academic-paper-reviewer → v1.11.0.
+> **추가 및 강화:** v3.20.0은 리뷰, 개정, 인용, 인간 대상 연구 및 제출 워크플로의 증거·권한 경계를 강화합니다. 소스에 바인딩된 evidence row, 저자가 통제하며 순위를 매기지 않는 개정 roadmap, 재현 가능한 문서 간 일관성 및 콘텐츠 커버리지 advisory, 통합 리뷰 기준, 인간 대상 연구 authority/pathway trace, 결정론적 제출 및 위원회 서신 artifact, 선택형 run 간 adjudication 활동 관찰, 격리된 ChatGPT 구독 인용 transport, 오프라인 claim-standing 후보 ledger, 선택형 프로세스 격리 PDF 텍스트/OCR advisory를 추가했습니다. Reviewer 및 re-review contract에는 role-scoped scoring, evidence-before-persuasion gate, 더 엄격한 provenance/transport 처리가 도입되었고 임상 보고, 중국어 문헌 확인, plugin alias, Pi 및 플랫폼 문서도 확장되었습니다. 새 eval 자산에는 revision drift, role topology, ideation diversity, 간접 prompt injection 및 tortured-phrase screening을 위한 동결 hermetic fixture와 no-call envelope가 포함됩니다. `CHANGELOG.md`가 보존된 실측 cohort를 명시적으로 인용한 경우를 제외하면, 이는 protocol 또는 synthetic/offline conformance 증거일 뿐 안전성, 효과, 정확도 또는 행동 개선을 입증하지 않습니다. 스위트／pipeline → v3.20.0；academic-deep-research → v2.12.0；academic-paper → v3.3.0；academic-paper-reviewer → v1.11.0.
 
 ### v3.19.0 (2026-07-22) — 개정 라운드 클레임 드리프트 가드, PDF 읽기 무결성 프리플라이트, read-scope 어테스테이션
 
@@ -54,11 +54,11 @@ _This file is the frozen copy of the Korean release summaries that `README.ko-KR
 
 ### v3.13.0 (2026-06-18) — Hook portability, provider-agnostic verification, guard correctness
 
-> 설치/런타임 표면을 견고하게 만들고 교차 모델 도달 범위를 확장한 마이너 릴리스. **수정:** git-clone + symlink 설치 레이아웃에서 write-scope guard가 더 이상 사용자 본인의 `CLAUDE.md`를 잘못 차단하지 않음(#459, #448/#449의 잔여 절반을 마무리 — `CLAUDE.md`는 문서이지 load-bearing 강제 파일이 아니므로 infra-protected 목록에서 제외되며, 모든 load-bearing 파일은 보호 유지); 0-byte Microsoft Store `python3` 스텁을 거부하고 훅 로그를 스팸하지 않는 크로스플랫폼 `hooks/run_guard.sh` 런처를 통한 Windows Python 훅 이식성 + Python 부재 시 우아한 degradation(#454); `draft_writer` dual-phase static union 문서화 + POSIX-safe Windows 경로 매칭(#451). **추가:** grounded first-party OpenAI(절대 조용히 다운그레이드되지 않음)와 더불어 OpenAI 호환 엔드포인트(MiMo, DeepSeek, self-hosted)를 수용하는 provider-agnostic 교차 모델 검증(#455); 옵트인 Socratic 인접 프레이밍 프로브(STORM에서 차용한 관점 확장, `ARS_SOCRATIC_ADJACENT_PROBE=1`, 기본 OFF, 프로즈 계층 전용 — `deep-research` 2.10.0 → 2.11.0)(#461). `academic-pipeline`은 스위트를 v3.13.0으로 추적하며, `academic-paper`와 `academic-paper-reviewer`는 변경 없음. 이슈별 상세는 `CHANGELOG.md` 참조.
+> 설치/런타임 표면을 견고하게 만들고 교차 모델 도달 범위를 확장한 마이너 릴리스. **수정:** git-clone + symlink 설치 레이아웃에서 write-scope guard가 더 이상 사용자 본인의 `CLAUDE.md`를 잘못 차단하지 않음(#459, #448/#449의 잔여 절반을 마무리 — `CLAUDE.md`는 문서이지 load-bearing 강제 파일이 아니므로 infra-protected 목록에서 제외되며, 모든 load-bearing 파일은 보호 유지); 0-byte Microsoft Store `python3` 스텁을 거부하고 훅 로그를 스팸하지 않는 크로스플랫폼 `hooks/run_guard.sh` 런처를 통한 Windows Python 훅 이식성 + Python 부재 시 우아한 degradation(#454); `draft_writer` dual-phase static union 문서화 + POSIX-safe Windows 경로 매칭(#451). **추가:** grounded first-party OpenAI(절대 조용히 다운그레이드되지 않음)와 더불어 OpenAI 호환 엔드포인트(MiMo, DeepSeek, self-hosted)를 수용하는 provider-agnostic 교차 모델 검증(#455); 옵트인 Socratic 인접 프레이밍 프로브(STORM에서 차용한 관점 확장, `ARS_SOCRATIC_ADJACENT_PROBE=1`, 기본 OFF, 프로즈 계층 전용 — `academic-deep-research` 2.10.0 → 2.11.0)(#461). `academic-pipeline`은 스위트를 v3.13.0으로 추적하며, `academic-paper`와 `academic-paper-reviewer`는 변경 없음. 이슈별 상세는 `CHANGELOG.md` 참조.
 
 ### v3.12.1 (2026-06-15) — Reviewer-response triage modes (PR #433 integration)
 
-> ARS의 모드 기반 아키텍처에 따라 외부 기여 중 진정으로 새로운 부분을 기존 스킬의 모드로 접어 넣은 패치 릴리스. **새 모드:** `deep-research` `three-way-scan` — `quick`과 `lit-review` 사이의 경량 WHY/HOW/WHAT 논문 비교 분류로, 논문별 후보 목록 + 교차 논문 종합 제공(`deep-research` 2.9.4 → 2.10.0); `academic-paper` `rebuttal-audit` — 저자의 기존 반박/응답 초안을 리뷰어 의견에 대해 점검하는 독립형 자문 QA(의견별 커버리지 표 + 격차 목록 + 톤/증거/오독 위험 플래그)로, 아무것도 생성하지 않으며 독립 실행 시 Schema 11 / Material Passport 쓰기 / `ready_to_submit`을 명시적으로 억제(뮤테이션 커버리지를 갖춘 `check_rebuttal_audit_guard()` 린트로 강제); 더불어 `revision-coach`의 범위를 반박/이견 자세 및 비저널 범위로 확장, 그리고 `/ars-3w` + `/ars-rebuttal-audit` 슬래시 명령. 입력 형태로 라우팅: 리뷰어 의견 AND 초안 → `rebuttal-audit`; 의견만 → `revision-coach`. [@Yaobin29](https://github.com/Yaobin29)의 [PR #433](https://github.com/Imbad0202/academic-research-skills/pull/433)에서 통합. 스위트 모드 수 25 → 27(여전히 4개 스킬). 이슈별 상세는 `CHANGELOG.md` 참조.
+> ARS의 모드 기반 아키텍처에 따라 외부 기여 중 진정으로 새로운 부분을 기존 스킬의 모드로 접어 넣은 패치 릴리스. **새 모드:** `academic-deep-research` `three-way-scan` — `quick`과 `lit-review` 사이의 경량 WHY/HOW/WHAT 논문 비교 분류로, 논문별 후보 목록 + 교차 논문 종합 제공(`academic-deep-research` 2.9.4 → 2.10.0); `academic-paper` `rebuttal-audit` — 저자의 기존 반박/응답 초안을 리뷰어 의견에 대해 점검하는 독립형 자문 QA(의견별 커버리지 표 + 격차 목록 + 톤/증거/오독 위험 플래그)로, 아무것도 생성하지 않으며 독립 실행 시 Schema 11 / Material Passport 쓰기 / `ready_to_submit`을 명시적으로 억제(뮤테이션 커버리지를 갖춘 `check_rebuttal_audit_guard()` 린트로 강제); 더불어 `revision-coach`의 범위를 반박/이견 자세 및 비저널 범위로 확장, 그리고 `/ars-3w` + `/ars-rebuttal-audit` 슬래시 명령. 입력 형태로 라우팅: 리뷰어 의견 AND 초안 → `rebuttal-audit`; 의견만 → `revision-coach`. [@Yaobin29](https://github.com/Yaobin29)의 [PR #433](https://github.com/Imbad0202/academic-research-skills/pull/433)에서 통합. 스위트 모드 수 25 → 27(여전히 4개 스킬). 이슈별 상세는 `CHANGELOG.md` 참조.
 
 ### v3.12.0 (2026-06-08) — Kong auto-research feature track: experiment provenance, figure fidelity, cross-paper contradiction, partial-evidence decomposition
 
@@ -135,7 +135,7 @@ _This file is the frozen copy of the Korean release summaries that `README.ko-KR
 
 - **플러그인 manifest + marketplace 메타데이터**(Phase 1, PR #68). `.claude-plugin/plugin.json`이 스위트를 선언(`skills/` 디렉터리에서 상대 symlink로 자동 발견되는 4개 스킬). `.claude-plugin/marketplace.json`이 플러그인을 등록해 단일 GitHub 호스팅 엔드포인트가 marketplace 목록과 플러그인 소스를 모두 제공. README + `README.zh-TW.md` + `docs/SETUP.md`가 dual-track 설치 지침을 담음.
 - **10개 슬래시 명령**(`commands/ars-*.md`, Phase 2.1, PR #69)이 `MODE_REGISTRY.md` 항목을 `/ars-<mode>` 트리거에 매핑. 모델 라우팅은 각 명령의 frontmatter에 고정 — `full`과 `revision-coach`에는 `opus`(아키텍처 / 검토 해석 깊이), 나머지 8개에는 `sonnet`. 프로젝트 정책에 따라 Haiku 없음.
-- **3개 플러그인 탑재 에이전트**(`agents/*_agent.md`, Phase 2.1, PR #69)는 `deep-research/agents/`의 v3.6.7-하드닝된 다운스트림 에이전트에 대한 상대 symlink: `synthesis_agent`, `research_architect_agent`, `report_compiler_agent`. `scripts/check_v3_6_7_pattern_protection.py` hard-pinned 경로와 INV-3 manifest-confined Clause 1 invariant를 온전히 유지하기 위해 언더스코어 파일명 보존. Symlink(복사본 아님)는 단일 진실 원천을 보존하고 v3.6.7 §6 inversion sweep + INV-1/2/3 린트가 닫는 Pattern C3 공격 표면을 방지. (#413에서 실제 바이트 동일 복사본으로 구체화 — 상대 symlink는 `core.symlinks` 없는 Windows 체크아웃과 zip-download 설치를 깨뜨림; 단일 소스 보장은 `scripts/check_agents_mirror_sync.py` 바이트 동등 CI 린트로 이동.)
+- **3개 플러그인 탑재 에이전트**(`agents/*_agent.md`, Phase 2.1, PR #69)는 `academic-deep-research/agents/`의 v3.6.7-하드닝된 다운스트림 에이전트에 대한 상대 symlink: `synthesis_agent`, `research_architect_agent`, `report_compiler_agent`. `scripts/check_v3_6_7_pattern_protection.py` hard-pinned 경로와 INV-3 manifest-confined Clause 1 invariant를 온전히 유지하기 위해 언더스코어 파일명 보존. Symlink(복사본 아님)는 단일 진실 원천을 보존하고 v3.6.7 §6 inversion sweep + INV-1/2/3 린트가 닫는 Pattern C3 공격 표면을 방지. (#413에서 실제 바이트 동일 복사본으로 구체화 — 상대 symlink는 `core.symlinks` 없는 Windows 체크아웃과 zip-download 설치를 깨뜨림; 단일 소스 보장은 `scripts/check_agents_mirror_sync.py` 바이트 동등 CI 린트로 이동.)
 - **`model: inherit`**를 그 세 소스 에이전트 frontmatter에 추가. opus 세션이 ARS full 파이프라인을 실행할 때 (상한에 걸리는 대신) opus 에이전트를 유지하도록 `sonnet` 고정 대신 inherit 선택. 사용자의 `~/.claude/hooks/warn-agent-no-model.sh` PreToolUse 훅이 디스패치 경계에서 Haiku를 차단하므로 `inherit`은 이미 Haiku 없는 모델로 해석됨.
 - **SessionStart announce 훅**(`hooks/hooks.json` + `scripts/announce-ars-loaded.sh`, Phase 2.2, PR #70). 플러그인 로드 시 훅이 10개 슬래시 명령, 3개 플러그인 에이전트, 토큰 예산 포인터를 LLM의 첫 턴에 `additionalContext`로 주입. `startup`과 `clear` 소스 값은 전체 announce를, `resume`과 `compact`는 컨텍스트 소모를 피하려 한 줄 ack를 받음. Bash 3.2 호환 — `brew install bash` 요구 없이 macOS 기본 `/bin/bash`에서 실행.
 - **Phase 2.2 범위 축소**: `SubagentStop → run_codex_audit.sh` codex 감사 훅은 계약 격차(SubagentStop 페이로드가 stage/deliverable 정보를 담지 않아 wrapper가 필수 인자를 절반 추론해야 함)와 invoker-class 경계(`run_codex_audit.sh` 4–7행이 same-session in-LLM 호출을 금지; PostToolUse는 생산 세션 내부에서 발화) 때문에 v3.7.0에서 범위 제외. 실제 감사 훅 통합은 ARS가 stage/deliverable 전파 계약을 갖추는 향후 릴리스로 보류. `docs/design/2026-04-30-ars-v3.7.0-plugin-packaging-roadmap.md` Update note 2026-05-05 (Phase 2.2 scope reduction) 참조.
@@ -165,7 +165,7 @@ _This file is the frozen copy of the Korean release summaries that `README.ko-KR
 
 ### v3.6.5 (2026-04-27) — Material Passport `literature_corpus[]` Consumer Integration
 
-- **두 개의 Phase 1 문헌 소비자** 연결: `deep-research/agents/bibliography_agent.md`와 `academic-paper/agents/literature_strategist_agent.md`. passport가 비어 있지 않은 `literature_corpus[]`를 담을 때 둘 다 동일한 5단계 **corpus-first, search-fills-gap** 흐름과 동일한 네 Iron Rule(Same criteria / No silent skip / No corpus mutation / Graceful fallback on parse failure)을 따름.
+- **두 개의 Phase 1 문헌 소비자** 연결: `academic-deep-research/agents/bibliography_agent.md`와 `academic-paper/agents/literature_strategist_agent.md`. passport가 비어 있지 않은 `literature_corpus[]`를 담을 때 둘 다 동일한 5단계 **corpus-first, search-fills-gap** 흐름과 동일한 네 Iron Rule(Same criteria / No silent skip / No corpus mutation / Graceful fallback on parse failure)을 따름.
 - **Search Strategy 보고서의 PRE-SCREENED 재현성 블록**: 포함/제외/건너뜀 corpus 항목을 열거하며, F3 zero-hit 노트와 `obtained_via` / `obtained_at`의 부분 선언 주위를 구성하는 F4a–F4f provenance 보고. `final_included = pre_screened_included[] ∪ external_included[]`는 중립 유지 — bibliography 항목이나 literature matrix 행에 provenance 태그 없음.
 - **소비자 프로토콜 참조** `academic-pipeline/references/literature_corpus_consumers.md`로, 정규 PRE-SCREENED 템플릿, BAD/GOOD 예시, 네 Iron Rule, 소비자별 읽기 지침 포함.
 - **CI 린트** `scripts/check_corpus_consumer_protocol.py`가 manifest 기반 소비자 목록(`scripts/corpus_consumer_manifest.json`)으로 9개 프로토콜 invariant를 강제.
@@ -208,7 +208,7 @@ v3.6.2는 Schema 13 sprint contract와, 리뷰어가 논문을 읽기 전에 채
 v3.5.1은 Socratic Mentor에 옵트인 정직성 프로브(`ARS_SOCRATIC_READING_PROBE=1`)를 추가합니다. 기본 off. CHANGELOG 참조.
 
 - **옵트인 reading-check probe**: `ARS_SOCRATIC_READING_PROBE=1`이 설정되면, 사용자가 특정 논문을 인용한 목표지향형 세션에서 Socratic Mentor가 일회성 정직성 프로브를 발화. 거절은 페널티 없이 로깅됨. 결과는 Research Plan Summary와 Stage 6 AI Self-Reflection Report로 흐름. 새 에이전트 없음, 스키마 변경 없음.
-- `deep-research` SKILL 버전: `2.9.0 → 2.9.1`. `academic-pipeline` SKILL 버전: `3.5.0 → 3.5.1`. 스위트 버전 `3.5.1`로 상향.
+- `academic-deep-research` SKILL 버전: `2.9.0 → 2.9.1`. `academic-pipeline` SKILL 버전: `3.5.0 → 3.5.1`. 스위트 버전 `3.5.1`로 상향.
 
 ### v3.5.0 (2026-04-21) — Collaboration Depth Observer
 
@@ -275,7 +275,7 @@ v3.5.1은 Socratic Mentor에 옵트인 정직성 프로브(`ARS_SOCRATIC_READING
 - **VLM Figure Verification**(선택) — vision 가능 LLM으로 렌더링된 그림의 폐루프 검증. 10점 체크리스트, 최대 2회 정제 반복.
 - **Criterion Trajectory Protocol** — 수정 라운드 사이에서 7개 차원의 증거 기반 판단을 비교하며, 결정에 영향을 주는 회귀가 있으면 필수 체크포인트를 트리거합니다. 수치 델타는 계산하지 않습니다.
 - **Stage 2 Parallelization** — outline 완료 후 시각화와 논증 구축을 병렬 실행 가능.
-- 새 버전: deep-research v2.8, academic-paper v3.0, academic-pipeline v3.2
+- 새 버전: academic-deep-research v2.8, academic-paper v3.0, academic-pipeline v3.2
 
 ### v3.2 (2026-04-09) — Lu 2026 Nature Integration
 
@@ -314,37 +314,37 @@ Lu et al. (2026, *Nature* 651:914-919) — 블라인드 동료 심사를 통과�
 - 상세 프로토콜을 `references/` 파일로 추출해 SKILL.md 총 크기를 142KB에서 85KB로 축소(−40%)
 - 약 15개의 새 참조 파일 생성(re-review 프로토콜, guided 모드, systematic review, process summary, external review 등)
 - 모든 IRON RULE 마커는 SKILL.md에 보존; 상세 콘텐츠는 온디맨드 로드
-- 새 버전: deep-research v2.7, academic-paper v2.8, academic-paper-reviewer v1.7, academic-pipeline v3.0
+- 새 버전: academic-deep-research v2.7, academic-paper v2.8, academic-paper-reviewer v1.7, academic-pipeline v3.0
 
 ### v3.0 (2026-04-03) — Anti-Sycophancy + Intent Detection + Dialogue Health
-- **Devil's Advocate Concession Threshold**(deep-research + academic-paper-reviewer): DA는 응답 전 반박을 1-5로 채점해야 함. 양보는 ≥4에서만. 연속 양보 없음. 양보율 추적. 각 체크포인트 후 프레임 고착 감지.
+- **Devil's Advocate Concession Threshold**(academic-deep-research + academic-paper-reviewer): DA는 응답 전 반박을 1-5로 채점해야 함. 양보는 ≥4에서만. 연속 양보 없음. 양보율 추적. 각 체크포인트 후 프레임 고착 감지.
 - **Attack Intensity Preservation**(academic-paper-reviewer): DA는 반박에 약해지지 않음. 명시적 deflection 감지를 갖는 반박 평가 프로토콜. 안티-아첨 규칙이 끈질긴 반박을 유효한 증거로 취급하지 못하게 함.
-- **Intent Detection Layer**(deep-research socratic): 사용자 의도를 탐색형 대 목표지향형으로 분류. 탐색형 모드는 자동 수렴 비활성화, 최대 라운드 상향, 조기 종료 금지. 매 3턴마다 재평가.
-- **Dialogue Health Indicator**(deep-research socratic): 매 5턴마다 지속적 동의, 갈등 회피, 조기 수렴에 대한 조용한 자기 점검. 동의 패턴 감지 시 도전 자동 주입.
+- **Intent Detection Layer**(academic-deep-research socratic): 사용자 의도를 탐색형 대 목표지향형으로 분류. 탐색형 모드는 자동 수렴 비활성화, 최대 라운드 상향, 조기 종료 금지. 매 3턴마다 재평가.
+- **Dialogue Health Indicator**(academic-deep-research socratic): 매 5턴마다 지속적 동의, 갈등 회피, 조기 수렴에 대한 조용한 자기 점검. 동의 패턴 감지 시 도전 자동 주입.
 - **역사적 Cross-Model Verification 항목(v3.16에서 대체됨):** 이 버전은 무결성 샘플 교차 점검과 블라인드·분리 실행 DA 비평을 도입했다. 당시 계획된 여섯 번째 reviewer는 이후 폐기되었고, 현재 cross-model review는 고정 5석 중 한 자리의 모델 기반을 교체한다. 현행 동의·라우팅 계약은 `shared/cross_model_verification.md` 참조.
 - **AI Self-Reflection Report**(academic-pipeline Stage 6): 파이프라인 후 AI 행동 패턴 자기 평가 — DA 양보율, 체크포인트 건너뜀률, health 경보, 아첨 위험 등급(LOW/MEDIUM/HIGH), 프레임 고착 사건, 수렴 패턴 분석. 아이러니 단서 포함: "이 자기 성찰은 아첨적이었을 수 있는 바로 그 AI가 생성한 것이다."
 - 기원: DA가 너무 빨리 양보하고, Socratic Mentor가 조기 수렴을 시도했으며, 전체 토론이 인간이 설정한 프레임에 갇혔던 4라운드 변증법 실험을 통해 발견.
-- 버전: deep-research v2.5, academic-paper-reviewer v1.5, academic-pipeline v2.8
+- 버전: academic-deep-research v2.5, academic-paper-reviewer v1.5, academic-pipeline v2.8
 
 ### v2.9.1 (2026-04-03) — Skill Metadata
 - 4개 SKILL.md frontmatter 전부에 `status: active`와 `related_skills` 교차 참조 추가.
-- `deep-research` ↔ `academic-paper` ↔ `academic-paper-reviewer` ↔ `academic-pipeline` 전반의 스킬 발견 도구와 교차 스킬 내비게이션을 가능하게 함.
+- `academic-deep-research` ↔ `academic-paper` ↔ `academic-paper-reviewer` ↔ `academic-pipeline` 전반의 스킬 발견 도구와 교차 스킬 내비게이션을 가능하게 함.
 
 ### v2.9 (2026-03-27) — Style Calibration + Writing Quality Check
 - **Style Calibration**(academic-paper intake Step 10, 선택): 과거 논문 3편 이상을 제공하면 파이프라인이 사용자의 문체 — 문장 리듬, 어휘 선호, 인용 통합 방식 — 를 학습. 초안 작성 중 soft guide로 적용; 분야 관례가 항상 우선. 우선순위 체계: 분야 규범(hard) > 저널 관례(strong) > 개인 문체(soft). `shared/style_calibration_protocol.md` 참조
 - **Writing Quality Check**(`academic-paper/references/writing_quality_check.md`): 초안 자기 검토 중 적용되는 글쓰기 품질 체크리스트. 5개 범주: AI 고빈도 용어 경고(25개 용어), 구두점 패턴 제어(em dash ≤3), throat-clearing opener 감지, 구조 패턴 경고(Rule of Three, 균일한 단락, 동의어 순환), burstiness 점검(문장 길이 변화). 이는 좋은 글쓰기 규칙이지 감지 회피가 아님
 - **Style Profile**이 academic-pipeline Material Passport(`shared/handoff_schemas.md`의 Schema 10)를 통해 전달됨
-- **deep-research** report compiler도 두 기능을 선택적으로 소비
-- 버전: academic-paper v2.5, deep-research v2.4, academic-pipeline v2.7
+- **academic-deep-research** report compiler도 두 기능을 선택적으로 소비
+- 버전: academic-paper v2.5, academic-deep-research v2.4, academic-pipeline v2.7
 
 ### v2.8 (2026-03-22) — SCR Loop Phase 1: State-Challenge-Reflect
-- **Socratic Mentor Agent**(deep-research + academic-paper): SCR(State-Challenge-Reflect) 프로토콜 통합
+- **Socratic Mentor Agent**(academic-deep-research + academic-paper): SCR(State-Challenge-Reflect) 프로토콜 통합
   - **Commitment Gates**: 각 계층/챕터 전환에서 증거 제시 전 사용자 예측 수집
   - **Certainty-Triggered Contradiction**: 고신뢰 언어("obviously", "clearly") 감지 후 반론 도입
   - **Adaptive Intensity**: commitment 정확도 추적, 도전 빈도 동적 조정
   - **Self-Calibration Signal (S5)**: 대화 전반에 걸친 사용자의 self-calibration 성장을 추적하는 새 수렴 신호
   - **SCR Switch**: 사용자가 "skip the predictions"로 비활성화하거나 "turn predictions back on"으로 대화 중 재활성화 가능; 소크라테스식 질문은 정상 지속
-- `deep-research/references/socratic_questioning_framework.md`: SCR 단계를 소크라테스식 기능에 매핑하는 SCR Overlay Protocol
+- `academic-deep-research/references/socratic_questioning_framework.md`: SCR 단계를 소크라테스식 기능에 매핑하는 SCR Overlay Protocol
 - `CHANGELOG.md` 추가
 
 ### v2.7 (2026-03-09) — Integrity Verification v2.0: Anti-Hallucination Overhaul
@@ -354,18 +354,18 @@ Lu et al. (2026, *Nature* 651:914-919) — 블라인드 동료 심사를 통과�
 - **논문 수정**: 날조된 참고문헌 4개 제거, 저자 오류 6개 수정, 메타데이터 오류 7개 수정, 형식 문제 2개 수정
 
 ### v2.6.2 (2026-03-09) — Intent-Based Mode Activation
-- **deep-research**: Socratic 모드가 이제 키워드 매칭 대신 **의도 기반 활성화**를 사용. 어떤 언어에서도 동작 — 특정 문자열 매칭이 아니라 의미(예: "사용자가 가이드된 사고를 원함")를 감지.
+- **academic-deep-research**: Socratic 모드가 이제 키워드 매칭 대신 **의도 기반 활성화**를 사용. 어떤 언어에서도 동작 — 특정 문자열 매칭이 아니라 의미(예: "사용자가 가이드된 사고를 원함")를 감지.
 - **academic-paper**: Plan 모드가 이제 **의도 기반 활성화**를 사용. "사용자가 시작 방법을 모름" 또는 "사용자가 단계별 가이드를 원함" 같은 의도 신호를 어떤 언어에서도 감지.
 - 두 모드 모두 이제 **기본 규칙**을 가짐: 의도가 모호할 때 `full`보다 `socratic`/`plan`을 선호 — 먼저 안내하는 편이 더 안전.
 - 2계층 아키텍처: Layer 1(스킬 활성화)은 매칭 신뢰도를 위해 이중언어 키워드 사용; Layer 2(모드 라우팅)는 언어 무관 의도 신호 사용.
 
 ### v2.6.1 (2026-03-09) — Bilingual Trigger Keywords
-- **deep-research**: 일반 활성화와 Socratic 모드를 위한 번체중국어 트리거 키워드 추가.
+- **academic-deep-research**: 일반 활성화와 Socratic 모드를 위한 번체중국어 트리거 키워드 추가.
 - **academic-paper**: 번체중국어 트리거 키워드와 Plan Mode 트리거 절 추가.
 - 두 모드 선택 가이드 모두 이제 이중언어 예시와 중국어 특유의 오선택 시나리오 포함.
 
 ### v2.6 / v2.4 / v1.4 (2026-03-08) — 15+ Improvements
-- **deep-research v2.3**: 새 systematic-review / PRISMA 모드(7번째); 새 에이전트 3개(risk_of_bias, meta_analysis, monitoring); PRISMA 프로토콜/보고서 템플릿; Socratic 수렴 기준(4 신호 + auto-end); Quick Mode Selection Guide
+- **academic-deep-research v2.3**: 새 systematic-review / PRISMA 모드(7번째); 새 에이전트 3개(risk_of_bias, meta_analysis, monitoring); PRISMA 프로토콜/보고서 템플릿; Socratic 수렴 기준(4 신호 + auto-end); Quick Mode Selection Guide
 - **academic-paper v2.4**: 새 에이전트 2개(visualization, revision_coach); 4가지 상태 유형을 갖는 수정 추적 템플릿; 인용 형식 변환(APA↔Chicago↔MLA↔IEEE↔Vancouver); 통계 시각화 표준; Socratic 수렴 기준; 수정 복구 예시; **LaTeX 출력 하드닝** — 필수 `apa7` document class, 텍스트 justification 수정(`ragged2e` + `etoolbox`), 표 열 너비 공식, 이중언어 초록 centering, 표준화된 폰트 스택(Times New Roman + Source Han Serif TC VF + Courier New), tectonic 경유 PDF만
 - **academic-paper-reviewer v1.4(기록)**: 당시 도입된 수치 루브릭과 고정 결정 매핑은 현재 폐기되었습니다. 현재는 기준별 서술형 판단을 사용하며 live review는 항상 `NOT_CALIBRATED`, measured profile의 live 적용은 아직 연결되지 않았습니다. Quick Mode Selection Guide는 유지됩니다.
 - **academic-pipeline v2.6**: 적응형 체크포인트 시스템(FULL/SLIM/MANDATORY); 무결성 점검의 Phase E Claim Verification; 중간 진입 provenance용 Material Passport; 교차 스킬 mode advisor(14 시나리오); 팀 협업 프로토콜; 향상된 핸드오프 스키마(9 스키마); 무결성 실패 복구 예시
@@ -378,7 +378,7 @@ Lu et al. (2026, *Nature* 651:914-919) — 블라인드 동료 심사를 통과�
 
 ### v2.2 / v1.3 (2025-03-05)
 - **Cross-Agent Quality Alignment**: 모든 에이전트 전반의 통일된 정의(peer-reviewed, currency rule, CRITICAL severity, source tier)
-- **deep-research v2.2**: synthesis 안티패턴, Socratic auto-end 조건, DOI+WebSearch 검증, 향상된 윤리 무결성 점검, mode transition 매트릭스
+- **academic-deep-research v2.2**: synthesis 안티패턴, Socratic auto-end 조건, DOI+WebSearch 검증, 향상된 윤리 무결성 점검, mode transition 매트릭스
 - **academic-paper v2.2**: 4단계 논증 채점, 표절 스크리닝, 새 실패 경로 2개(F11 Desk-Reject Recovery, F12 Conference-to-Journal), Plan→Full 모드 변환
 - **academic-paper-reviewer v1.3**: DA 대 R3 역할 경계, CRITICAL 발견 기준, 합의 분류(4/3/SPLIT/DA-CRITICAL), 신뢰도 점수 가중, Asian & Regional Journals 참조
 - **academic-pipeline v2.2**: 체크포인트 확인 의미론, mode switching 매트릭스, 실패 폴백 매트릭스, 상태 소유권 프로토콜, 자료 버전 관리
@@ -396,7 +396,7 @@ Lu et al. (2026, *Nature* 651:914-919) — 블라인드 동료 심사를 통과�
 
 ### v1.0 (2026-02)
 - 최초 릴리스
-- deep-research v2.0 (10 에이전트, socratic 포함 6 모드)
+- academic-deep-research v2.0 (10 에이전트, socratic 포함 6 모드)
 - academic-paper v2.0 (10 에이전트, plan 포함 8 모드)
 - academic-paper-reviewer v1.0 (6 에이전트, guided 포함 4 모드)
 - academic-pipeline v1.0 (오케스트레이터)

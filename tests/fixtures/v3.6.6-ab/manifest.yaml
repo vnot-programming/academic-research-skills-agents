@@ -9,7 +9,7 @@
 # schema shape and seven paper entries (six paper-A + one paper-C); every
 # declared spec_branch-mode-required path exists as a placeholder file
 # explaining its expected populated content. Real fixture data (existing
-# deep-research synthesis reports for paper-A; v3.6.5 session log for
+# academic-deep-research synthesis reports for paper-A; v3.6.5 session log for
 # paper-C) lands in follow-up commits on this branch before the spec PR
 # merges to main, per §6 r1 P1 #1 b3 lineage and §6.5 PR-merge-boundary
 # discipline.

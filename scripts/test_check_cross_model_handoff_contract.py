@@ -124,7 +124,7 @@ class HandoffContractLintTests(unittest.TestCase):
             )
 
     def test_owner_blindness_clause_dropped(self) -> None:
-        path = "deep-research/agents/research_architect_agent.md"
+        path = "academic-deep-research/agents/research_architect_agent.md"
         owners = dict(self.owners)
         owners[path] = owners[path].replace("never forwarded to the cross-model", "forwarded as context")
         errors = self._check(owners=owners)

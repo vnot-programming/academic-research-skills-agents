@@ -42,12 +42,12 @@ def remove_all(root: Path, rel: Path, value: str) -> None:
 
 def test_closed_input_list_is_pinned() -> None:
     assert migration.TEXT_FILES == (
-        Path("deep-research/references/irb_decision_tree.md"),
-        Path("deep-research/references/ethics_checklist.md"),
+        Path("academic-deep-research/references/irb_decision_tree.md"),
+        Path("academic-deep-research/references/ethics_checklist.md"),
         Path("shared/references/irb_terminology_glossary.md"),
-        Path("deep-research/SKILL.md"),
-        Path("deep-research/agents/ethics_review_agent.md"),
-        Path("deep-research/agents/research_architect_agent.md"),
+        Path("academic-deep-research/SKILL.md"),
+        Path("academic-deep-research/agents/ethics_review_agent.md"),
+        Path("academic-deep-research/agents/research_architect_agent.md"),
         Path("agents/research_architect_agent.md"),
     )
 

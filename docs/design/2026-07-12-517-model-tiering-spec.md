@@ -27,7 +27,7 @@ The issue header said 25 judgment + 12 execution; the frozen lists themselves en
 
 **Judgment-type (26)** — session model by default; quality-boost upgrade candidates at the gates:
 
-- deep-research (10): `socratic_mentor`, `research_question`, `research_architect`, `synthesis`, `devils_advocate`, `editor_in_chief`, `ethics_review`, `risk_of_bias`, `meta_analysis`, `source_verification`
+- academic-deep-research (10): `socratic_mentor`, `research_question`, `research_architect`, `synthesis`, `devils_advocate`, `editor_in_chief`, `ethics_review`, `risk_of_bias`, `meta_analysis`, `source_verification`
 - academic-paper (6): `socratic_mentor`, `argument_builder`, `structure_architect`, `peer_reviewer`, `revision_coach`, `literature_strategist`
 - academic-paper-reviewer (6): `eic`, `methodology_reviewer`, `domain_reviewer`, `perspective_reviewer`, `devils_advocate_reviewer`, `editorial_synthesizer` (mechanical by v3.6.2 design, but emits the final decision letter — kept judgment-type conservatively until data says otherwise)
 - academic-pipeline (3): `pipeline_orchestrator`, `claim_ref_alignment_audit`, `integrity_verification`
@@ -35,7 +35,7 @@ The issue header said 25 judgment + 12 execution; the frozen lists themselves en
 
 **Execution-type (13)** — economy-direction downgrade candidates (one tier, floor Opus):
 
-- deep-research (4): `bibliography` (citation existence already handled by the deterministic gate; **the sha256 F2 lock on this file is untouched — tiering never edits agent files**), `timeline_extraction`, `report_compiler`, `monitoring`
+- academic-deep-research (4): `bibliography` (citation existence already handled by the deterministic gate; **the sha256 F2 lock on this file is untouched — tiering never edits agent files**), `timeline_extraction`, `report_compiler`, `monitoring`
 - academic-paper (6): `intake`, `draft_writer` (**highest-token, highest-savings, highest-risk downgrade point — flagged in the canonical doc as the suite's most quality-sensitive downgrade**), `abstract_bilingual`, `citation_compliance`, `visualization`, `formatter` (STAMP-ONLY by design)
 - academic-paper-reviewer (1): `field_analyst`
 - academic-pipeline (2): `collaboration_depth` (advisory-only, never blocks), `state_tracker`

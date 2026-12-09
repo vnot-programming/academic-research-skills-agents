@@ -32,7 +32,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 REF_DIR = REPO_ROOT / "shared" / "references"
 TPL_DIR = REPO_ROOT / "shared" / "templates"
-AGENT_DIR = REPO_ROOT / "deep-research" / "agents"
+AGENT_DIR = REPO_ROOT / "academic-deep-research" / "agents"
 
 SYNTHESIS_AGENT = AGENT_DIR / "synthesis_agent.md"
 ARCHITECT_AGENT = AGENT_DIR / "research_architect_agent.md"
@@ -854,9 +854,9 @@ INV2_PATTERNS = [
 # passes for all 4, INV-3 skips the new file because it is in
 # manifest_set, full pass) can no longer slip past lint.
 EXPECTED_MANIFEST_FILES = (
-    "deep-research/agents/synthesis_agent.md",
-    "deep-research/agents/research_architect_agent.md",
-    "deep-research/agents/report_compiler_agent.md",
+    "academic-deep-research/agents/synthesis_agent.md",
+    "academic-deep-research/agents/research_architect_agent.md",
+    "academic-deep-research/agents/report_compiler_agent.md",
 )
 
 
@@ -1134,12 +1134,12 @@ def _inv2_check_file(rel_path: str) -> tuple[bool, list[str]]:
 
 
 # Directories scanned by INV-3. Spec §6.3 limits scope to agent prompt
-# files under deep-research/agents/ and academic-pipeline/agents/. docs/,
+# files under academic-deep-research/agents/ and academic-pipeline/agents/. docs/,
 # scripts/, and tests/ are excluded — the canonical line legitimately
 # appears in the spec, the manifest checker, and test fixtures, and
 # scanning those would self-fail.
 INV3_SCAN_DIRS = [
-    REPO_ROOT / "deep-research" / "agents",
+    REPO_ROOT / "academic-deep-research" / "agents",
     REPO_ROOT / "academic-pipeline" / "agents",
 ]
 

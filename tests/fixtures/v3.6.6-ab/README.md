@@ -59,7 +59,7 @@ This directory's lifecycle inside the spec PR's working branch:
    placeholders explaining each expected file's populated content.
 2. **Fixture data populate commits** (follow-up commits before spec PR
    merges to main): replace each placeholder with the real
-   deep-research synthesis report (paper-A inputs), v3.6.5 academic-paper
+   academic-deep-research synthesis report (paper-A inputs), v3.6.5 academic-paper
    full-run output (baseline), v3.6.5 session log + Stage 3 reviewer
    excerpt (paper-C), and codex judge full-text output (paper-A baseline).
 3. **Spec PR merge to main**: the `manifest_lint_mode: spec_branch` state
@@ -73,7 +73,7 @@ This directory's lifecycle inside the spec PR's working branch:
 
 Per §6.2 Round D Q5 decision (recorded in §9.1):
 
-- **paper-A inputs**: existing deep-research synthesis reports already
+- **paper-A inputs**: existing academic-deep-research synthesis reports already
   produced by the suite, covering three paper-type families (IMRaD
   empirical / literature review / case study) × two repetitions = six
   papers.

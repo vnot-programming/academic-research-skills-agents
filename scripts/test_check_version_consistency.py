@@ -218,7 +218,7 @@ def _write_aligned_fixture(
     re-specifying the aligned skill table (which would duplicate the very
     drift this lint exists to catch)."""
     skills = [
-        ("deep-research", "2.9.0"),
+        ("academic-deep-research", "2.9.0"),
         ("academic-paper", "3.1.0"),
         ("academic-paper-reviewer", "1.8.1"),
         ("academic-pipeline", "3.5.0"),
@@ -248,9 +248,9 @@ def _write_aligned_fixture(
 
 
 def _write_aligned_fixture_v351(root: Path) -> None:
-    """v3.5.1 suite: deep-research 2.9.1, academic-pipeline 3.5.1."""
+    """v3.5.1 suite: academic-deep-research 2.9.1, academic-pipeline 3.5.1."""
     skills = [
-        ("deep-research", "2.9.1"),
+        ("academic-deep-research", "2.9.1"),
         ("academic-paper", "3.1.0"),
         ("academic-paper-reviewer", "1.8.1"),
         ("academic-pipeline", "3.5.1"),
@@ -283,7 +283,7 @@ class TestVersionConsistency(unittest.TestCase):
             )
 
     def test_all_aligned_v351_passes(self) -> None:
-        """v3.5.1 suite (deep-research 2.9.1, academic-pipeline 3.5.1) must pass."""
+        """v3.5.1 suite (academic-deep-research 2.9.1, academic-pipeline 3.5.1) must pass."""
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             _write_aligned_fixture_v351(root)
@@ -294,14 +294,14 @@ class TestVersionConsistency(unittest.TestCase):
             )
 
     def test_table_version_drift_fails(self) -> None:
-        """Table lists deep-research v2.9.0 but SKILL.md says 2.8.0 — must fail."""
+        """Table lists academic-deep-research v2.9.0 but SKILL.md says 2.8.0 — must fail."""
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             _write_aligned_fixture(root)
-            _write_skill(root, "deep-research", "2.8.0")
+            _write_skill(root, "academic-deep-research", "2.8.0")
             result = _run(root)
             self.assertEqual(result.returncode, 1)
-            self.assertIn("deep-research", result.stdout)
+            self.assertIn("academic-deep-research", result.stdout)
             self.assertIn("2.9.0", result.stdout)
             self.assertIn("2.8.0", result.stdout)
 
@@ -362,7 +362,7 @@ class TestVersionConsistency(unittest.TestCase):
                 root,
                 suite_version="3.5.0",
                 table_rows=[
-                    ("deep-research", "2.9.0"),
+                    ("academic-deep-research", "2.9.0"),
                     ("academic-paper", "3.1.0"),
                     ("academic-paper-reviewer", "1.8.1"),
                     ("academic-pipeline", "3.4.0"),
@@ -376,13 +376,13 @@ class TestVersionConsistency(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             _write_aligned_fixture(root)
-            (root / "deep-research" / "SKILL.md").write_text(
-                "# deep-research\n\nNo frontmatter here.\n",
+            (root / "academic-deep-research" / "SKILL.md").write_text(
+                "# academic-deep-research\n\nNo frontmatter here.\n",
                 encoding="utf-8",
             )
             result = _run(root)
             self.assertEqual(result.returncode, 1)
-            self.assertIn("deep-research", result.stdout)
+            self.assertIn("academic-deep-research", result.stdout)
 
     def test_skill_listed_in_table_but_missing_on_disk_fails(self) -> None:
         with TemporaryDirectory() as tmp:
@@ -407,7 +407,7 @@ class TestVersionConsistency(unittest.TestCase):
 
                     | Skill | Purpose | Key Modes |
                     |-------|---------|-----------|
-                    | `deep-research` v2.9.0 | x | y |
+                    | `academic-deep-research` v2.9.0 | x | y |
                     | `academic-paper` v3.1.0 | x | y |
                     | `academic-paper-reviewer` v1.8.1 | x | y |
                     | `academic-pipeline` v3.5.0 | x | y |
@@ -432,7 +432,7 @@ class TestVersionConsistency(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             skills = [
-                ("deep-research", "2.9.4"),
+                ("academic-deep-research", "2.9.4"),
                 ("academic-paper", "3.1.2"),
                 ("academic-paper-reviewer", "1.9.1"),
                 ("academic-pipeline", "3.9.4.2"),
@@ -465,7 +465,7 @@ class TestVersionConsistency(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             skills = [
-                ("deep-research", "2.9.4"),
+                ("academic-deep-research", "2.9.4"),
                 ("academic-paper", "3.1.2"),
                 ("academic-paper-reviewer", "1.9.1"),
                 ("academic-pipeline", "3.9.4.2"),
@@ -500,7 +500,7 @@ class TestVersionConsistency(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             skills_on_disk = [
-                ("deep-research", "2.9.4"),
+                ("academic-deep-research", "2.9.4"),
                 ("academic-paper", "3.1.2"),
                 ("academic-paper-reviewer", "1.9.1"),
                 ("academic-pipeline", "3.9.4.2"),
@@ -508,7 +508,7 @@ class TestVersionConsistency(unittest.TestCase):
             for name, ver in skills_on_disk:
                 _write_skill(root, name, ver)
             table_rows_with_junk = [
-                ("deep-research", "2.9.4"),
+                ("academic-deep-research", "2.9.4"),
                 ("academic-paper", "3.1.2"),
                 ("academic-paper-reviewer", "1.9.1"),
                 ("academic-pipeline", "3.9.4.2-alpha"),  # invalid token
@@ -535,7 +535,7 @@ class TestVersionConsistency(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             skills = [
-                ("deep-research", "2.9.4"),
+                ("academic-deep-research", "2.9.4"),
                 ("academic-paper", "3.1.2"),
                 ("academic-paper-reviewer", "1.9.1"),
                 ("academic-pipeline", "3.9.4.2"),
@@ -564,7 +564,7 @@ class TestVersionConsistency(unittest.TestCase):
             # Pipeline SKILL.md and CHANGELOG both at 3.9.4.2, but the table row
             # in CLAUDE.md still says v3.9.4.1 (forgot to bump one place).
             skills_on_disk = [
-                ("deep-research", "2.9.4"),
+                ("academic-deep-research", "2.9.4"),
                 ("academic-paper", "3.1.2"),
                 ("academic-paper-reviewer", "1.9.1"),
                 ("academic-pipeline", "3.9.4.2"),
@@ -572,7 +572,7 @@ class TestVersionConsistency(unittest.TestCase):
             for name, ver in skills_on_disk:
                 _write_skill(root, name, ver)
             table_rows_drifted = [
-                ("deep-research", "2.9.4"),
+                ("academic-deep-research", "2.9.4"),
                 ("academic-paper", "3.1.2"),
                 ("academic-paper-reviewer", "1.9.1"),
                 ("academic-pipeline", "3.9.4.1"),  # drift inside the 4th segment
@@ -610,7 +610,7 @@ class TestVersionConsistency(unittest.TestCase):
             # rejects 5+ segments, so the suite, table row, and CHANGELOG
             # entry all surface as "canonical" violations.
             skills_5seg = [
-                ("deep-research", "2.9.4"),
+                ("academic-deep-research", "2.9.4"),
                 ("academic-paper", "3.1.2"),
                 ("academic-paper-reviewer", "1.9.1"),
                 ("academic-pipeline", "3.9.4.2.1"),
@@ -826,7 +826,7 @@ class TestAgentCountClaim(unittest.TestCase):
 
     @staticmethod
     def _write_agents(root: Path, names: list[str]) -> None:
-        agents_dir = root / "deep-research" / "agents"
+        agents_dir = root / "academic-deep-research" / "agents"
         agents_dir.mkdir(parents=True, exist_ok=True)
         for name in names:
             (agents_dir / f"{name}_agent.md").write_text(
@@ -891,7 +891,7 @@ class TestAgentCountClaim(unittest.TestCase):
             link_dir = root / "agents"
             link_dir.mkdir()
             (link_dir / "alpha_agent.md").symlink_to(
-                root / "deep-research" / "agents" / "alpha_agent.md"
+                root / "academic-deep-research" / "agents" / "alpha_agent.md"
             )
             result = _run(root)
             self.assertEqual(
@@ -903,7 +903,7 @@ class TestAgentCountClaim(unittest.TestCase):
         """#413: the plugin-root agents/ mirror holds REAL byte-identical
         copies (symlinks broke Windows checkouts / zip installs), so resolve()
         no longer dedups them. The mirror dir is excluded from the count —
-        it is an alias surface pinned byte-identical to its deep-research
+        it is an alias surface pinned byte-identical to its academic-deep-research
         sources by check_agents_mirror_sync.py, never a source of new
         agents."""
         with TemporaryDirectory() as tmp:
@@ -915,7 +915,7 @@ class TestAgentCountClaim(unittest.TestCase):
             self._write_agents(root, ["alpha", "beta"])
             mirror_dir = root / "agents"
             mirror_dir.mkdir()
-            src = root / "deep-research" / "agents" / "alpha_agent.md"
+            src = root / "academic-deep-research" / "agents" / "alpha_agent.md"
             (mirror_dir / "alpha_agent.md").write_bytes(src.read_bytes())
             result = _run(root)
             self.assertEqual(

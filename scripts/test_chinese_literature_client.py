@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for the Chinese-literature resolver client (#595).
 
-Per `deep-research/references/chinese_literature_api_protocol.md`. Structure
+Per `academic-deep-research/references/chinese_literature_api_protocol.md`. Structure
 mirrors `test_arxiv_client.py` (per-client unit suite) but uses the
 transport-fixture discipline of `test_transport_fixture_citation_gate.py`: the
 REAL `ChineseLiteratureClient` builds the URLs and parses the bodies, and a

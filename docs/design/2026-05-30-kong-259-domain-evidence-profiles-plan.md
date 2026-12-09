@@ -4,7 +4,7 @@
 
 **Goal:** Let a scholar select a discipline-relative `domain_evidence_profile` at paper intake so the literature-screening agent loosens (never tightens) its post-retrieval evidence gates to that discipline, instead of applying one Western EBM pyramid to every field — advisory only, scholar-confirmed, with a PCR field as the single carrier.
 
-**Architecture:** The active profile lives as a single-value field on the Paper Configuration Record (PCR), exactly like `Style Profile` — NOT on the Material Passport, NOT a numbered handoff Schema. `intake_agent` (Phase 0) produces the PCR row; `literature_strategist_agent` (Phase 1, sole consumer) resolves it and applies monotonic admit-only loosening to four screening gates plus two upstream filters. A new academic-paper reference doc carries the profile definitions, copying (not editing) the field guidance from the deep-research evidence-hierarchy file so deep-research stays byte-identical.
+**Architecture:** The active profile lives as a single-value field on the Paper Configuration Record (PCR), exactly like `Style Profile` — NOT on the Material Passport, NOT a numbered handoff Schema. `intake_agent` (Phase 0) produces the PCR row; `literature_strategist_agent` (Phase 1, sole consumer) resolves it and applies monotonic admit-only loosening to four screening gates plus two upstream filters. A new academic-paper reference doc carries the profile definitions, copying (not editing) the field guidance from the academic-deep-research evidence-hierarchy file so academic-deep-research stays byte-identical.
 
 **Tech Stack:** Markdown agent prompts (`*.md`), Python 3 static linter (`scripts/check_*.py`) run with **system `python3`** (no `.venv`), pytest mutation suite (`scripts/test_check_*.py`), GitHub Actions (`.github/workflows/spec-consistency.yml`).
 
@@ -23,7 +23,7 @@ Every anchor the spec cites was re-grepped against the worktree before this plan
 | `literature_strategist_agent.md:425-428` = methodology node | `:423-425` is foundational-works arm; **methodology node is `:430-433`** | Task 3: methodology is UNIVERSAL, must NOT be loosened |
 | `literature_strategist_agent.md:550` = "go directly to Phase B" | content is on **`:549`** (off by one) | Task 2/3 reading; cosmetic |
 
-Confirmed accurate (no drift): `intake_agent.md:37-50, :110-204, :204 (Step 11 end), :216 (## Output Format), :221-239 (PCR table), :228 (Discipline), :238 (Style Profile)`; `literature_strategist_agent.md:46-55 (Step 2 DB table), :57-70 (Step 3+4 filters), :413 (## Screening Tree), :417 (peer-review node), :422 (time-range/currency node), :436 (## Quick Assessment), :442 (Journal-ranking item), :468 (## Quality Gates), :479 (>=70% peer-reviewed), :480 (>=50% currency), :551 (## Quality Criteria), :558-559 (mirror prose)`; `literature_strategist_agent.md` contains **no** `source_quality_hierarchy` mention (confirmed — consumer does not read the deep-research file); `source_quality_hierarchy.md:132-143 (## Field-Specific Adjustments, exactly 6 rows)`; `academic-paper/SKILL.md:139 (skip Phase 1), :270 (revision loop 8→5→6)`; `deep-research/SKILL.md:352, :354 (skip literature *search*)`.
+Confirmed accurate (no drift): `intake_agent.md:37-50, :110-204, :204 (Step 11 end), :216 (## Output Format), :221-239 (PCR table), :228 (Discipline), :238 (Style Profile)`; `literature_strategist_agent.md:46-55 (Step 2 DB table), :57-70 (Step 3+4 filters), :413 (## Screening Tree), :417 (peer-review node), :422 (time-range/currency node), :436 (## Quick Assessment), :442 (Journal-ranking item), :468 (## Quality Gates), :479 (>=70% peer-reviewed), :480 (>=50% currency), :551 (## Quality Criteria), :558-559 (mirror prose)`; `literature_strategist_agent.md` contains **no** `source_quality_hierarchy` mention (confirmed — consumer does not read the academic-deep-research file); `source_quality_hierarchy.md:132-143 (## Field-Specific Adjustments, exactly 6 rows)`; `academic-paper/SKILL.md:139 (skip Phase 1), :270 (revision loop 8→5→6)`; `academic-deep-research/SKILL.md:352, :354 (skip literature *search*)`.
 
 **Re-verify before editing.** Each task's Step 1 re-greps its own anchors. Line numbers shift as earlier tasks edit files; never trust a stale number — grep the heading text, not the digit.
 
@@ -62,7 +62,7 @@ These come straight from the spec's INVARIANTS. Re-read them before each task; t
    - **UNIVERSAL (never loosen):** relevance-to-RQ, methodology-not-fatally-flawed, not-predatory/fabricated.
 3. **Effective value ∈ exactly 4 enum** (`general_social_science`, `cs_ml`, `humanities_interpretive`, `unknown_user_defined`). The 5 reserved values (`clinical`, `wet_lab`, `materials_physics`, `legal_case_based`, `education`) may appear only as a scholar *request*, never as a stored effective value (INVARIANT 1).
 4. **Reserved → fallback + advisory** (INVARIANT 2, 12). Request ∈ reserved ⇒ store `unknown_user_defined`, surface the reserved-fallback advisory, display the request parenthesized (`unknown_user_defined (requested: clinical)`).
-5. **No deep-research file is edited** (INVARIANT 9). `source_quality_hierarchy.md` is **read** to copy its guidance into T1's new file; it is never modified. T4 has a guard that FAILS if a profile section leaks into it.
+5. **No academic-deep-research file is edited** (INVARIANT 9). `source_quality_hierarchy.md` is **read** to copy its guidance into T1's new file; it is never modified. T4 has a guard that FAILS if a profile section leaks into it.
 6. **Mirrored-artifact discipline (the R2/R3 catch).** In `literature_strategist_agent.md` the two corpus-ratio gates appear in TWO places that must move together: `## Quality Gates` (`:479-480`) and the prose restatement in `## Quality Criteria` (`:558-559`). Change one without the other and a profile-admitted source passes the gate only to be re-tightened by the mirror. T3 edits BOTH in the same commit. (Plus the upstream Step 3/4 filters at `:57-70` are a third loosen point for the same evidence types — also in T3.)
 7. **Advisory-only (INVARIANT 5).** The profile never changes the A-F Overall Grade and never blocks ship. It never touches the Step 2 database table (that stays `Discipline`-driven).
 8. **Plan-doc boundary.** This plan and every commit message must contain **zero** traces of internal tooling, author identity, organization names, or private-repo paths. Before each commit, run the local boundary linter over the staged diff (see "Boundary scan" at the end). Commits use `Ref #259` + `[skip-closes-check]`, never `Closes`.
@@ -86,11 +86,11 @@ T4 C1 checks the intake-emitted tag; C3 checks the three consumer-emitted tags.
 
 **Files:**
 - Create: `academic-paper/references/domain_evidence_profiles.md`
-- Read-only reference (DO NOT EDIT): `deep-research/references/source_quality_hierarchy.md:132-143`
+- Read-only reference (DO NOT EDIT): `academic-deep-research/references/source_quality_hierarchy.md:132-143`
 
 - [ ] **Step 1: Re-verify the source table before copying**
 
-Run: `grep -n "## Field-Specific Adjustments" deep-research/references/source_quality_hierarchy.md`
+Run: `grep -n "## Field-Specific Adjustments" academic-deep-research/references/source_quality_hierarchy.md`
 Expected: one hit. Then read the table (currently `:132-143`) and confirm it has **exactly 6 rows**: Medicine/Health, Education, Social Science, Policy, Humanities, Technology, with columns `Field | Gold Standard | Common Level | Notes`.
 This file is **read, never written** (INVARIANT 9). You are copying its substance into the new academic-paper file.
 
@@ -118,9 +118,9 @@ The ship-ready enum is exactly four values. `unknown_user_defined` is the defaul
 
 `clinical` · `wet_lab` · `materials_physics` · `legal_case_based` · `education` — *not in enum yet; selecting this falls back to `unknown_user_defined`.*
 
-## Field-guidance carry-forward (seeded from the deep-research evidence hierarchy)
+## Field-guidance carry-forward (seeded from the academic-deep-research evidence hierarchy)
 
-The substance of the field-centric `## Field-Specific Adjustments` table in `deep-research/references/source_quality_hierarchy.md` is carried forward here so no per-field guidance is silently dropped. The deep-research file is **read, not edited** — this is a one-time authoring copy, not a runtime dual-read.
+The substance of the field-centric `## Field-Specific Adjustments` table in `academic-deep-research/references/source_quality_hierarchy.md` is carried forward here so no per-field guidance is silently dropped. The academic-deep-research file is **read, not edited** — this is a one-time authoring copy, not a runtime dual-read.
 
 Normative (folded into a ship-ready profile row above):
 - **Social Science** → folded into `general_social_science` (Level III-V; mixed methods common).
@@ -136,7 +136,7 @@ These two rows are preserved verbatim for the eventual `clinical` / `education` 
 
 ## #246 forward reference
 
-Discipline-relative *grade aggregation* (how these evidence expectations roll up into an Overall Grade) is tracked separately in #246 and is **not yet implemented**. Until #246 ships, the A-F Overall Grade lookup in `deep-research/references/source_quality_hierarchy.md` applies unchanged. #259 ships no aggregation logic and no placeholder aggregation code.
+Discipline-relative *grade aggregation* (how these evidence expectations roll up into an Overall Grade) is tracked separately in #246 and is **not yet implemented**. Until #246 ships, the A-F Overall Grade lookup in `academic-deep-research/references/source_quality_hierarchy.md` applies unchanged. #259 ships no aggregation logic and no placeholder aggregation code.
 ````
 
 - [ ] **Step 3: Self-check against the spec's INVARIANTS for this file**
@@ -146,7 +146,7 @@ Verify by re-reading your new file:
 - 5 reserved names present with the "not in enum" note — INVARIANT 1/2.
 - Legacy carry-forward present, labeled non-normative, contains the **Medicine/Health AND Education** verbatim text, and the `general_social_science` row references the folded **Policy** substance — INVARIANT 7.
 - Advisory-only statement at top + #246 forward-ref present — INVARIANT 5/8.
-- You did **not** touch `source_quality_hierarchy.md` — INVARIANT 9. Run: `git status --short deep-research/` → expect empty output.
+- You did **not** touch `source_quality_hierarchy.md` — INVARIANT 9. Run: `git status --short academic-deep-research/` → expect empty output.
 
 - [ ] **Step 4: Boundary scan + commit**
 
@@ -180,7 +180,7 @@ The heading MUST be exactly `### Step 12: Domain Evidence Profile` (T4 C1 + C7 c
 
 Reference: `references/domain_evidence_profiles.md`
 
-The domain evidence profile lets the scholar tell `literature_strategist_agent` which discipline's evidence standards to screen by, so it does not apply one Western evidence-based-medicine pyramid to every field. **Advisory only** — it changes which evidence types the literature screening *admits*; it never changes the A-F grade and never blocks ship. **Scholar-confirmed only — nothing auto-activates** (you MAY *suggest* a default inferred from a deep-research handoff or the Step 1 topic interview, but the scholar must confirm).
+The domain evidence profile lets the scholar tell `literature_strategist_agent` which discipline's evidence standards to screen by, so it does not apply one Western evidence-based-medicine pyramid to every field. **Advisory only** — it changes which evidence types the literature screening *admits*; it never changes the A-F grade and never blocks ship. **Scholar-confirmed only — nothing auto-activates** (you MAY *suggest* a default inferred from a academic-deep-research handoff or the Step 1 topic interview, but the scholar must confirm).
 
 **Present the 4 ship-ready profiles as an explicit choice:**
 
@@ -202,7 +202,7 @@ The domain evidence profile lets the scholar tell `literature_strategist_agent` 
 - **Request/effective coherence:** if the request is ship-ready, the stored effective value MUST equal it. If the request is reserved, the stored effective value MUST be `unknown_user_defined` and you MUST surface the reserved-fallback advisory. No other combination is valid (you may never silently store, e.g., a `general_social_science` request as an effective `cs_ml`).
 
 **Phase-1-fully-skipped carve-out (no placebo prompt) — narrow, explicit trigger only.** The profile's only consumer is `literature_strategist_agent` (Phase 1). The carve-out applies **only when `literature_strategist_agent` will not run at all** — i.e. the scholar explicitly skips the literature phase entirely (`academic-paper/SKILL.md:139` "User can skip Phase 1 if providing own sources"), e.g. a mid-entry start with a finished draft where no literature screening will occur. On that explicit signal, do NOT prompt; record `unknown_user_defined` + a one-line `[NO-PROFILE-NEUTRAL]` advisory ("this run skips literature screening entirely, so a domain evidence profile would have no consumer; to apply one, run Phase 1").
-**Critical distinction:** a `deep-research → academic-paper` handoff carrying a bibliography does **NOT** trigger this carve-out — that handoff still runs `literature_strategist_agent`, which "goes directly to Phase B (full-text assessment), skipping Phase A" search, so the profile DOES have a live consumer. In that case **prompt Step 12 normally**.
+**Critical distinction:** a `academic-deep-research → academic-paper` handoff carrying a bibliography does **NOT** trigger this carve-out — that handoff still runs `literature_strategist_agent`, which "goes directly to Phase B (full-text assessment), skipping Phase A" search, so the profile DOES have a live consumer. In that case **prompt Step 12 normally**.
 **Default when ambiguous: prompt Step 12** (assume the consumer runs) — under-prompting silently drops a usable profile, which is worse than one extra question.
 
 **Mid-pipeline override.** If the scholar later changes the profile (a fresh `academic-paper` invocation that re-runs intake, or an in-session correction), overwrite the PCR row. An override recorded **before Phase 1 runs** is consumed normally. An override recorded when **Phase 1 has already run OR was explicitly skipped** (the corpus is already fixed) cannot retroactively re-screen it, so you MUST emit a one-line `[PROFILE-OVERRIDE-NO-RESCREEN]` advisory: "the literature corpus is already fixed (already screened, or this run skips literature screening); to apply this profile, run Phase 1." The override is still honored for any future Phase-1 run.
@@ -224,7 +224,7 @@ Confirm the plan-mode simplified intake (`:74-106`, the `## Paper Configuration 
 
 - [ ] **Step 5: Self-check against INVARIANTS for this file**
 
-Re-read the inserted text and confirm: exact heading `### Step 12: Domain Evidence Profile` present; 4 enum + 5 reserved listed; reserved-fallback advisory + display form `(requested: <reserved>)` present; request/effective coherence rule present; Phase-1-fully-skipped carve-out present with BOTH the "explicit skip" trigger AND the "deep-research handoff does NOT trigger" distinction; `[PROFILE-OVERRIDE-NO-RESCREEN]` present with the "already run **OR** was skipped" condition (both halves — T4 C1 requires both); new PCR row present after Style Profile. The text never mentions Material Passport / Schema 13 / `selections[]` as the carrier (only the PCR).
+Re-read the inserted text and confirm: exact heading `### Step 12: Domain Evidence Profile` present; 4 enum + 5 reserved listed; reserved-fallback advisory + display form `(requested: <reserved>)` present; request/effective coherence rule present; Phase-1-fully-skipped carve-out present with BOTH the "explicit skip" trigger AND the "academic-deep-research handoff does NOT trigger" distinction; `[PROFILE-OVERRIDE-NO-RESCREEN]` present with the "already run **OR** was skipped" condition (both halves — T4 C1 requires both); new PCR row present after Style Profile. The text never mentions Material Passport / Schema 13 / `selections[]` as the carrier (only the PCR).
 
 - [ ] **Step 6: Boundary scan + commit**
 
@@ -250,7 +250,7 @@ Run:
 ```bash
 grep -n "### Domain Evidence Profile Resolution\|### Literature Screening Decision Tree\|### Literature Quality Quick Assessment Checklist\|^## Quality Gates\|^## Quality Criteria\|### Step 3: Search String Construction\|Is it peer-reviewed?\|Does the abstract directly address\|Is the methodology reliable" academic-paper/agents/literature_strategist_agent.md
 ```
-Expected: screening tree (`:413`), peer-review node (`:417`), relevance node (`:427`), methodology node (`:430`), quick-assessment (`:436`), Quality Gates (`:468`), Quality Criteria (`:551`), Step 3 (`:57`). There is no existing `### Domain Evidence Profile Resolution` heading yet (you create it). Also confirm `grep -c source_quality_hierarchy academic-paper/agents/literature_strategist_agent.md` returns `0` (consumer must not read the deep-research file).
+Expected: screening tree (`:413`), peer-review node (`:417`), relevance node (`:427`), methodology node (`:430`), quick-assessment (`:436`), Quality Gates (`:468`), Quality Criteria (`:551`), Step 3 (`:57`). There is no existing `### Domain Evidence Profile Resolution` heading yet (you create it). Also confirm `grep -c source_quality_hierarchy academic-paper/agents/literature_strategist_agent.md` returns `0` (consumer must not read the academic-deep-research file).
 
 - [ ] **Step 2: Add the `### Domain Evidence Profile Resolution` block**
 
@@ -264,7 +264,7 @@ Reference: `academic-paper/references/domain_evidence_profiles.md`
 **Resolve `domain_evidence_profile` from the PCR `Domain Evidence Profile` row** (NOT the Material Passport, NOT a ledger, NOT a Schema number). The resolution is strictly **row-based** — read the row, do not classify the entry path. `source_verification_agent` is NOT given a profile-resolution step; this agent is the sole consumer.
 
 Graceful-fallback cases (none block — INVARIANT 4):
-- **(a) Row absent** → neutral `unknown_user_defined`. **In `full` mode, emit `[NO-PROFILE-NEUTRAL]`** so the neutral default is visible. (Paths that leave the row absent: `plan → full` and true mid-entry, where intake never set it. Resume-from-checkpoint carries whatever the prior intake wrote — present ⇒ that profile applies with no advisory; absent ⇒ neutral + advisory. A `deep-research → academic-paper` handoff is NOT absent — intake set the row.)
+- **(a) Row absent** → neutral `unknown_user_defined`. **In `full` mode, emit `[NO-PROFILE-NEUTRAL]`** so the neutral default is visible. (Paths that leave the row absent: `plan → full` and true mid-entry, where intake never set it. Resume-from-checkpoint carries whatever the prior intake wrote — present ⇒ that profile applies with no advisory; absent ⇒ neutral + advisory. A `academic-deep-research → academic-paper` handoff is NOT absent — intake set the row.)
 - **(b) Row = `unknown_user_defined`** → neutral. **No `[NO-PROFILE-NEUTRAL]`** — the scholar actively chose/accepted neutral at intake; that tag is only for the absent-row case.
 - **(c) Row holds a value not in the 4 enum** (hallucinated, or a reserved value somehow stored as effective) → neutral, **and emit `[PROFILE-UNRESOLVED]`**.
 - **(d) Discipline mismatch** (the profile's implied discipline ≠ PCR `Discipline`) → proceed with BOTH signals in their own lanes, **emit `[PROFILE-DISCIPLINE-MISMATCH]`**. This is a warning, not a fallback — admissibility still uses the profile; `Discipline` still drives database selection. Nothing is blocked.
@@ -404,7 +404,7 @@ LINT = REPO_ROOT / "scripts" / "check_domain_evidence_profile.py"
 INTAKE = "academic-paper/agents/intake_agent.md"
 PROFILES = "academic-paper/references/domain_evidence_profiles.md"
 CONSUMER = "academic-paper/agents/literature_strategist_agent.md"
-SQH = "deep-research/references/source_quality_hierarchy.md"
+SQH = "academic-deep-research/references/source_quality_hierarchy.md"
 
 
 def run_lint(cwd: Path) -> subprocess.CompletedProcess:
@@ -447,7 +447,7 @@ REPO_ROOT = Path.cwd()
 INTAKE = REPO_ROOT / "academic-paper" / "agents" / "intake_agent.md"
 PROFILES = REPO_ROOT / "academic-paper" / "references" / "domain_evidence_profiles.md"
 CONSUMER = REPO_ROOT / "academic-paper" / "agents" / "literature_strategist_agent.md"
-SQH = REPO_ROOT / "deep-research" / "references" / "source_quality_hierarchy.md"
+SQH = REPO_ROOT / "academic-deep-research" / "references" / "source_quality_hierarchy.md"
 
 SHIP_ENUM = ("general_social_science", "cs_ml", "humanities_interpretive", "unknown_user_defined")
 RESERVED = ("clinical", "wet_lab", "materials_physics", "legal_case_based", "education")
@@ -694,7 +694,7 @@ def check_c5() -> list[str]:
 def check_c6() -> list[str]:
     """R-5 leak guard: source_quality_hierarchy.md NOT modified by #259.
 
-    INVARIANT 9 requires the deep-research file to stay substance-identical. A
+    INVARIANT 9 requires the academic-deep-research file to stay substance-identical. A
     no-leaked-heading + heading-present check is too weak — editing the 6 table
     rows would pass. So we pin the `## Field-Specific Adjustments` block by
     SHA-256 against a baseline captured at plan time (the block is read-only for
@@ -703,7 +703,7 @@ def check_c6() -> list[str]:
     a conscious, reviewed act rather than a silent #259 leak. The digest below is
     pinned to the current repo state; since #259 does not touch this file, a clean
     implementation matches it as-is (no implementer action needed unless the
-    deep-research table legitimately changes for an unrelated reason).
+    academic-deep-research table legitimately changes for an unrelated reason).
     """
     import hashlib
     f: list[str] = []
@@ -723,7 +723,7 @@ def check_c6() -> list[str]:
     # Pinned digest of the normalized Field-Specific Adjustments block as it
     # stands at plan time (#259 does NOT touch this file — INVARIANT 9 — so this
     # value is stable for a clean implementation). If a future, unrelated change
-    # to deep-research's table is ever intentional, the implementer recomputes
+    # to academic-deep-research's table is ever intentional, the implementer recomputes
     # and updates this constant IN THE SAME COMMIT — making the edit a conscious,
     # reviewed act rather than a silent #259 leak. Recompute with the same
     # _heading_range + per-line rstrip normalization used above.
@@ -732,7 +732,7 @@ def check_c6() -> list[str]:
         f.append(
             f"C6: Field-Specific Adjustments block changed (R-5 violation): "
             f"got {digest}, expected {EXPECTED_FSA_SHA256}. #259 must not edit "
-            f"deep-research; if this change is intentional and unrelated, update "
+            f"academic-deep-research; if this change is intentional and unrelated, update "
             f"the pin in the same commit."
         )
     return f
@@ -1085,7 +1085,7 @@ Run:
 ```bash
 python3 scripts/check_domain_evidence_profile.py          # expect: "... lint OK", exit 0
 python3 -m pytest scripts/test_check_domain_evidence_profile.py -v   # expect: all pass
-git status --short deep-research/                          # expect: empty (INVARIANT 9)
+git status --short academic-deep-research/                          # expect: empty (INVARIANT 9)
 ```
 
 - [ ] **Step 7: Boundary scan + commit**
@@ -1141,12 +1141,12 @@ The spec's Test strategy is explicit: the linter verifies documentation surface 
 1. Consumer resolves from the PCR row → **row absent** → case (a) → neutral `unknown_user_defined`.
 2. Because this is a `full`-mode run, consumer emits `[NO-PROFILE-NEUTRAL]`: "neutral (single-pyramid) standards are in effect; re-run intake to select a domain profile."
 3. Screening proceeds exactly as pre-#259. Nothing blocks; the degradation is *visible*, not silent.
-**Contrast:** if the same absent-row run were `plan` mode (not full), no advisory is required (plan mode is lightweight by design). And a deep-research handoff is NOT this case — intake set the row.
+**Contrast:** if the same absent-row run were `plan` mode (not full), no advisory is required (plan mode is lightweight by design). And a academic-deep-research handoff is NOT this case — intake set the row.
 **INVARIANTS exercised:** 11 (row-based, absent ⇒ neutral *visible*), 4 (graceful fallback, never blocks). This is the load-bearing fallback the whole missing-profile gate rests on, so a reviewer MUST confirm the prose emits the tag on absent-row + full-mode and stays silent on absent-row + plan-mode.
 
 ### Worked example (v): no-auto-SELECT (suggest-then-confirm)
 
-**Setup:** A `deep-research → academic-paper` handoff carries an inferred discipline of "CS". Intake Step 12 runs.
+**Setup:** A `academic-deep-research → academic-paper` handoff carries an inferred discipline of "CS". Intake Step 12 runs.
 **Expected through Change B prose (Task 2):**
 1. Intake MAY *suggest* `cs_ml` as the pre-filled default (because the inferred discipline is CS), but it MUST present it as a choice the scholar confirms or changes.
 2. The profile is NOT written to the PCR row until the scholar confirms. If the scholar does not respond / is unsure, the default is `unknown_user_defined`, not the inferred `cs_ml`.
@@ -1162,7 +1162,7 @@ The spec's Test strategy is explicit: the linter verifies documentation surface 
 
 If any answer is no, the prose — not these examples — is wrong.
 
-**deep-research-handoff enrichment caveat (surface, do not silently swallow):** a `deep-research → academic-paper` handoff hands in a bibliography that deep-research already screened under its own (neutral, byte-identical — INVARIANT 9) criteria. Phase 1 then runs Phase-B screening over those handed-in sources under the profile. A profile that opens an admit path (e.g. `cs_ml` preprints) can only admit what the upstream handoff actually contains — if deep-research's neutral search surfaced no preprints, the opened path has little to admit. This is the **same advisory-only limitation as the discipline-mismatch corner** (worked example iii), not a defect: nothing is bricked, the corpus is merely not enriched with the profile's preferred type. Task 3's consumer prose SHOULD note this so the scholar understands why a `cs_ml` handoff run may still show few preprints, and that a fresh `full` run (with profile-aware Phase-A search-string enrichment) would feed the path. (It is acceptable for #259 to surface this as a known limitation rather than re-screen upstream — deep-research stays untouched per INVARIANT 9.)
+**academic-deep-research-handoff enrichment caveat (surface, do not silently swallow):** a `academic-deep-research → academic-paper` handoff hands in a bibliography that academic-deep-research already screened under its own (neutral, byte-identical — INVARIANT 9) criteria. Phase 1 then runs Phase-B screening over those handed-in sources under the profile. A profile that opens an admit path (e.g. `cs_ml` preprints) can only admit what the upstream handoff actually contains — if academic-deep-research's neutral search surfaced no preprints, the opened path has little to admit. This is the **same advisory-only limitation as the discipline-mismatch corner** (worked example iii), not a defect: nothing is bricked, the corpus is merely not enriched with the profile's preferred type. Task 3's consumer prose SHOULD note this so the scholar understands why a `cs_ml` handoff run may still show few preprints, and that a fresh `full` run (with profile-aware Phase-A search-string enrichment) would feed the path. (It is acceptable for #259 to surface this as a known limitation rather than re-screen upstream — academic-deep-research stays untouched per INVARIANT 9.)
 
 ---
 
@@ -1190,7 +1190,7 @@ This is a public repository. The plan doc, the agent prose, and all commit messa
 
 **Spec coverage** — every Change + INVARIANT maps to a task:
 - Change B (intake producer) → Task 2. Change C (new ref doc) → Task 1. Change E (consumer) → Task 3. Test/CI → Task 4. ✓
-- INVARIANT 1 (enum cardinality) → T1 table + T2 enum + C1/C2. INVARIANT 2 (reserved fallback) → T2 + worked ex (i) + C1. INVARIANT 3 (single-value, no ledger) → T2 PCR row + C7 carrier guard + worked ex (ii). INVARIANT 4 (graceful fallback) → T3 cases (a)(b)(c) + C3. INVARIANT 5 (advisory + monotonic) → T3 pseudocode + sub-edits + worked ex (iii) + C3 universal-gate language. INVARIANT 6 (no auto-SELECT) → T2 "scholar must confirm" + worked-ex-review. INVARIANT 7 (no discipline loses guidance) → T1 carry-forward + C5. INVARIANT 8 (#246 boundary) → T1 forward-ref + C4. INVARIANT 9 (deep-research untouched) → T1 read-only + C6 leak guard + git-status checks. INVARIANT 10 (discipline reconcile) → T3 mismatch + map + C3. INVARIANT 11 (row-based, absent⇒neutral visible) → T3 case (a) + missing-profile gate. INVARIANT 12 (request/effective coherence) → T2 rule + C1 + worked ex (i). ✓
+- INVARIANT 1 (enum cardinality) → T1 table + T2 enum + C1/C2. INVARIANT 2 (reserved fallback) → T2 + worked ex (i) + C1. INVARIANT 3 (single-value, no ledger) → T2 PCR row + C7 carrier guard + worked ex (ii). INVARIANT 4 (graceful fallback) → T3 cases (a)(b)(c) + C3. INVARIANT 5 (advisory + monotonic) → T3 pseudocode + sub-edits + worked ex (iii) + C3 universal-gate language. INVARIANT 6 (no auto-SELECT) → T2 "scholar must confirm" + worked-ex-review. INVARIANT 7 (no discipline loses guidance) → T1 carry-forward + C5. INVARIANT 8 (#246 boundary) → T1 forward-ref + C4. INVARIANT 9 (academic-deep-research untouched) → T1 read-only + C6 leak guard + git-status checks. INVARIANT 10 (discipline reconcile) → T3 mismatch + map + C3. INVARIANT 11 (row-based, absent⇒neutral visible) → T3 case (a) + missing-profile gate. INVARIANT 12 (request/effective coherence) → T2 rule + C1 + worked ex (i). ✓
 - 4 advisory tags: `[NO-PROFILE-NEUTRAL]` (T3, C3), `[PROFILE-UNRESOLVED]` (T3, C3), `[PROFILE-DISCIPLINE-MISMATCH]` (T3, C3), `[PROFILE-OVERRIDE-NO-RESCREEN]` (T2, C1). ✓
 - 3 worked examples (reserved-fallback / override / mismatch) per spec Test strategy "out of reach". ✓
 

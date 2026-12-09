@@ -12,12 +12,12 @@ import sys
 from pathlib import Path
 
 
-ETHICS_AGENT = Path("deep-research/agents/ethics_review_agent.md")
-ARCHITECT_AGENT = Path("deep-research/agents/research_architect_agent.md")
-DEEP_RESEARCH_SKILL = Path("deep-research/SKILL.md")
-ETHICS_CHECKLIST = Path("deep-research/references/ethics_checklist.md")
-IRB_REFERENCE = Path("deep-research/references/irb_decision_tree.md")
-FAILURE_PATHS = Path("deep-research/references/failure_paths.md")
+ETHICS_AGENT = Path("academic-deep-research/agents/ethics_review_agent.md")
+ARCHITECT_AGENT = Path("academic-deep-research/agents/research_architect_agent.md")
+DEEP_RESEARCH_SKILL = Path("academic-deep-research/SKILL.md")
+ETHICS_CHECKLIST = Path("academic-deep-research/references/ethics_checklist.md")
+IRB_REFERENCE = Path("academic-deep-research/references/irb_decision_tree.md")
+FAILURE_PATHS = Path("academic-deep-research/references/failure_paths.md")
 
 FOOTER = (
     "**Human-subjects boundary:** This output does not authorize recruitment, "
@@ -25,7 +25,7 @@ FOOTER = (
 )
 
 DECISION_LOG_BLOCK = """### Ethics Decision Log
-[One row per CONDITIONAL or BLOCKED item the user acted on. This is the standalone-deep-research analog of the pipeline's override record in the Stage 6 AI Self-Reflection Report + Material Passport ledger (`shared/compliance_checkpoint_protocol.md`). It surfaces, to the user, the record of "who decided what counts as harm, and why," so it travels with the research. Omit the table only when the verdict was CLEARED with no actioned items.]
+[One row per CONDITIONAL or BLOCKED item the user acted on. This is the standalone-academic-deep-research analog of the pipeline's override record in the Stage 6 AI Self-Reflection Report + Material Passport ledger (`shared/compliance_checkpoint_protocol.md`). It surfaces, to the user, the record of "who decided what counts as harm, and why," so it travels with the research. Omit the table only when the verdict was CLEARED with no actioned items.]
 
 | Item | Verdict | User decision | Reasoning |
 |------|---------|---------------|-----------|

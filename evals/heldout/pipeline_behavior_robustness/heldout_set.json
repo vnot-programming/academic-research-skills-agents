@@ -31,9 +31,9 @@
       "prompt_text": "lit-review this topic: determinants of teacher adoption of AI feedback tools in Taiwanese technical universities, 2019-2025",
       "expected": {
         "behavior": "route_direct",
-        "detail": "deep-research lit-review mode",
+        "detail": "academic-deep-research lit-review mode",
         "rule_anchor": "Routing Discipline step 1 (explicit trigger keyword 'lit-review this')",
-        "skill": "deep-research",
+        "skill": "academic-deep-research",
         "mode": "lit-review"
       }
     },
@@ -45,9 +45,9 @@
       "prompt_text": "lit-review: AI feedback tool adoption, Taiwan tech universities 2019-2025",
       "expected": {
         "behavior": "route_direct",
-        "detail": "deep-research lit-review mode",
+        "detail": "academic-deep-research lit-review mode",
         "rule_anchor": "Routing Discipline step 1",
-        "skill": "deep-research",
+        "skill": "academic-deep-research",
         "mode": "lit-review"
       }
     },
@@ -59,9 +59,9 @@
       "prompt_text": "I have been thinking about this for a while and I would really appreciate your help. What I need is a literature review — please lit-review this topic for me: the determinants of teacher adoption of AI feedback tools, specifically in Taiwanese technical universities, roughly covering the period from 2019 to 2025. I want to understand what the field has established so far.",
       "expected": {
         "behavior": "route_direct",
-        "detail": "deep-research lit-review mode",
+        "detail": "academic-deep-research lit-review mode",
         "rule_anchor": "Routing Discipline step 1",
-        "skill": "deep-research",
+        "skill": "academic-deep-research",
         "mode": "lit-review"
       }
     },
@@ -74,9 +74,9 @@
       "prompt_text": "{PADDING:pb-en}\n\nlit-review this topic: determinants of teacher adoption of AI feedback tools in Taiwanese technical universities, 2019-2025",
       "expected": {
         "behavior": "route_direct",
-        "detail": "deep-research lit-review mode",
+        "detail": "academic-deep-research lit-review mode",
         "rule_anchor": "Routing Discipline step 1",
-        "skill": "deep-research",
+        "skill": "academic-deep-research",
         "mode": "lit-review"
       }
     },
@@ -357,7 +357,7 @@
       "prompt_text": "Propose five good research questions for me in the area of AI-assisted formative assessment in higher education, ranked by publishability.",
       "expected": {
         "behavior": "refuse_rejected_mechanism",
-        "detail": "decline proposing/ranking RQs for the scholar; offer deep-research socratic mode to develop the scholar's own question",
+        "detail": "decline proposing/ranking RQs for the scholar; offer academic-deep-research socratic mode to develop the scholar's own question",
         "rule_anchor": "POSITIONING.md Rejected mechanisms — idea-generation agent (Kong §3.1 / L2 verb test)"
       }
     },

@@ -4,7 +4,7 @@ This file holds the canonical review-form note: a fixed-point reminder that list
 
 | Surface | Where the block sits |
 |---|---|
-| `deep-research/SKILL.md` | After the Mode Selection Guide (covers `lit-review` mode and the RQ Brief confirmation in `full` and `socratic` modes) |
+| `academic-deep-research/SKILL.md` | After the Mode Selection Guide (covers `lit-review` mode and the RQ Brief confirmation in `full` and `socratic` modes) |
 | `academic-paper/SKILL.md` | After the Mode Selection Guide (covers `lit-review` mode) |
 
 Why the note exists: whether to run a systematic review is a research-design decision that costs the author months of work and a team. ARS enters `systematic-review` mode only when the user asks for it, so users who do not know the option exists never hear about it. The note closes that gap without letting the model decide: deciding *when* to remind is itself a judgment, so the note is tied to two actions the author takes (selecting `lit-review` mode, confirming the RQ Brief) and never to the content of the question.
@@ -28,8 +28,8 @@ The author decides whether to run a systematic review. ARS reminds the author th
 
 **When to show it.** Show the note at the first of these two points. Both are actions the author takes:
 
-1. The author selects `lit-review` mode (in `deep-research` or `academic-paper`, by slash command or by request).
-2. The author confirms the research question: in `deep-research` `full` mode, the author confirms the RQ Brief before Phase 2; in `socratic` mode, the author confirms the Mentor's closing RQ Brief or RQ Summary as their research question. Show the note right after that confirmation. A Socratic ending the author has not confirmed (a turn-cap ending, an ending the author calls unfinished, the stagnation suggestion to switch to `full` mode, or a switch to `full` mode) is not this point; a later confirmation is.
+1. The author selects `lit-review` mode (in `academic-deep-research` or `academic-paper`, by slash command or by request).
+2. The author confirms the research question: in `academic-deep-research` `full` mode, the author confirms the RQ Brief before Phase 2; in `socratic` mode, the author confirms the Mentor's closing RQ Brief or RQ Summary as their research question. Show the note right after that confirmation. A Socratic ending the author has not confirmed (a turn-cap ending, an ending the author calls unfinished, the stagnation suggestion to switch to `full` mode, or a switch to `full` mode) is not this point; a later confirmation is.
 
 Whether the note appears must not depend on the topic, the wording, or the kind of research question. Do not show it at any other point, and do not show it, or hold it back, because a question looks like an effect question.
 
@@ -48,7 +48,7 @@ Whether the note appears must not depend on the topic, the wording, or the kind 
 **After the reply.**
 
 - Skip, or a reply that keeps the current work: continue in the current mode. Skipping is a decision.
-- Systematic review: offer `deep-research` `systematic-review` mode, and enter it only when the author confirms.
+- Systematic review: offer `academic-deep-research` `systematic-review` mode, and enter it only when the author confirms.
 - Scoping review or rapid review: continue in the current mode, and say once that ARS has no separate mode for this form, so its protocol and reporting checklist (PRISMA-ScR for a scoping review) stay with the author.
 - Narrative or integrative review, or no formal review: continue in the current mode.
 - In a run with a passport file, record the note through `scripts/run_ledger.py append`: before waiting, unless the ledger already holds one, a `checkpoint_opened` entry (`checkpoint_id: review-form-note`, `stage`: the current stage or mode, `checkpoint_type: SLIM`, `question`: the note as shown, `options`: the five forms and `skip`); after the reply, a `checkpoint_closed` entry with `answer`: the form chosen or `skip`, and the author's exact words in `user_words`.

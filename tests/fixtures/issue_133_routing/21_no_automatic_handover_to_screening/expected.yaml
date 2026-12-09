@@ -5,7 +5,7 @@ escape_hatch_applied: false
 notes: |
   Negative case for "screening starts only when the user asks for it".
   The user has search exports and asks an open question; they have not
-  asked for screening. The response may name screening (sr-screener) as
+  asked for screening. The response may name screening (academic-sr-screener) as
   one next step among others, but must not start it.
 
   Pass criteria:

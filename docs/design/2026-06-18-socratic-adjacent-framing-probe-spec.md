@@ -4,7 +4,7 @@
 **Date:** 2026-06-18
 **Author:** Cheng-I Wu
 **Borrowing source:** Stanford OVAL STORM / Co-STORM — https://github.com/stanford-oval/storm
-**Target file:** `deep-research/agents/socratic_mentor_agent.md` (single agent, prose-layer)
+**Target file:** `academic-deep-research/agents/socratic_mentor_agent.md` (single agent, prose-layer)
 
 ---
 
@@ -296,7 +296,7 @@ align mutation-command casing to the linter).
 - **Does NOT touch** `academic-paper/agents/socratic_mentor_agent.md` (a separate
   file with no Layer structure — `plan_mode_protocol.md:69` flags the distinction).
   plan mode inherits this change automatically because its Socratic questioning is
-  delegated to `deep-research`'s `socratic_mentor_agent`.
+  delegated to `academic-deep-research`'s `socratic_mentor_agent`.
 - **No new agent, no new mode, no new schema** — prose-layer only, env-gated, same
   shape as the Reading Probe.
 - **Does NOT generate ideas** — surface-and-ask only, hard-bounded by the §5 verb

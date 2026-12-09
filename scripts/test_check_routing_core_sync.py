@@ -70,11 +70,11 @@ def test_repository_passes() -> None:
 def test_copies_are_claude_md_and_every_skill() -> None:
     assert copies(REPO_ROOT) == [
         CLAUDE_MD,
+        Path("academic-deep-research/SKILL.md"),
         Path("academic-paper/SKILL.md"),
         Path("academic-paper-reviewer/SKILL.md"),
         Path("academic-pipeline/SKILL.md"),
-        Path("deep-research/SKILL.md"),
-        Path("sr-screener/SKILL.md"),
+        Path("academic-sr-screener/SKILL.md"),
     ]
 
 

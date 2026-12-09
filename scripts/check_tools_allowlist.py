@@ -2,7 +2,7 @@
 """Lint: pin the #514 tools-allowlist CONTENT on the three plugin agents (#524).
 
 #521 shipped `tools: Read, Write, Edit, Grep, Glob` on the three top-level
-plugin agents (deep-research sources + agents/ mirrors), but no lint read a
+plugin agents (academic-deep-research sources + agents/ mirrors), but no lint read a
 frontmatter `tools` key: check_agents_mirror_sync.py pins mirror==source
 byte-equality (the PAIR, never the VALUE), and the runtime write-scope guard
 (scripts/ars_write_scope_guard.py) keys on agent NAME, never frontmatter. A
@@ -79,9 +79,9 @@ CANONICAL_TOOLS = ("Read", "Write", "Edit", "Grep", "Glob")
 # is skipped or edited — deliberately re-derived, not imported, per the
 # repo's independent-second-witness lint convention).
 ALLOWLISTED_FILES = (
-    "deep-research/agents/report_compiler_agent.md",
-    "deep-research/agents/research_architect_agent.md",
-    "deep-research/agents/synthesis_agent.md",
+    "academic-deep-research/agents/report_compiler_agent.md",
+    "academic-deep-research/agents/research_architect_agent.md",
+    "academic-deep-research/agents/synthesis_agent.md",
     "agents/report_compiler_agent.md",
     "agents/research_architect_agent.md",
     "agents/synthesis_agent.md",
@@ -89,12 +89,12 @@ ALLOWLISTED_FILES = (
 
 # Every directory that holds agent prompt files (invariant 2 scan surface).
 AGENT_DIRS = (
-    "deep-research/agents",
+    "academic-deep-research/agents",
     "academic-paper/agents",
     "academic-paper-reviewer/agents",
     "academic-pipeline/agents",
     "shared/agents",
-    "sr-screener/agents",
+    "academic-sr-screener/agents",
     "agents",
 )
 

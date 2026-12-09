@@ -66,7 +66,7 @@ changing ARS positioning, not just adapting the mechanism:
 ## The agents
 
 Mapping the paper's six agents to ARS equivalents (verified against the
-`deep-research/agents/` roster and `academic-pipeline/agents/`):
+`academic-deep-research/agents/` roster and `academic-pipeline/agents/`):
 
 | Paper agent | ARS equivalent? | Notes |
 |---|---|---|

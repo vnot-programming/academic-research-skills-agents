@@ -113,7 +113,7 @@ class MutationTest(unittest.TestCase):
 
     def test_I5_stale_roster_entry_fails(self):
         # A roster entry pointing at a non-existent file is a stale entry.
-        lint.BUCKET_A_AGENT_FILES = self._real_a + ["deep-research/agents/ghost_agent.md"]
+        lint.BUCKET_A_AGENT_FILES = self._real_a + ["academic-deep-research/agents/ghost_agent.md"]
         errs = lint.run_checks()
         self.assertTrue(any("I5" in e for e in errs),
                         f"expected an I5 stale-entry error; got {errs}")
@@ -123,7 +123,7 @@ class I5DepthAndSymlinkTest(unittest.TestCase):
     """I5 must (a) catch an agent dir nested DEEPER than one level, and
     (b) NOT false-flag the plugin-root `agents/` mirror dir — real
     byte-identical copies since #413 (symlinks before that; both file kinds
-    map back to the rostered deep-research source). Runs run_checks()
+    map back to the rostered academic-deep-research source). Runs run_checks()
     against a synthetic REPO_ROOT so the real repo is untouched."""
 
     def setUp(self):
@@ -164,35 +164,35 @@ class I5DepthAndSymlinkTest(unittest.TestCase):
     def test_root_agents_materialized_copy_not_flagged(self):
         # #413: plugin-root agents/ holds REAL byte-identical copies (relative
         # symlinks broke Windows checkouts / zip installs). I5 maps a root
-        # agents/ file to its deep-research/agents/<name> source BY NAME and
+        # agents/ file to its academic-deep-research/agents/<name> source BY NAME and
         # must not report it as undeclared — byte-equality with that source is
         # check_agents_mirror_sync.py's invariant, not I5's.
-        real = self._write_agent("deep-research/agents/x_agent.md", "x_agent")
+        real = self._write_agent("academic-deep-research/agents/x_agent.md", "x_agent")
         agg = self.root / "agents"
         agg.mkdir()
         (agg / "x_agent.md").write_bytes(real.read_bytes())
-        self._stub_loaders_to(["deep-research/agents/x_agent.md"], [], ["x_agent"])
+        self._stub_loaders_to(["academic-deep-research/agents/x_agent.md"], [], ["x_agent"])
         errs = lint.run_checks()
         self.assertFalse(any("I5" in e for e in errs),
                          f"root agents/ mirror copy must NOT be I5-undeclared; got {errs}")
 
     def test_root_agents_copy_without_rostered_source_is_flagged(self):
         # The name-mapping must not become a blanket allowlist: a file dropped
-        # into root agents/ whose name maps to NO rostered deep-research
+        # into root agents/ whose name maps to NO rostered academic-deep-research
         # source is still the fail-open case I5 exists to catch.
-        self._write_agent("deep-research/agents/x_agent.md", "x_agent")
+        self._write_agent("academic-deep-research/agents/x_agent.md", "x_agent")
         self._write_agent("agents/rogue_agent.md", "rogue_agent")
-        self._stub_loaders_to(["deep-research/agents/x_agent.md"], [], ["x_agent"])
+        self._stub_loaders_to(["academic-deep-research/agents/x_agent.md"], [], ["x_agent"])
         errs = lint.run_checks()
         i5 = [e for e in errs if "I5" in e]
         self.assertTrue(any("rogue_agent" in e for e in i5),
                         f"unrostered root agents/ file must trigger I5; got {errs}")
 
     def test_root_agents_copy_of_non_deep_research_source_fails_closed(self):
-        # The by-name mapping points ONLY at deep-research/agents/ — it must
+        # The by-name mapping points ONLY at academic-deep-research/agents/ — it must
         # not shadow-match a same-named rostered agent living elsewhere. A
         # mirror of e.g. academic-paper/agents/y_agent.md maps to the
-        # (unrostered) deep-research path and is flagged: fail-CLOSED, which
+        # (unrostered) academic-deep-research path and is flagged: fail-CLOSED, which
         # is the documented lockstep-edit prompt, never a silent pass.
         real = self._write_agent("academic-paper/agents/y_agent.md", "y_agent")
         agg = self.root / "agents"
@@ -202,17 +202,17 @@ class I5DepthAndSymlinkTest(unittest.TestCase):
         errs = lint.run_checks()
         i5 = [e for e in errs if "I5" in e]
         self.assertTrue(any("agents/y_agent.md" in e for e in i5),
-                        f"non-deep-research mirror must fail closed; got {errs}")
+                        f"non-academic-deep-research mirror must fail closed; got {errs}")
 
     def test_nested_dir_under_root_agents_is_not_remapped(self):
         # codex review (#413 round, P2): the mirror remap applies ONLY to
         # DIRECT children of root agents/. A nested agents/sub/agents/x.md
-        # whose NAME collides with a rostered deep-research agent must still
+        # whose NAME collides with a rostered academic-deep-research agent must still
         # be flagged — remapping it would reopen the fail-open case the
         # recursive glob exists to catch.
-        self._write_agent("deep-research/agents/x_agent.md", "x_agent")
+        self._write_agent("academic-deep-research/agents/x_agent.md", "x_agent")
         self._write_agent("agents/sub/agents/x_agent.md", "rogue")
-        self._stub_loaders_to(["deep-research/agents/x_agent.md"], [], ["x_agent"])
+        self._stub_loaders_to(["academic-deep-research/agents/x_agent.md"], [], ["x_agent"])
         errs = lint.run_checks()
         i5 = [e for e in errs if "I5" in e]
         self.assertTrue(any("agents/sub/agents/x_agent.md" in e for e in i5),
@@ -221,7 +221,7 @@ class I5DepthAndSymlinkTest(unittest.TestCase):
     def test_root_agents_symlink_aggregate_not_flagged(self):
         # Legacy/transition pin (pre-#413 file kind): a symlink in root
         # agents/ maps back the same way and must not be flagged.
-        real = self._write_agent("deep-research/agents/x_agent.md", "x_agent")
+        real = self._write_agent("academic-deep-research/agents/x_agent.md", "x_agent")
         agg = self.root / "agents"
         agg.mkdir()
         try:
@@ -230,7 +230,7 @@ class I5DepthAndSymlinkTest(unittest.TestCase):
             self.skipTest("symlinks unavailable on this platform")
         # roster sizes are checked by I1; bypass that by patching the size expectation is not
         # possible, so just assert no I5 error specifically.
-        self._stub_loaders_to(["deep-research/agents/x_agent.md"], [], ["x_agent"])
+        self._stub_loaders_to(["academic-deep-research/agents/x_agent.md"], [], ["x_agent"])
         errs = lint.run_checks()
         self.assertFalse(any("I5" in e for e in errs),
                          f"root agents/ symlink must NOT be I5-undeclared; got {errs}")
@@ -238,9 +238,9 @@ class I5DepthAndSymlinkTest(unittest.TestCase):
     def test_nested_agents_dir_undeclared_is_caught(self):
         # A genuinely new standalone agent file nested two levels deep, absent from the
         # roster, MUST be flagged — the one-level glob would have silently missed it.
-        self._write_agent("deep-research/agents/x_agent.md", "x_agent")
+        self._write_agent("academic-deep-research/agents/x_agent.md", "x_agent")
         self._write_agent("skill/sub/agents/sneaky_agent.md", "sneaky_agent")  # nested, undeclared
-        self._stub_loaders_to(["deep-research/agents/x_agent.md"], [], ["x_agent"])
+        self._stub_loaders_to(["academic-deep-research/agents/x_agent.md"], [], ["x_agent"])
         errs = lint.run_checks()
         i5 = [e for e in errs if "I5" in e]
         self.assertTrue(i5, f"nested undeclared agent must trigger I5; got {errs}")

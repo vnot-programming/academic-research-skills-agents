@@ -189,7 +189,7 @@ def test_literature_corpus_entry_contract_remains_unmodified_for_version_familie
 
 
 def test_kong_258_agent_and_formatter_markers_present():
-    timeline_agent = (REPO_ROOT / "deep-research/agents/timeline_extraction_agent.md").read_text()
+    timeline_agent = (REPO_ROOT / "academic-deep-research/agents/timeline_extraction_agent.md").read_text()
     draft_writer = (REPO_ROOT / "academic-paper/agents/draft_writer_agent.md").read_text()
     formatter = (REPO_ROOT / "academic-paper/agents/formatter_agent.md").read_text()
 

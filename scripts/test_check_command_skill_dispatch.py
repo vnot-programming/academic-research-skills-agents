@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parents[1]
 @pytest.fixture
 def root(tmp_path):
     shutil.copytree(REPO / "commands", tmp_path / "commands")
-    for name in ("academic-paper", "academic-paper-reviewer", "academic-pipeline", "deep-research"):
+    for name in ("academic-paper", "academic-paper-reviewer", "academic-pipeline", "academic-deep-research"):
         (tmp_path / name).mkdir()
         (tmp_path / name / "SKILL.md").write_text("skill")
     return tmp_path
@@ -44,7 +44,7 @@ def test_bare_reference_fails_even_when_rooted_reference_remains(root, reference
 
 def test_wrong_target_fails(root):
     path = root / "commands/ars-citation-check.md"
-    path.write_text(path.read_text().replace("academic-research-skills:academic-paper", "academic-research-skills:deep-research"))
+    path.write_text(path.read_text().replace("academic-research-skills:academic-paper", "academic-research-skills:academic-deep-research"))
     assert any("missing explicit Skill call" in error for error in check(root))
 
 
@@ -80,7 +80,7 @@ def test_session_announce_routes_models_to_core_skills(source):
     )
     context = json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
     assert "mode slash commands above are for the user to type" in context
-    for target in ("academic-paper", "academic-paper-reviewer", "deep-research", "academic-pipeline", "sr-screener"):
+    for target in ("academic-paper", "academic-paper-reviewer", "academic-deep-research", "academic-pipeline", "academic-sr-screener"):
         assert f"academic-research-skills:{target}" in context
     assert "Requests outside academic research and writing do not invoke ARS" in context
 

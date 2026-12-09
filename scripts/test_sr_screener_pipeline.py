@@ -1,6 +1,6 @@
-"""End-to-end regression test for the sr-screener scripts on synthetic records.
+"""End-to-end regression test for the academic-sr-screener scripts on synthetic records.
 
-Runs the skill's own scripts (sr-screener/scripts/) as a user would: parse and
+Runs the skill's own scripts (academic-sr-screener/scripts/) as a user would: parse and
 de-duplicate exports, generate reviewer prompts, merge simulated reviewer returns,
 and build the deliverables. No model is called; the reviewer decisions are
 hand-written fixtures. What this pins:
@@ -41,7 +41,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 REPO = Path(__file__).resolve().parent.parent
-SKILL = REPO / "sr-screener"
+SKILL = REPO / "academic-sr-screener"
 SCRIPTS = SKILL / "scripts"
 PROTOCOL = SKILL / "examples" / "example_protocol_dta.md"
 CORPUS_SCHEMA = REPO / "shared" / "contracts" / "passport" / "literature_corpus_entry.schema.json"
@@ -378,7 +378,7 @@ def test_no_silent_defaults_then_complete_run(prepared: Path) -> None:
     for entry in corpus:
         errors = [e.message for e in validator.iter_errors(entry)]
         assert errors == [], (entry.get("citation_key"), errors)
-        assert entry["adapter_name"] == "sr-screener"
+        assert entry["adapter_name"] == "academic-sr-screener"
         assert "abstract" not in entry
 
 

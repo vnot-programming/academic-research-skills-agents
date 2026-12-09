@@ -34,12 +34,12 @@ DOC = REPO / "shared" / "model_tiering.md"
 # The six skill agent dirs in scope. The top-level plugin mirror dir `agents/` is
 # deliberately NOT listed (byte-copies, guarded by check_agents_mirror_sync.py).
 AGENT_DIRS = [
-    "deep-research/agents",
+    "academic-deep-research/agents",
     "academic-paper/agents",
     "academic-paper-reviewer/agents",
     "academic-pipeline/agents",
     "shared/agents",
-    "sr-screener/agents",
+    "academic-sr-screener/agents",
 ]
 
 VALID_TIERS = {"judgment", "execution"}
@@ -90,7 +90,7 @@ def short_name(path: str) -> str:
 
 
 def skill_of(path: str) -> str:
-    # 'shared/agents/x.md' -> 'shared'; 'deep-research/agents/x.md' -> 'deep-research'
+    # 'shared/agents/x.md' -> 'shared'; 'academic-deep-research/agents/x.md' -> 'academic-deep-research'
     return path.split("/", 1)[0]
 
 

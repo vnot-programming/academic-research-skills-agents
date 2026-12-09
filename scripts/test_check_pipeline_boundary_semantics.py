@@ -854,8 +854,8 @@ class PipelineBoundarySemanticsTests(unittest.TestCase):
         label flips to `- Non-Skippable:` — must fire (line-anchored pin
         includes the label)."""
         mutated = self.orch.replace(
-            "- Skippable: Stage 1 (deep-research, if user provides own bibliography)",
-            "- Non-Skippable: Stage 1 (deep-research, if user provides own bibliography)",
+            "- Skippable: Stage 1 (academic-deep-research, if user provides own bibliography)",
+            "- Non-Skippable: Stage 1 (academic-deep-research, if user provides own bibliography)",
         )
         self.assertNotEqual(mutated, self.orch)
         errors = self._check(orch=mutated)

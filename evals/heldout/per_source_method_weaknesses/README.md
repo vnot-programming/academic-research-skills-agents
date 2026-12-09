@@ -6,7 +6,7 @@ the `heldout_set.json` fields (`status`, `purpose`, `scoring`,
 JSON cannot.
 
 - **Why held-out, not gold:** the subject is an LLM writing an
-  annotated-bibliography entry under `deep-research/agents/bibliography_agent.md`
+  annotated-bibliography entry under `academic-deep-research/agents/bibliography_agent.md`
   Step 5, so `scripts/run_evals.py` must not discover this directory and there
   is no `target.entrypoint`.
 - **What the subject sees:** `subject_task`, `read_scope`, and `source_text`

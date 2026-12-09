@@ -29,7 +29,7 @@ def _valid_report() -> dict:
         "ars_run": {
             "hours_spent": 4,
             "cost_usd": 15.20,
-            "skills_used": ["deep-research", "academic-paper"],
+            "skills_used": ["academic-deep-research", "academic-paper"],
             "data_access_level_declared": "raw",
         },
         "metrics": {

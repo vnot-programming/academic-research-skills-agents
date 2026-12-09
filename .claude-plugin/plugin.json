@@ -13,15 +13,15 @@
     "./academic-paper",
     "./academic-paper-reviewer",
     "./academic-pipeline",
-    "./deep-research",
-    "./sr-screener"
+    "./academic-deep-research",
+    "./academic-sr-screener"
   ],
   "keywords": [
     "academic",
     "research",
     "writing",
     "review",
-    "deep-research",
+    "academic-deep-research",
     "literature-review",
     "systematic-review",
     "peer-review",

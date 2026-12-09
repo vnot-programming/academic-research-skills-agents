@@ -64,7 +64,7 @@ python scripts/validate_ideation_diversity_assets.py materialize-variant \
 
 `materialize-variant` refuses an existing output path. It writes a derived
 non-production prompt; it never changes
-`deep-research/agents/socratic_mentor_agent.md`.
+`academic-deep-research/agents/socratic_mentor_agent.md`.
 
 ## Phase-2 no-call workflow
 

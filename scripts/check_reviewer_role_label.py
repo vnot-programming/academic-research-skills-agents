@@ -224,7 +224,7 @@ REQUIRED = {
     "docs/SETUP.md": (
         "Cross-model generates a blind, separately executed critique",
     ),
-    "deep-research/agents/devils_advocate_agent.md": (
+    "academic-deep-research/agents/devils_advocate_agent.md": (
         "a blind, separately executed critique",
         "Blinding and separate execution are typed facts, not proof of independent errors",
     ),
@@ -382,7 +382,7 @@ FORBIDDEN_PANEL_LANGUAGE = {
 FORBIDDEN_BINARY_INDEPENDENCE = {
     ".claude/CLAUDE.md": ("independent Devil's Advocate critique",),
     "docs/SETUP.md": ("Cross-model generates independent critique",),
-    "deep-research/agents/devils_advocate_agent.md": ("needed for an independent critique",),
+    "academic-deep-research/agents/devils_advocate_agent.md": ("needed for an independent critique",),
     "shared/handoff_schemas.md": ("the independent pass evaluates",),
     "shared/cross_model_verification.md": ("independent-DA-critique prompt",),
 }

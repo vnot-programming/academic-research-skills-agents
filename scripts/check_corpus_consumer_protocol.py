@@ -33,7 +33,7 @@ REF_DOC_BACKPOINTER = "academic-pipeline/references/literature_corpus_consumers.
 # language is "supported_consumers[] MUST exactly match" — we honour
 # that on (basename, path), with extra defence against duplicate
 # basename entries.
-_BIBLIO_ENTRY = ("bibliography_agent", "deep-research/agents/bibliography_agent.md")
+_BIBLIO_ENTRY = ("bibliography_agent", "academic-deep-research/agents/bibliography_agent.md")
 _STRAT_ENTRY = (
     "literature_strategist_agent",
     "academic-paper/agents/literature_strategist_agent.md",

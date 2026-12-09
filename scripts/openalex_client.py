@@ -2,7 +2,7 @@
 """Minimal OpenAlex API client wrapper.
 
 Implements the lookup contract documented at
-`deep-research/references/openalex_api_protocol.md`. DOI-first with
+`academic-deep-research/references/openalex_api_protocol.md`. DOI-first with
 title cross-check (DOI_MISMATCH pattern), title-similarity fallback,
 429 → budget-exhausted fail-fast or exponential backoff × 3 retries,
 5xx → skip. Mirrors `semantic_scholar_client.py` structure for code

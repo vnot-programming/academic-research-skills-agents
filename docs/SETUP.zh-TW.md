@@ -127,7 +127,7 @@ python scripts/adapters/obsidian.py    --input ~/Obsidian/Lit\ Notes       --pas
 
 每個 adapter 產兩個檔案：`passport.yaml`（Schema 9，已填 `literature_corpus[]`）與 `rejection_log.yaml`（永遠輸出，無 rejection 時為空，採 categorical reason 封閉 enum）。Reference 之外的語料來源預期由使用者自行撰寫 adapter，遵循 [`academic-pipeline/references/adapters/overview.md`](../academic-pipeline/references/adapters/overview.md)。
 
-v3.6.5 接上 `bibliography_agent`（deep-research, Phase 1）與 `literature_strategist_agent`（academic-paper, Phase 1）作為 consumer。兩者在 passport 帶非空 corpus 且解析成功時走 corpus-first / search-fills-gap flow。完整 consumer 協定見 [`academic-pipeline/references/literature_corpus_consumers.md`](../academic-pipeline/references/literature_corpus_consumers.md)。
+v3.6.5 接上 `bibliography_agent`（academic-deep-research, Phase 1）與 `literature_strategist_agent`（academic-paper, Phase 1）作為 consumer。兩者在 passport 帶非空 corpus 且解析成功時走 corpus-first / search-fills-gap flow。完整 consumer 協定見 [`academic-pipeline/references/literature_corpus_consumers.md`](../academic-pipeline/references/literature_corpus_consumers.md)。
 
 ## 選用環境變數（v3.5.1+）
 
@@ -137,12 +137,12 @@ ARS 暴露若干 opt-in flag，全部預設 OFF；設定後僅影響當前 sessi
 |---|---|---|---|
 | `ARS_CROSS_MODEL` | v3.0 | 啟用跨模型驗證（見下節） | [§「跨模型驗證」](#跨模型驗證選用) |
 | `ARS_CROSS_MODEL_TRANSPORT=codex` | #630 | 僅讓引用完整性查驗使用 ChatGPT 訂閱；DA／審稿／判斷路徑仍須 API key | `shared/cross_model_verification.md` |
-| `ARS_SOCRATIC_READING_PROBE=1` | v3.5.1 | 啟用 `socratic_mentor_agent` 的讀書檢查 probe layer。僅 goal-oriented intent；使用者引用過具體論文時最多觸發一次；婉拒不留紀錄懲罰。 | `deep-research/agents/socratic_mentor_agent.md` |
+| `ARS_SOCRATIC_READING_PROBE=1` | v3.5.1 | 啟用 `socratic_mentor_agent` 的讀書檢查 probe layer。僅 goal-oriented intent；使用者引用過具體論文時最多觸發一次；婉拒不留紀錄懲罰。 | `academic-deep-research/agents/socratic_mentor_agent.md` |
 | `ARS_PASSPORT_RESET=1` | v3.6.3 | 把每個 FULL 與 MANDATORY checkpoint 提升為 context 重置邊界。**emit** boundary entry 必須設此 flag；新 session 用 `resume_from_passport=<hash>` 續跑**不需要** flag。`systematic-review` 模式下 flag ON 時，每個 FULL 與 MANDATORY checkpoint 一律強制重置。 | `academic-pipeline/references/passport_as_reset_boundary.md` |
 | `ARS_AUDIT_ARTIFACT_GATE=1` | #925 | 開啟 v3.6.7 Audit Artifact Gate：`synthesis_agent`／`research_architect_agent`（survey-designer）／`report_compiler_agent`（abstract-only）每次交出產出後，由你在 session 外執行 `scripts/run_codex_audit.sh`，把產出送給外部模型稽核，關卡再依稽核結果擋下。flag 只是設定、不是同意：要你對這次執行明確同意後才會開。預設關閉；Stage 2.5／4.5 完整性關卡不受影響、照常執行。 | `academic-pipeline/agents/pipeline_orchestrator_agent.md` § 3.5 |
 | `ARS_CROSS_MODEL_SAMPLE_INTERVAL` | v3.5.0 | 開啟跨模型時，第二模型的協作深度觀察者改為每 N 個檢查點跑一次，而不是每個都跑（預設 `1`；Stage 6 全程回顧照跑）。不影響完整性關卡的抽查。 | `academic-pipeline/agents/pipeline_orchestrator_agent.md` § Collaboration Depth Observer |
 | `ARS_CLAIM_AUDIT=1` | v3.8 | 開啟主張忠實度稽核：逐一比對主張與引用來源，不被支持的主張會擋下最後輸出。pipeline 中先在 Stage 4.5 跑，讓問題還來得及修正。 | `academic-pipeline/agents/pipeline_orchestrator_agent.md` § 3.6 |
-| `ARS_SOCRATIC_ADJACENT_PROBE=1` | v3.13.0 (#461) | 讓蘇格拉底導師以提問方式提出一個相鄰的研究框架，一次一個，每個 session 最多兩次。 | `deep-research/agents/socratic_mentor_agent.md` |
+| `ARS_SOCRATIC_ADJACENT_PROBE=1` | v3.13.0 (#461) | 讓蘇格拉底導師以提問方式提出一個相鄰的研究框架，一次一個，每個 session 最多兩次。 | `academic-deep-research/agents/socratic_mentor_agent.md` |
 | `ARS_RE_REVIEW_LEGACY=1` | v3.20.0 (#576) | Stage 3′ 再審改用封存的舊版 schema 與檢查器，不走三道關卡契約。 | `academic-paper-reviewer/references/re_review_mode_protocol.md` § Legacy Mode |
 | `ARS_INQUIRY_LEDGER=1` | v3.21.1 (#743) | 探究分支帳本（alpha）。需要研究流程設定檔的綁定，而 pipeline 沒有任何步驟會建立它；沒有綁定時照線性流程跑，並說明一次。 | `academic-pipeline/agents/pipeline_orchestrator_agent.md` § Inquiry Branch Ledger |
 | `ARS_VERIFICATION_CACHE_PATH` | v3.11 | 覆寫引用查驗 cache 的位置（見下節）。不是 on/off flag：cache 預設開啟，此變數只改位置。 | `scripts/verification_cache.py` |
@@ -272,11 +272,11 @@ printf '%s' "$CITATION_REQUEST_JSON" | scripts/cross_model_codex_verify.sh
 
 Claude 會在 `<install-root>/<skill-name>/SKILL.md` 尋找 skills。這個 repo 包含五個獨立 skills，每個都有自己的 `SKILL.md`：
 
-- `deep-research`
+- `academic-deep-research`
 - `academic-paper`
 - `academic-paper-reviewer`
 - `academic-pipeline`
-- `sr-screener`
+- `academic-sr-screener`
 
 不要把整個 repository 當成單一巢狀 skill 資料夾安裝到 `.claude/skills/academic-research-skills/`。那會讓五個 `SKILL.md` 比 Claude 可發現的位置多埋一層。請參考 Anthropic 的 [Claude Code Skills documentation](https://code.claude.com/docs/en/skills)。
 
@@ -293,7 +293,7 @@ Claude 會在 `<install-root>/<skill-name>/SKILL.md` 尋找 skills。這個 repo
 /plugin install academic-research-skills
 ```
 
-五個 skill（`deep-research`、`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`、`sr-screener`）依 `.claude-plugin/plugin.json` 宣告的 skill 路徑載入。repo 不放 `skills/` symlink 目錄：從 claude.ai 帳號市集同步的 plugin 副本不帶 symlink，而 Claude Code 若兩者都找到，每個 skill 會載入兩次（#1035）。
+五個 skill（`academic-deep-research`、`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`、`academic-sr-screener`）依 `.claude-plugin/plugin.json` 宣告的 skill 路徑載入。repo 不放 `skills/` symlink 目錄：從 claude.ai 帳號市集同步的 plugin 副本不帶 symlink，而 Claude Code 若兩者都找到，每個 skill 會載入兩次（#1035）。
 
 **斜線命令的兩種形式（#633）。** Plugin 安裝下命令會帶命名空間：`/academic-research-skills:ars-<mode>`，這是正式形式。每個命令同時宣告了明確的 frontmatter `name`，所以在 Claude Code v2.1.216 以上，只要沒有其他命令撞名，短形式 `/ars-<mode>` 也可以直接用；session 開場宣告列的就是短形式。在 v2.1.216 之前的版本，frontmatter `name` 會取代整個命令名，命令只會以短形式 `/ars-<mode>` 出現（仍可正常呼叫，但命名空間形式失去自動完成）。
 
@@ -314,7 +314,7 @@ Claude 會在 `<install-root>/<skill-name>/SKILL.md` 尋找 skills。這個 repo
 
 - **一般對話：** 一個 skill 有載入，`/ars-lit-review` 可以執行，skill 腳本在 Claude 的雲端環境執行。沒有出現 SessionStart 開場訊息。#1037 之後，對話只列出內建的子代理類型（`general-purpose`、`Explore`、`Plan` 等），沒有 plugin 代理程式，並提議改用 `general-purpose`。
 - **在專案或本機資料夾裡工作：** #1037 之前在本機資料夾測試，出現 SessionStart 開場訊息，腳本在 plugin 的雲端副本執行，並把產出寫進該資料夾。#1037 之後在專案裡測試，對話列出四個 plugin 代理程式（例如 `academic-research-skills:synthesis-agent`），並直接派工給 `synthesis-agent`。
-- **沒有測：** 寫入範圍防護、工具白名單、更新提醒、跨模型驗證、sr-screener 雙人篩選、完整 pipeline 執行，以及在瀏覽器開啟的 claude.ai 專案。不要假設寫入範圍防護在 claude.ai 或 Claude Desktop 上有作用。
+- **沒有測：** 寫入範圍防護、工具白名單、更新提醒、跨模型驗證、academic-sr-screener 雙人篩選、完整 pipeline 執行，以及在瀏覽器開啟的 claude.ai 專案。不要假設寫入範圍防護在 claude.ai 或 Claude Desktop 上有作用。
 
 #1037 之前，四個 plugin 代理程式的名稱含底線，claude.ai 不接受：市集頁面對每一個都顯示警告，說明所列項目未收入。現在的名稱是 `synthesis-agent`、`research-architect-agent`、`report-compiler-agent` 與 `screening-reviewer-agent`，警告已經消失。各項機制的對照見 [CONTROL_AVAILABILITY.md](CONTROL_AVAILABILITY.md)（英文）。
 
@@ -341,24 +341,24 @@ git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-r
 
 cd /path/to/your/project
 mkdir -p .claude/skills
-cp -R ~/academic-research-skills/deep-research .claude/skills/deep-research
+cp -R ~/academic-research-skills/academic-deep-research .claude/skills/academic-deep-research
 cp -R ~/academic-research-skills/academic-paper .claude/skills/academic-paper
 cp -R ~/academic-research-skills/academic-paper-reviewer .claude/skills/academic-paper-reviewer
 cp -R ~/academic-research-skills/academic-pipeline .claude/skills/academic-pipeline
-cp -R ~/academic-research-skills/sr-screener .claude/skills/sr-screener
+cp -R ~/academic-research-skills/academic-sr-screener .claude/skills/academic-sr-screener
 ```
 
 預期路徑形狀：
 
 ```text
-/path/to/your/project/.claude/skills/deep-research/SKILL.md
+/path/to/your/project/.claude/skills/academic-deep-research/SKILL.md
 /path/to/your/project/.claude/skills/academic-paper/SKILL.md
 /path/to/your/project/.claude/skills/academic-paper-reviewer/SKILL.md
 /path/to/your/project/.claude/skills/academic-pipeline/SKILL.md
-/path/to/your/project/.claude/skills/sr-screener/SKILL.md
+/path/to/your/project/.claude/skills/academic-sr-screener/SKILL.md
 ```
 
-`sr-screener` 以 subagent 執行篩選審查者。以 project skills 方式安裝時，請另外把 `sr-screener/agents/screening_reviewer_agent.md` 複製到 `.claude/agents/`（細節見 `sr-screener/references/orchestration.md` § 1）。
+`academic-sr-screener` 以 subagent 執行篩選審查者。以 project skills 方式安裝時，請另外把 `academic-sr-screener/agents/screening_reviewer_agent.md` 複製到 `.claude/agents/`（細節見 `academic-sr-screener/references/orchestration.md` § 1）。
 
 接著將 `.claude/CLAUDE.md` 的內容複製到你專案的 `.claude/CLAUDE.md`（若已有則合併）。
 
@@ -368,11 +368,11 @@ cp -R ~/academic-research-skills/sr-screener .claude/skills/sr-screener
 > git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
 >
 > mkdir -p ~/.claude/skills
-> cp -R ~/academic-research-skills/deep-research ~/.claude/skills/deep-research
+> cp -R ~/academic-research-skills/academic-deep-research ~/.claude/skills/academic-deep-research
 > cp -R ~/academic-research-skills/academic-paper ~/.claude/skills/academic-paper
 > cp -R ~/academic-research-skills/academic-paper-reviewer ~/.claude/skills/academic-paper-reviewer
 > cp -R ~/academic-research-skills/academic-pipeline ~/.claude/skills/academic-pipeline
-> cp -R ~/academic-research-skills/sr-screener ~/.claude/skills/sr-screener
+> cp -R ~/academic-research-skills/academic-sr-screener ~/.claude/skills/academic-sr-screener
 > ```
 
 ### 方法二：作為獨立專案
@@ -391,7 +391,7 @@ claude
 1. 前往 <https://github.com/Imbad0202/academic-research-skills>
 2. 點擊綠色 **Code** 按鈕 → **Download ZIP**
 3. 解壓縮 ZIP 到你想要的位置
-4. 方法一：將解壓後的五個 skill 資料夾（`deep-research`、`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`、`sr-screener`）複製到你專案內的 `.claude/skills/`
+4. 方法一：將解壓後的五個 skill 資料夾（`academic-deep-research`、`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`、`academic-sr-screener`）複製到你專案內的 `.claude/skills/`
 5. 獨立使用：在解壓後的資料夾中開啟終端機，執行 `claude`
 
 </details>
@@ -424,26 +424,26 @@ claude
 
 clone repo 後，把五個 skill 資料夾各自打包成 zip。Anthropic 的 [Create custom skills](https://claude.com/docs/skills/how-to) 要求 zip 最上層是 skill 資料夾，也就是 zip 內含 `<skill-name>/SKILL.md`，而且資料夾名稱要和 `SKILL.md` 的 `name` 欄位相同。`-x "*.DS_Store"` 用來排除 macOS metadata。
 
-Anthropic 提供一個名為 `deep-research` 的 skill。2026-11-02 在 Claude Desktop 上，Skills 清單裡已經有它，同名的上傳被拒絕（"This skill name is already in use"）。所以下面的指令把 `deep-research` 複製成 `ars-deep-research` 再打包，並把 `name` 欄位改成相同的名稱。clone 下來的 repo 本身不會改動。
+Anthropic 提供一個名為 `academic-deep-research` 的 skill。2026-11-02 在 Claude Desktop 上，Skills 清單裡已經有它，同名的上傳被拒絕（"This skill name is already in use"）。所以下面的指令把 `academic-deep-research` 複製成 `ars-academic-deep-research` 再打包，並把 `name` 欄位改成相同的名稱。clone 下來的 repo 本身不會改動。
 
 ```bash
 git clone https://github.com/Imbad0202/academic-research-skills.git
 cd academic-research-skills
 
-for s in academic-paper academic-paper-reviewer academic-pipeline sr-screener; do
+for s in academic-paper academic-paper-reviewer academic-pipeline academic-sr-screener; do
   zip -r "$s.zip" "$s" -x "*.DS_Store"
 done
 
-# deep-research 以 ars-deep-research 的名稱上傳
-rm -rf ars-deep-research && cp -R deep-research ars-deep-research
-perl -pi -e 's/^name: deep-research(\r?)$/name: ars-deep-research$1/' ars-deep-research/SKILL.md
-zip -r ars-deep-research.zip ars-deep-research -x "*.DS_Store"
-rm -rf ars-deep-research
+# academic-deep-research 以 ars-academic-deep-research 的名稱上傳
+rm -rf ars-academic-deep-research && cp -R academic-deep-research ars-academic-deep-research
+perl -pi -e 's/^name: academic-deep-research(\r?)$/name: ars-academic-deep-research$1/' ars-academic-deep-research/SKILL.md
+zip -r ars-academic-deep-research.zip ars-academic-deep-research -x "*.DS_Store"
+rm -rf ars-academic-deep-research
 ```
 
-這會在 repo 根目錄產生五個 zip：`ars-deep-research.zip`、`academic-paper.zip`、`academic-paper-reviewer.zip`、`academic-pipeline.zip`、`sr-screener.zip`。可用 `unzip -l <zip>` 檢查：每個項目都以 skill 資料夾開頭，例如 `ars-deep-research/SKILL.md`、`ars-deep-research/agents/`、`ars-deep-research/references/`（`sr-screener` 另含 `sr-screener/scripts/`）。
+這會在 repo 根目錄產生五個 zip：`ars-academic-deep-research.zip`、`academic-paper.zip`、`academic-paper-reviewer.zip`、`academic-pipeline.zip`、`academic-sr-screener.zip`。可用 `unzip -l <zip>` 檢查：每個項目都以 skill 資料夾開頭，例如 `ars-academic-deep-research/SKILL.md`、`ars-academic-deep-research/agents/`、`ars-academic-deep-research/references/`（`academic-sr-screener` 另含 `academic-sr-screener/scripts/`）。
 
-其他 ARS skill 會用名稱提到 `deep-research`。用上傳方式安裝時，這些提及會叫到上傳的 `ars-deep-research` 還是 Anthropic 的 `deep-research`，目前還沒測過。
+其他 ARS skill 會用名稱提到 `academic-deep-research`。用上傳方式安裝時，這些提及會叫到上傳的 `ars-academic-deep-research` 還是 Anthropic 的 `academic-deep-research`，目前還沒測過。
 
 #### 步驟 2：逐一上傳每個 zip
 
@@ -451,7 +451,7 @@ rm -rf ars-deep-research
 2. 用 Skills 面板的 **+** 上傳 skill，選擇其中一個 zip。五個 zip 各上傳一次，一次一個。
 3. 每個 skill 上傳後會出現在 **Personal skills** 下，已自動啟用，**Trigger 為 Slash command + auto**。以相同名稱重新上傳會覆蓋既有的 skill（更新到新版 ARS 時很方便）。
 
-2026 年 6 月在 Claude Desktop 檢查過：`deep-research.zip` 可以安裝，完整 skill description 有保留，`/deep-research` 也出現在 Cowork command palette。那是在上述撞名出現之前。2026-11-02 檢查了兩個 `ars-deep-research.zip`：一個用上方指令打包，另一個最上層直接是 `SKILL.md`，也就是本頁舊版的打包方式。兩個都帶著 1,021 字元的 description 上傳成功，並在對話中執行（見下方的取捨）。
+2026 年 6 月在 Claude Desktop 檢查過：`academic-deep-research.zip` 可以安裝，完整 skill description 有保留，`/academic-deep-research` 也出現在 Cowork command palette。那是在上述撞名出現之前。2026-11-02 檢查了兩個 `ars-academic-deep-research.zip`：一個用上方指令打包，另一個最上層直接是 `SKILL.md`，也就是本頁舊版的打包方式。兩個都帶著 1,021 字元的 description 上傳成功，並在對話中執行（見下方的取捨）。
 
 #### 步驟 3：在 Cowork Task 中使用
 
@@ -459,7 +459,7 @@ rm -rf ars-deep-research
 
 #### 與 Claude Code 的一個取捨
 
-用此方式上傳的每個 skill 各自獨立運作，是一份 standalone 的指令集，體驗與 Claude Code 不同。在 Claude Code 中，這些 skill 是協作團隊：`academic-pipeline` 會把它們串起來（research → write → review → revise），每個 skill 各自驅動自己那組 sub-agent。上傳的 skill 不會註冊 ARS 自己的代理程式、指令與 hook。2026-11-02 檢查過兩次（Claude Desktop macOS 版，一般對話已與 Cowork 合併，ARS plugin 已移除），上方兩種 zip 打包方式各一次：使用上傳的 `ars-deep-research` skill 的對話派出內建的 `Explore` 子代理，子代理讀了上傳 skill 裡的 `agents/synthesis_agent.md`，並回報它的第一個標題。兩次都是第一次派工沒有執行，重送後成功。skill 的多代理階段與完整的 end-to-end pipeline 能否這樣運作，還沒測過。想要完整的協作體驗，請在 Claude Code 用上方的方法零（plugin）或方法一（project skills）安裝 ARS。在 Claude Desktop，方法零的帳號市集也會把 plugin 代理程式帶進專案與資料夾工作；完整 pipeline 在那裡還沒測過。
+用此方式上傳的每個 skill 各自獨立運作，是一份 standalone 的指令集，體驗與 Claude Code 不同。在 Claude Code 中，這些 skill 是協作團隊：`academic-pipeline` 會把它們串起來（research → write → review → revise），每個 skill 各自驅動自己那組 sub-agent。上傳的 skill 不會註冊 ARS 自己的代理程式、指令與 hook。2026-11-02 檢查過兩次（Claude Desktop macOS 版，一般對話已與 Cowork 合併，ARS plugin 已移除），上方兩種 zip 打包方式各一次：使用上傳的 `ars-academic-deep-research` skill 的對話派出內建的 `Explore` 子代理，子代理讀了上傳 skill 裡的 `agents/synthesis_agent.md`，並回報它的第一個標題。兩次都是第一次派工沒有執行，重送後成功。skill 的多代理階段與完整的 end-to-end pipeline 能否這樣運作，還沒測過。想要完整的協作體驗，請在 Claude Code 用上方的方法零（plugin）或方法一（project skills）安裝 ARS。在 Claude Desktop，方法零的帳號市集也會把 plugin 代理程式帶進專案與資料夾工作；完整 pipeline 在那裡還沒測過。
 
 ### 方法四：使用 claude.ai（網頁版）
 
@@ -491,11 +491,11 @@ claude.ai Projects 會把內容當成靜態知識提供給 Claude 檢索與引�
 
    | 選取 | 目錄 / 檔案 | 原因 |
    |---|---|---|
-   | ✅ | `deep-research/` | 核心 skill 內容，可供閱讀 |
+   | ✅ | `academic-deep-research/` | 核心 skill 內容，可供閱讀 |
    | ✅ | `academic-paper/` | 核心 skill 內容，可供閱讀 |
    | ✅ | `academic-paper-reviewer/` | 核心 skill 內容，可供閱讀 |
    | ✅ | `academic-pipeline/` | 核心 skill 內容，可供閱讀 |
-   | ✅ | `sr-screener/` | 核心 skill 內容，可供閱讀 |
+   | ✅ | `academic-sr-screener/` | 核心 skill 內容，可供閱讀 |
    | ✅ | `shared/` | 跨模型驗證、handoff schemas、共用 protocols |
    | ✅ | `scripts/` | `literature_corpus[]` adapters（`folder_scan`、`zotero`、`obsidian`）與 schema validators；Material Passport corpus mode 與 CI-style validation 需要 |
    | ✅ | `MODE_REGISTRY.md` | Mode definitions |
@@ -513,7 +513,7 @@ Anthropic 目前的 [Project file limits](https://support.claude.com/en/articles
 方法 4a 是 claude.ai 標準的 Custom Skill 安裝路徑：把每個 skill 資料夾壓成 zip、透過 Customize → Skills 上傳，Claude 會把它當成已安裝的 Skill，提供自動載入與 routing。claude.ai Custom Skills 確實支援多檔 skill 套件，包含 `scripts/`（請見 Anthropic 的 [How to create custom Skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) 對 supporting files 與 code execution 的說明），所以方法 4a 在機制上是可以 host 帶可執行檔的 skill 的。**不推薦給本 suite 使用**，因為方法零的帳號市集會安裝同樣的 skill，並一起裝好代理程式、指令與 hook。關於上傳方式，有兩點說明：
 
 1. **ARS 是圍繞 Claude Code 的編排功能設計的**。每個 ARS skill 驅動 12-13 個專責 agent，並透過 Material Passport 在跨 session 之間交接檔案。上傳的 skill 不會註冊 ARS 的代理程式、指令與 hook。2026-11-02 的檢查發現，上傳的 skill 可以派出內建的子代理（見[方法三的取捨](#與-claude-code-的一個取捨)）；多代理階段與跨 session 交接能否這樣運作，還沒測過。
-2. **Description 長度**。Anthropic 的 [Create custom skills](https://claude.com/docs/skills/how-to) 允許 `description` 最長 1,024 字元，與 [Agent Skills specification](https://agentskills.io/specification) 的上限相同；2026-11-02 Claude Desktop 也接受了 1,021 字元的 `deep-research` description（以 `ars-deep-research` 的名稱上傳）。本頁過去引用的 200 字元上限已不適用，ARS 的 description 不會刪短。
+2. **Description 長度**。Anthropic 的 [Create custom skills](https://claude.com/docs/skills/how-to) 允許 `description` 最長 1,024 字元，與 [Agent Skills specification](https://agentskills.io/specification) 的上限相同；2026-11-02 Claude Desktop 也接受了 1,021 字元的 `academic-deep-research` description（以 `ars-academic-deep-research` 的名稱上傳）。本頁過去引用的 200 字元上限已不適用，ARS 的 description 不會刪短。
 
 **建議的替代路徑：**
 
@@ -522,7 +522,7 @@ Anthropic 目前的 [Project file limits](https://support.claude.com/en/articles
 - claude.ai 網頁端要存取 repo 內容，請用方法 4b（Project + GitHub integration，本節稍前說明）。Claude 可以讀取 skill 主體、references 與範例，你可以在 claude.ai 一般對話中提問或起草。
 - Claude Code 專案請用方法 1（project skills）或方法 2（standalone）。
 
-如果你仍想上傳 skill，請照[方法三](#方法三claude-cowork桌面版)的步驟 1 與步驟 2 打包並上傳，包括 `ars-deep-research` 那份複本。Anthropic 的 [Create custom skills](https://claude.com/docs/skills/how-to) 寫明 claude.ai 與桌面版使用同一個上傳頁面。
+如果你仍想上傳 skill，請照[方法三](#方法三claude-cowork桌面版)的步驟 1 與步驟 2 打包並上傳，包括 `ars-academic-deep-research` 那份複本。Anthropic 的 [Create custom skills](https://claude.com/docs/skills/how-to) 寫明 claude.ai 與桌面版使用同一個上傳頁面。
 
 **claude.ai 與 Claude Code 的差異：**
 
@@ -536,7 +536,7 @@ Claude Science 可直接從 GitHub 匯入五個 ARS skill：
 
 1. 開啟 **Customize → Capabilities → Skills → Import from GitHub**。
 2. 貼上 `https://github.com/Imbad0202/academic-research-skills`，按 **Preview**。
-3. 五個 skill（`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`、`deep-research`、`sr-screener`）全部出現後，按 **Import**（v3.14.0 驗證時、加入 `sr-screener` 之前，按鈕顯示 **Import 4 skills**）。
+3. 五個 skill（`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`、`academic-deep-research`、`academic-sr-screener`）全部出現後，按 **Import**（v3.14.0 驗證時、加入 `academic-sr-screener` 之前，按鈕顯示 **Import 4 skills**）。
 
 **注意事項：**
 

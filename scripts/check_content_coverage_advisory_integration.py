@@ -40,9 +40,9 @@ DESIGN_SPEC = Path(
 )
 HELDOUT_ROOT = Path("evals/heldout")
 HELDOUT_STATUS = HELDOUT_ROOT / "authority_content_coverage" / "README.md"
-DEEP_SKILL = Path("deep-research/SKILL.md")
-ETHICS_AGENT = Path("deep-research/agents/ethics_review_agent.md")
-ARCHITECT = Path("deep-research/agents/research_architect_agent.md")
+DEEP_SKILL = Path("academic-deep-research/SKILL.md")
+ETHICS_AGENT = Path("academic-deep-research/agents/ethics_review_agent.md")
+ARCHITECT = Path("academic-deep-research/agents/research_architect_agent.md")
 ARCHITECT_MIRROR = Path("agents/research_architect_agent.md")
 
 ADVISORY_STATES = {

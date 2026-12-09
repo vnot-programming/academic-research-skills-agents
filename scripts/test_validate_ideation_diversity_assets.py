@@ -78,7 +78,7 @@ def test_codebook_keeps_count_dispersion_and_followthrough_separate():
 
 
 def test_materialized_variant_changes_only_derived_output(tmp_path):
-    production = ROOT / "deep-research" / "agents" / "socratic_mentor_agent.md"
+    production = ROOT / "academic-deep-research" / "agents" / "socratic_mentor_agent.md"
     production_before = production.read_bytes()
     output = tmp_path / "ablation.md"
     assets.materialize_variant(output)

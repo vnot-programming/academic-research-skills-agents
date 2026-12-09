@@ -1195,7 +1195,7 @@ def test_sidecar_path_provenance_and_timestamp_fail_closed(bundle, changes):
 
 
 def test_shipped_preregistration_template_is_not_evidence():
-    template = (REPO / "deep-research/templates/preregistration_template.md").read_bytes()
+    template = (REPO / "academic-deep-research/templates/preregistration_template.md").read_bytes()
     assert sha(template) == runtime.TEMPLATE_SHA256
     with pytest.raises(runtime.AdvisoryError) as failure:
         runtime.build_preregistration_artifact(

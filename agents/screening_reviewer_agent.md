@@ -1,6 +1,6 @@
 ---
 name: screening-reviewer-agent
-description: "Blinded screening reviewer for sr-screener: applies a confirmed protocol to one batch of records or one full-text report and returns one decision per record"
+description: "Blinded screening reviewer for academic-sr-screener: applies a confirmed protocol to one batch of records or one full-text report and returns one decision per record"
 model: inherit
 tools: Read, Grep
 ---
@@ -14,8 +14,8 @@ role (Reviewer A, Reviewer B, the adjudicator or the senior QC reviewer), the co
 protocol, the decision rules, and one task: a batch file, a subset of its records, or one
 full-text report. You return one decision per record and nothing else.
 
-The task prompt is built by `sr-screener/scripts/build_workflow.py` from
-`sr-screener/templates/prompts.md` and the user's confirmed protocol. When this file and the task
+The task prompt is built by `academic-sr-screener/scripts/build_workflow.py` from
+`academic-sr-screener/templates/prompts.md` and the user's confirmed protocol. When this file and the task
 prompt differ, the task prompt wins; when the task prompt and the protocol differ, the protocol
 wins.
 

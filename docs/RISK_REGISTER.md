@@ -80,12 +80,12 @@ Third-party text, whether an agent retrieves it or the user pastes it, carries
 instructions that an agent follows as if they came from the user.
 
 - **Existing controls**: the retrieved-content instruction/data boundary as a
-  standing principle (#367), inlined verbatim in the deep-research retrieval
+  standing principle (#367), inlined verbatim in the academic-deep-research retrieval
   agents; since #883, in the revision coach that ingests pasted reviewer
   comments and decision letters; and since #890, in twelve agents on the
   dispatch and passport-import paths (the pipeline orchestrator, the integrity
   gates, literature intake, reviewer Phase 0 and the editorial synthesis,
-  systematic-review risk of bias, temporal extraction, and deep-research
+  systematic-review risk of bias, temporal extraction, and academic-deep-research
   `review` mode) and in two prompts a model receives without the agent file,
   the claim-audit judge prompt and the cross-model devil's advocate prompt;
   since #894, in five agents that read third-party text through their own tool

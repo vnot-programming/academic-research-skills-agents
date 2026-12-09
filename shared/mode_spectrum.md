@@ -22,14 +22,14 @@ ARS modes fall on a spectrum between these poles. This table is the reference fo
 
 | Skill | Mode | Spectrum position | Template load | Rationale |
 |---|---|---|---|---|
-| deep-research | `systematic-review` | Fidelity | Heavy | PRISMA protocol, predefined search strategy, reproducible steps |
-| deep-research | `lit-review` | Fidelity | Heavy | Structured annotated bibliography, fixed output format |
-| deep-research | `three-way-scan` | Fidelity | Medium | Fixed WHY/HOW/WHAT per-paper frame + cross-paper synthesis, lighter than lit-review |
-| deep-research | `fact-check` | Fidelity | Heavy | Claim → evidence → verdict pipeline, no room for drift |
-| deep-research | `quick` | Fidelity | Heavy | Time-boxed brief, fixed 3-section format |
-| deep-research | `review` | Balanced | Medium | Review has structure but allows domain-specific adaptation |
-| deep-research | `full` | Balanced | Medium | Structured output but methodology selection is exploratory |
-| deep-research | `socratic` | Originality | Light | User-led dialogue, templates constrain exploration |
+| academic-deep-research | `systematic-review` | Fidelity | Heavy | PRISMA protocol, predefined search strategy, reproducible steps |
+| academic-deep-research | `lit-review` | Fidelity | Heavy | Structured annotated bibliography, fixed output format |
+| academic-deep-research | `three-way-scan` | Fidelity | Medium | Fixed WHY/HOW/WHAT per-paper frame + cross-paper synthesis, lighter than lit-review |
+| academic-deep-research | `fact-check` | Fidelity | Heavy | Claim → evidence → verdict pipeline, no room for drift |
+| academic-deep-research | `quick` | Fidelity | Heavy | Time-boxed brief, fixed 3-section format |
+| academic-deep-research | `review` | Balanced | Medium | Review has structure but allows domain-specific adaptation |
+| academic-deep-research | `full` | Balanced | Medium | Structured output but methodology selection is exploratory |
+| academic-deep-research | `socratic` | Originality | Light | User-led dialogue, templates constrain exploration |
 | academic-paper | `full` | Balanced | Medium | Section templates loaded, but writing adapts to argument |
 | academic-paper | `outline-only` | Balanced | Medium | Structure templates needed, but outline is creative |
 | academic-paper | `revision` | Fidelity | Heavy | R&R tracking template, point-by-point responses |
@@ -47,14 +47,14 @@ ARS modes fall on a spectrum between these poles. This table is the reference fo
 | academic-paper-reviewer | `methodology-focus` | Fidelity | Heavy | Focused on statistical/methods rubric |
 | academic-paper-reviewer | `guided` | Originality | Light | Socratic dialogue, adaptive to what the user needs |
 | academic-paper-reviewer | `calibration` (v3.2 + #611) | Fidelity | Heavy | Explicit 3×1 directional tier or default 5× ensemble (3× override), fixed reporting boundaries |
-| sr-screener | `protocol` | Fidelity | Heavy | Criteria copied from the source, never invented; unconfirmed items stay `[proposed]` |
-| sr-screener | `quick` | Fidelity | Heavy | Fixed decision table, same rules as the dual-review run |
-| sr-screener | `pilot` | Fidelity | Heavy | Fixed calibration report: seeds, agreement, conflicts, rates |
-| sr-screener | `ta-screen` | Fidelity | Heavy | Confirmed protocol embedded verbatim; ordered exclusion codes; one label per record |
-| sr-screener | `ft-screen` | Fidelity | Heavy | One reason per excluded report, with page and section |
-| sr-screener | `adjudicate` | Fidelity | Heavy | Fixed third-reviewer tie-break; advisory output |
-| sr-screener | `audit` | Fidelity | Heavy | Fresh blinded re-screen of selected exclusions; advisory output |
-| sr-screener | `report` | Fidelity | Heavy | Deterministic script output from merged decisions |
+| academic-sr-screener | `protocol` | Fidelity | Heavy | Criteria copied from the source, never invented; unconfirmed items stay `[proposed]` |
+| academic-sr-screener | `quick` | Fidelity | Heavy | Fixed decision table, same rules as the dual-review run |
+| academic-sr-screener | `pilot` | Fidelity | Heavy | Fixed calibration report: seeds, agreement, conflicts, rates |
+| academic-sr-screener | `ta-screen` | Fidelity | Heavy | Confirmed protocol embedded verbatim; ordered exclusion codes; one label per record |
+| academic-sr-screener | `ft-screen` | Fidelity | Heavy | One reason per excluded report, with page and section |
+| academic-sr-screener | `adjudicate` | Fidelity | Heavy | Fixed third-reviewer tie-break; advisory output |
+| academic-sr-screener | `audit` | Fidelity | Heavy | Fresh blinded re-screen of selected exclusions; advisory output |
+| academic-sr-screener | `report` | Fidelity | Heavy | Deterministic script output from merged decisions |
 
 ---
 

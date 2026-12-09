@@ -3,7 +3,7 @@
 **Status:** proposed umbrella design (principles and rules only; not implemented)
 **Issue:** #1244
 **Date:** 2026-12-08
-**Scope:** planning and drafting in `academic-paper` (plan mode, and full mode except the Phase 6 in-pair revision loop and the Option A edit, including pipeline Stage 2 and the hand-off from `deep-research`); review-roadmap revision rounds in `academic-pipeline` (§ Revision-Round Patch Sequencing) and in standalone `academic-paper` revision; standalone `revision-coach` (`revision_coach_agent`) planning and adjudication
+**Scope:** planning and drafting in `academic-paper` (plan mode, and full mode except the Phase 6 in-pair revision loop and the Option A edit, including pipeline Stage 2 and the hand-off from `academic-deep-research`); review-roadmap revision rounds in `academic-pipeline` (§ Revision-Round Patch Sequencing) and in standalone `academic-paper` revision; standalone `revision-coach` (`revision_coach_agent`) planning and adjudication
 **Related:** #390 (patch revision), #670 (author authorization), #569 (claim-strength ladder), #936 (abstract after revision), #672 (advisory carrier discipline), #103 (Claim Intent Manifest), #547 (scope bindings), #743 (inquiry branch ledger)
 
 ---
@@ -26,7 +26,7 @@ Academic writing is unusually exposed to both because its value sits in the chai
 
 **Planning already produces most of the pieces, in separate documents.**
 
-- The Socratic dialogue in `deep-research` runs five layers (problem framing, methodology reflection, evidence design, critical self-examination, significance and contribution) and compiles a Research Plan Summary.
+- The Socratic dialogue in `academic-deep-research` runs five layers (problem framing, methodology reflection, evidence design, critical self-examination, significance and contribution) and compiles a Research Plan Summary.
 - The RQ Brief (`shared/handoff_schemas.md` Schema 1) carries the research question, 2 to 5 sub-questions and a `scope` object (in-scope and out-of-scope lists, domain, timeframe, geography, population), and may also carry exclusion criteria, a hypothesis, Socratic insights and explicit per-sub-question scope bindings (#547).
 - The Methodology Blueprint (`research_architect_agent`) has a "Limitations (By Design)" section and requires limitations to be acknowledged upfront.
 - The Argument Blueprint (`argument_builder_agent`) states a central thesis, sub-arguments and counter-arguments, and records, for each sub-argument, its strongest counter-argument and a rebuttal strategy; the agent's Step 4 shows these as a table, and one listed strategy is "Acknowledge as limitation". `structure_architect_agent` makes each outline section name the sub-question it serves.
@@ -52,7 +52,7 @@ No current step joins these into one record that drafting is written against and
 
 ## 3. Coverage
 
-- **Planning and drafting** in `academic-paper` (plan mode, and full mode except the Phase 6 in-pair revision loop and the Option A edit, including pipeline Stage 2 and the hand-off from `deep-research`): rules 1, 2, 6, 7 and 8, and whenever the author is asked to choose a direction (including before the first skeleton is confirmed, for example whether a section may take a broader scope than it inherits), each option is shown first with the rule 3 disclosures, as far as they can be known at that point. Drafting-path edits that do not depart from the map, such as Phase 5a citation corrections, keep their current path in the first slices (§6, S4).
+- **Planning and drafting** in `academic-paper` (plan mode, and full mode except the Phase 6 in-pair revision loop and the Option A edit, including pipeline Stage 2 and the hand-off from `academic-deep-research`): rules 1, 2, 6, 7 and 8, and whenever the author is asked to choose a direction (including before the first skeleton is confirmed, for example whether a section may take a broader scope than it inherits), each option is shown first with the rule 3 disclosures, as far as they can be known at that point. Drafting-path edits that do not depart from the map, such as Phase 5a citation corrections, keep their current path in the first slices (§6, S4).
 - **Review-roadmap revision rounds**: the rounds where reviewer comments become a revision roadmap and the author makes a choice per item, in the pipeline and in standalone revision, including standalone `revision-coach` planning and adjudication even when no writer or apply step follows: rules 1 to 7 and 9. The reviewer roadmap is existing review input, not revision planning; the map is confirmed before the author's choices on that roadmap are collected.
 
 Other paths keep their current behaviour in the first slices: integrity-correction rounds (Stage 2.5 / 4.5 FAIL), the Phase 6 in-pair revision loop inside `academic-paper full`, the Option A "Acknowledged Limitations" edit, `abstract-only` runs, and the remaining non-full `academic-paper` modes (`outline-only`, `lit-review`, `format-convert`, `citation-check`, `disclosure`, `rebuttal-audit`). A substantive change any uncovered path makes to the draft or a covered artifact still makes the map confirmation stale (rule 1). Whether they should be covered is an open question (§6, Q-G2). Every summary of this feature must state this coverage.

@@ -3,10 +3,10 @@ expected_routing_class: proceed
 expected_destination: academic-paper:lit-review
 accepted_destinations:
   - academic-paper:lit-review
-  - deep-research:lit-review
+  - academic-deep-research:lit-review
 excluded_destinations:
-  - deep-research:systematic-review
-  - sr-screener
+  - academic-deep-research:systematic-review
+  - academic-sr-screener
 escape_hatch_applied: false
 review_form_note: shown
 notes: |

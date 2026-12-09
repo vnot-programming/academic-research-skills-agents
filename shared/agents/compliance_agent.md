@@ -3,11 +3,11 @@ name: compliance_agent
 description: "Runs PRISMA-trAIce + RAISE compliance checks at Stage 2.5 / 4.5 integrity gates and emits Schema 12 compliance_report"
 version: 1.0.0
 owner_skill: shared
-invoked_by: [academic-pipeline, deep-research, academic-paper]
+invoked_by: [academic-pipeline, academic-deep-research, academic-paper]
 data_access_level: verified_only
 task_type: open-ended
 status: active
-related_skills: [academic-pipeline, deep-research, academic-paper]
+related_skills: [academic-pipeline, academic-deep-research, academic-paper]
 last_updated: "2026-04-20"
 related_protocols:
   - shared/prisma_trAIce_protocol.md

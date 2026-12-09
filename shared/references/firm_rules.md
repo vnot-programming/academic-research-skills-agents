@@ -45,11 +45,11 @@ This file is the **single source of truth** for firm-rule wording that is otherw
 **Mirrored in (contamination rules):**
 
 - `academic-paper/agents/formatter_agent.md` — R-L3-2-A + R-L3-2-E (in the contamination pass-through paragraph).
-- `deep-research/references/crossref_api_protocol.md` — R-L3-2-A (user-discretion reference).
-- `deep-research/references/openalex_api_protocol.md` — R-L3-2-A reference.
+- `academic-deep-research/references/crossref_api_protocol.md` — R-L3-2-A (user-discretion reference).
+- `academic-deep-research/references/openalex_api_protocol.md` — R-L3-2-A reference.
 - `academic-pipeline/agents/pipeline_orchestrator_agent.md` — R-L3-2-C / R-L3-2-D / R-L3-2-E (finalizer logic).
-- `deep-research/agents/bibliography_agent.md` — R-L3-2-B (ingest-time computation).
-- `shared/bibliographic_integrity_signals.md`, `deep-research/agents/ethics_review_agent.md`, and `docs/design/2026-08-08-651-retraction-status-spec.md` — R-L3-2-F.
+- `academic-deep-research/agents/bibliography_agent.md` — R-L3-2-B (ingest-time computation).
+- `shared/bibliographic_integrity_signals.md`, `academic-deep-research/agents/ethics_review_agent.md`, and `docs/design/2026-08-08-651-retraction-status-spec.md` — R-L3-2-F.
 
 > These mirrors are **intentionally by-ID prose references**, not full-block copies (e.g. crossref's "the user retains discretion per R-L3-2-A", the formatter's "advisory per ... R-L3-2-A + R-L3-2-E"). The wording lives in exactly one place — the canonical block above — so the single-source goal (D3) is met without duplicating the full rule text into five files. The v3.10 PR-B reword therefore changes ONLY the canonical block, not the mirrors. Because the mirrors are by-ID references, the sync lint does NOT wording-check them; it (1) ID-guards the contamination side (no contamination context reuses an `R-CIM-*` ID, no claim-manifest surface reuses an `R-L3-2-*` ID), and (2) **contradiction-guards** the contamination mirrors against phrasing that would contradict the broad reword — a by-ID reference's surrounding prose MUST NOT assert an unqualified "advisory only" / "never block" / "cannot block" / "must not block" / "non-blocking" claim, since a strict terminal policy can now block (see `check_firm_rules_sync.py` contradiction guard). (Wording-sync IS enforced for the `R-CIM-*` blocks below, whose mirrors ARE full-block copies.)
 
@@ -73,8 +73,8 @@ This file is the **single source of truth** for firm-rule wording that is otherw
 
 **Mirrored in (claim-manifest rules):**
 
-- `deep-research/agents/synthesis_agent.md` (`<AGENT>` = "synthesis agent")
-- `deep-research/agents/report_compiler_agent.md` (`<AGENT>` = "compiler"; R-CIM-B carries an extra standalone-mode sentence — see prompt)
+- `academic-deep-research/agents/synthesis_agent.md` (`<AGENT>` = "synthesis agent")
+- `academic-deep-research/agents/report_compiler_agent.md` (`<AGENT>` = "compiler"; R-CIM-B carries an extra standalone-mode sentence — see prompt)
 - `academic-paper/agents/draft_writer_agent.md` (`<AGENT>` = "writer")
 - `shared/contracts/passport/claim_intent_manifest.schema.json` — references `R-CIM-A` by ID in the `claims` field description.
 

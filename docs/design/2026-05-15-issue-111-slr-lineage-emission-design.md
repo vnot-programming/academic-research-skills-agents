@@ -9,7 +9,7 @@
 
 ## 1. Problem
 
-`disclosure` mode with `--policy-anchor=prisma-trAIce` reads `slr_lineage: bool` at renderer time per the G2 invariant track gate (`policy_anchor_disclosure_protocol.md` §3.1). When the user runs the documented `deep-research systematic-review → academic-paper full → disclosure --policy-anchor=prisma-trAIce` pipeline path, the renderer currently sees `slr_lineage=false` because no upstream component sets it. The user must manually supply `mode=systematic-review` to dispatch — defeating the intended automatic SLR dispatch.
+`disclosure` mode with `--policy-anchor=prisma-trAIce` reads `slr_lineage: bool` at renderer time per the G2 invariant track gate (`policy_anchor_disclosure_protocol.md` §3.1). When the user runs the documented `academic-deep-research systematic-review → academic-paper full → disclosure --policy-anchor=prisma-trAIce` pipeline path, the renderer currently sees `slr_lineage=false` because no upstream component sets it. The user must manually supply `mode=systematic-review` to dispatch — defeating the intended automatic SLR dispatch.
 
 `disclosure` is a finishing step invoked standalone after pipeline completion (academic-paper SKILL.md line 278); the renderer cannot read live `state_tracker` state. The only cross-session, cross-skill carrier is the Material Passport (Schema 9).
 
@@ -36,17 +36,17 @@ Add one top-level optional field to Material Passport (Schema 9):
 
 | Field | Type | Description |
 |---|---|---|
-| `slr_lineage` | boolean | `true` iff any pipeline stage in this run history was deep-research `systematic-review` mode. Set by `pipeline_orchestrator_agent` at the documented handoff point. Omittable; absence is semantically equivalent to `false` (renderer treats unset as cold-start). |
+| `slr_lineage` | boolean | `true` iff any pipeline stage in this run history was academic-deep-research `systematic-review` mode. Set by `pipeline_orchestrator_agent` at the documented handoff point. Omittable; absence is semantically equivalent to `false` (renderer treats unset as cold-start). |
 
 Backward compat: passports written by pre-#111 runs lack the field; renderer defaults to cold-start path (requires explicit `mode=` per §3.1 G2 invariant fallback rule, identical to current behavior).
 
 ### 4.2 Emission point
 
-`pipeline_orchestrator_agent.md` emits `slr_lineage` at the Stage 1 → Stage 2 handoff (the only transition where new deep-research lineage can enter the run). After Stage 1/2/3 schema validation, the orchestrator computes:
+`pipeline_orchestrator_agent.md` emits `slr_lineage` at the Stage 1 → Stage 2 handoff (the only transition where new academic-deep-research lineage can enter the run). After Stage 1/2/3 schema validation, the orchestrator computes:
 
 ```
 slr_lineage_out = bool(incoming_passport.slr_lineage) or any(
-    stage.skill == "deep-research" and stage.mode in {"systematic-review", "slr"}
+    stage.skill == "academic-deep-research" and stage.mode in {"systematic-review", "slr"}
     for stage in state_tracker.stages.values()
 )
 ```

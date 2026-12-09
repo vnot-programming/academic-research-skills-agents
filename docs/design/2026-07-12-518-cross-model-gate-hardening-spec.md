@@ -2,7 +2,7 @@
 
 **Issue:** #518 — risk-stratified sampling, blind disagreement checkpoints, capability allowlist, gpt-5.6-sol promotion bakeoff
 **Date:** 2026-07-12
-**Files touched:** `shared/cross_model_verification.md`, `academic-pipeline/agents/integrity_verification_agent.md`, `deep-research/agents/research_architect_agent.md` + its byte-identical plugin mirror `agents/research_architect_agent.md`, `academic-paper-reviewer/agents/editorial_synthesizer_agent.md`, `docs/SETUP.md` + `docs/SETUP.zh-TW.md` (feature table), `.claude/CLAUDE.md`, `shared/raise_framework.md`, `CHANGELOG.md`
+**Files touched:** `shared/cross_model_verification.md`, `academic-pipeline/agents/integrity_verification_agent.md`, `academic-deep-research/agents/research_architect_agent.md` + its byte-identical plugin mirror `agents/research_architect_agent.md`, `academic-paper-reviewer/agents/editorial_synthesizer_agent.md`, `docs/SETUP.md` + `docs/SETUP.zh-TW.md` (feature table), `.claude/CLAUDE.md`, `shared/raise_framework.md`, `CHANGELOG.md`
 **Status:** design frozen per issue #518 (2026-07-11 consult); parameters chosen in this spec
 
 ## Problem
@@ -44,7 +44,7 @@ Two irreversible checkpoints gain an optional cross-model check when `ARS_CROSS_
 
 | Checkpoint | Primary owner | Cross-model input (never the primary's decision) | Structured decision enum |
 |---|---|---|---|
-| Research-design freeze | `research_architect_agent` (deep-research) | RQ Brief + draft Methodology Blueprint | `sound` / `revise_before_freeze` / `fundamental_concern` |
+| Research-design freeze | `research_architect_agent` (academic-deep-research) | RQ Brief + draft Methodology Blueprint | `sound` / `revise_before_freeze` / `fundamental_concern` |
 | Final editorial decision | `editorial_synthesizer_agent` (academic-paper-reviewer) | The panel's usable reviewer cards (`panel_size` N — 5 in full mode, 2 under `methodology_focus`) + paper metadata | `accept` / `minor_revision` / `major_revision` / `reject` |
 
 **Mechanics (shared):**

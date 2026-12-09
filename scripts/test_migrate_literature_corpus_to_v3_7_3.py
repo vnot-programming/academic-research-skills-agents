@@ -24,7 +24,7 @@ import migrate_literature_corpus_to_v3_7_3 as mig  # noqa: E402
 
 SAMPLE_PASSPORT_YAML = """\
 # Material Passport for the SLR run
-origin_skill: deep-research
+origin_skill: academic-deep-research
 origin_mode: systematic-review
 origin_date: '2026-05-01T10:00:00Z'
 verification_status: VERIFIED
@@ -153,7 +153,7 @@ class SinglePassportMigrationTest(unittest.TestCase):
         truth. Signal 2 (SS API) is still attempted. Skipping on venue
         absence would prevent the migration from filling in usable data."""
         yaml_no_venue = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: novenue2024
     title: No venue
@@ -183,7 +183,7 @@ literature_corpus:
         Re-running with a healthy API must fill in semantic_scholar_unmatched
         without overwriting the original backfilled_at timestamp."""
         partial_yaml = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: chen2024ai
     title: AI in education
@@ -226,7 +226,7 @@ literature_corpus:
         the missing field post-hoc, record provenance — otherwise the
         post-hoc mutation is indistinguishable from ingest-time data."""
         ingest_partial_yaml = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: chen2024ai
     title: AI in education
@@ -263,7 +263,7 @@ literature_corpus:
         degradation), DON'T overwrite — the original timestamp is the
         canonical backfill record."""
         partial_with_ts = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: chen2024ai
     title: AI in education
@@ -323,7 +323,7 @@ literature_corpus:
         api_degraded), so it patches once. A SECOND degraded run adds nothing
         (idempotent — the R2-3 no-re-patch guarantee, one field deeper)."""
         partial_yaml = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: chen2024ai
     title: AI in education
@@ -369,7 +369,7 @@ literature_corpus:
         signal and clears the stale omission — removing the clear call in
         the migration must fail this test."""
         partial_yaml = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: chen2024ai
     title: AI in education
@@ -406,7 +406,7 @@ literature_corpus:
         preprint_post_llm_inflection on a manual entry is COMPLETE, not
         partial — re-running must skip."""
         manual_yaml = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: lopez2024manual
     title: Manual entry
@@ -435,7 +435,7 @@ literature_corpus:
         (year is in the AND); migration tool skips and logs the reason
         rather than emitting half-truth."""
         yaml_no_year = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: noyear2024
     title: No year
@@ -461,7 +461,7 @@ literature_corpus:
 
     def test_passport_without_literature_corpus_returns_zero_report(self) -> None:
         yaml_no_corpus = """\
-origin_skill: deep-research
+origin_skill: academic-deep-research
 verification_status: VERIFIED
 """
         with tempfile.TemporaryDirectory() as td:
@@ -520,7 +520,7 @@ class RoundTripPreservationTest(unittest.TestCase):
     def test_comments_preserved_after_migration(self) -> None:
         yaml_with_comments = """\
 # Top-level comment about this passport
-origin_skill: deep-research
+origin_skill: academic-deep-research
 literature_corpus:
   - citation_key: chen2024ai  # inline note about chen
     title: AI in education

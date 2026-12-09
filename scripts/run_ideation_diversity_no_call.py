@@ -41,7 +41,7 @@ BLIND_INVENTORY_SCHEMA = SUITE_ROOT / "blind_inventory.schema.json"
 BLIND_MANIFEST_SCHEMA = SUITE_ROOT / "blind_manifest.schema.json"
 PRIVATE_ARM_MAP_SCHEMA = SUITE_ROOT / "private_arm_map.schema.json"
 BLIND_INTENT_SCHEMA = SUITE_ROOT / "blind_intent.schema.json"
-PRODUCTION_PROMPT = REPO_ROOT / "deep-research" / "agents" / "socratic_mentor_agent.md"
+PRODUCTION_PROMPT = REPO_ROOT / "academic-deep-research" / "agents" / "socratic_mentor_agent.md"
 CODEBOOK = SUITE_ROOT / "codebook.md"
 MAX_INPUT_BYTES = 4 * 1024 * 1024
 MAX_STOP_INTENT_BYTES = 8 * 1024 * 1024
@@ -224,7 +224,7 @@ ASSET_PATHS = (
     "evals/heldout/within_session_ideation_diversity/blind_manifest.schema.json",
     "evals/heldout/within_session_ideation_diversity/private_arm_map.schema.json",
     "evals/heldout/within_session_ideation_diversity/blind_intent.schema.json",
-    "deep-research/agents/socratic_mentor_agent.md",
+    "academic-deep-research/agents/socratic_mentor_agent.md",
     "scripts/run_ideation_diversity_no_call.py",
 )
 

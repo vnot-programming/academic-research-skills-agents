@@ -53,7 +53,7 @@ Then inspect optional capabilities and try a mode:
 The original skills are also directly available:
 
 ```text
-/skill:deep-research
+/skill:academic-deep-research
 /skill:academic-paper
 /skill:academic-paper-reviewer
 /skill:academic-pipeline

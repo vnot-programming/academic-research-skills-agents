@@ -235,7 +235,7 @@ a navigation aid. They may not use it as a gate/verdict/checkpoint input or to
 change submission readiness, authorization status, recruitment, collection,
 consent, access, intervention, manuscript delivery, or any other workflow state.
 
-`deep-research/references/irb_decision_tree.md` is a derived navigation aid. Its
+`academic-deep-research/references/irb_decision_tree.md` is a derived navigation aid. Its
 branches point to exact requirement ids and primary authority anchors; it is not
 an independent authority source and does not supply unanchored pathway rules.
 

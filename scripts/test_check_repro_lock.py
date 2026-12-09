@@ -16,7 +16,7 @@ def _run(path: Path) -> subprocess.CompletedProcess:
 
 def _valid_passport_yaml() -> str:
     return textwrap.dedent("""\
-        origin_skill: deep-research
+        origin_skill: academic-deep-research
         origin_mode: full
         origin_date: "2026-04-15T10:00:00Z"
         verification_status: VERIFIED

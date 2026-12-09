@@ -70,7 +70,7 @@ verification. Material at this layer is untrusted by default. It may be
 hallucinated, adversarially crafted, outdated, or contain PII. A skill
 operating at layer 1 must treat every factual claim as potentially wrong, flag
 gaps rather than silently filling them from parametric memory, and pass nothing
-downstream as verified fact without explicit gate passage. The `deep-research`
+downstream as verified fact without explicit gate passage. The `academic-deep-research`
 skill operates here.
 
 **Layer 2 — verified artifacts** are outputs that have cleared an integrity
@@ -222,7 +222,7 @@ not a duplication of their contents.
 
 | Mechanism | Where it lives |
 |---|---|
-| Source verification (S2 API) | `deep-research/references/semantic_scholar_api_protocol.md` |
+| Source verification (S2 API) | `academic-deep-research/references/semantic_scholar_api_protocol.md` |
 | Anti-leakage protocol | `academic-paper/references/anti_leakage_protocol.md` |
 | Integrity gates (Stage 2.5/4.5) + 7-mode failure checklist | `academic-pipeline/references/ai_research_failure_modes.md` |
 | Reviewer calibration mode (FNR/FPR with private gold set) | `academic-paper-reviewer/references/calibration_mode_protocol.md` |

@@ -129,7 +129,7 @@ Pick a-d, or describe the target deliverable. If you want me to dispatch a speci
 **Main session response:**
 > Of course. To route correctly, could you tell me what stage you're at?
 >
-> (a) **I have an idea but no clear research question** — Socratic mode to clarify direction. Use `deep-research` (`/ars-plan`).
+> (a) **I have an idea but no clear research question** — Socratic mode to clarify direction. Use `academic-deep-research` (`/ars-plan`).
 > (b) **I have a question and need to do the research** — full research pipeline. Use `academic-pipeline` (`/ars-full`).
 > (c) **I have research notes and need to write the paper** — drafting pipeline. Use `academic-paper`.
 > (d) **I have a draft and want feedback** — peer-review simulation. Use `academic-paper-reviewer` (`/ars-review` equivalent).

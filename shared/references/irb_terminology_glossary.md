@@ -214,7 +214,7 @@ or verdict.
 
 The `research_architect_agent` survey designer mode requires consent/privacy
 language to pass through this glossary before output. The pattern-protection
-clause lives in `deep-research/agents/research_architect_agent.md` under
+clause lives in `academic-deep-research/agents/research_architect_agent.md` under
 `PATTERN PROTECTION (v3.6.7)`. Passing through the glossary means checking actual
 data flow and attaching the named convention; it does not establish legal
 applicability, compliance, review pathway, readiness, or authorization.

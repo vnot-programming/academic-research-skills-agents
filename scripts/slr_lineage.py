@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """#111 slr_lineage resolver — pure function over state_tracker.stages.
 
-Pipeline plumbing helper for the `deep-research systematic-review →
+Pipeline plumbing helper for the `academic-deep-research systematic-review →
 academic-paper full → disclosure --policy-anchor=prisma-trAIce` auto-
 dispatch path. The orchestrator persists the resolved value on the
 Schema 9 Material Passport at the Stage 1 → Stage 2 handoff; the
@@ -29,15 +29,15 @@ except ImportError:
 
 
 def resolve_from_stages(stages: Mapping[str, Mapping]) -> bool:
-    """Return True iff any stage was produced by deep-research in SLR mode.
+    """Return True iff any stage was produced by academic-deep-research in SLR mode.
 
-    Run-level provenance: the contract is bound to deep-research lineage
+    Run-level provenance: the contract is bound to academic-deep-research lineage
     specifically, mirroring the §4.3 G2 invariant track gate. A
-    non-deep-research stage with mode='systematic-review' does NOT
+    non-academic-deep-research stage with mode='systematic-review' does NOT
     trigger SLR lineage — only the documented producer counts.
     """
     return any(
-        (stage.get("skill") == "deep-research")
+        (stage.get("skill") == "academic-deep-research")
         and (stage.get("mode") in SLR_MODES)
         for stage in stages.values()
     )

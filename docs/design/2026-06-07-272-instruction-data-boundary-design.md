@@ -235,7 +235,7 @@ The lint guards the text; it never inspects or gates a live retrieval.
 `python scripts/check_instruction_data_boundary.py` (the checker) and
 `python -m pytest scripts/test_check_instruction_data_boundary.py` (the mutation test) — if
 only the checker runs, the checker itself can regress while still appearing present. The
-workflow's path triggers must include `shared/**`, `deep-research/agents/**`,
+workflow's path triggers must include `shared/**`, `academic-deep-research/agents/**`,
 `scripts/check_instruction_data_boundary.py`,
 `scripts/test_check_instruction_data_boundary.py`, and the workflow file itself, so an edit
 to any covered file or to the checker re-runs the gate.
@@ -276,8 +276,8 @@ suite README repeat that boundary.
 | File | Action |
 |---|---|
 | `shared/ground_truth_isolation_pattern.md` | Add authoritative section w/ distinct-concern subsection header + canonical normative sentence(s) (Layer 1 extension) |
-| `deep-research/agents/source_verification_agent.md` | Inline verbatim normative sentence(s) + correctly-targeted backpoint |
-| `deep-research/agents/bibliography_agent.md` | Inline verbatim normative sentence(s) + correctly-targeted backpoint |
+| `academic-deep-research/agents/source_verification_agent.md` | Inline verbatim normative sentence(s) + correctly-targeted backpoint |
+| `academic-deep-research/agents/bibliography_agent.md` | Inline verbatim normative sentence(s) + correctly-targeted backpoint |
 | `scripts/check_instruction_data_boundary.py` | New lint (canonical section + verbatim sync) |
 | `scripts/test_check_instruction_data_boundary.py` | Mutation test (7 mutations, §5) |
 | `scripts/test_runtime_injection_boundary_xfail.py` | Historical constant-false pebble; replaced by #675's executable behavioral probe on 2026-08-13 (§6) |

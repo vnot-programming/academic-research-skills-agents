@@ -16,8 +16,8 @@
         "./academic-paper",
         "./academic-paper-reviewer",
         "./academic-pipeline",
-        "./deep-research",
-        "./sr-screener"
+        "./academic-deep-research",
+        "./academic-sr-screener"
       ]
     }
   ]

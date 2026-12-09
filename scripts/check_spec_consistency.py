@@ -79,7 +79,7 @@ def check_mode_registry() -> None:
     text = read(rel_path)
     expect_contains(rel_path, "Last updated: v3.24.5 (2026-11-26)")
     for heading in (
-        "## deep-research (8 modes)",
+        "## academic-deep-research (8 modes)",
         "## academic-paper (11 modes)",
         "## academic-paper-reviewer (6 modes)",
     ):
@@ -176,7 +176,7 @@ def check_suite_skill_date_sanity() -> None:
     entry date — a release that bumps the suite version but forgets the date fails here.
 
     Scope is deliberately narrow: only `academic-pipeline/SKILL.md` (the suite-tracking skill) is
-    date-checked. `academic-paper` / `academic-paper-reviewer` / `deep-research` version
+    date-checked. `academic-paper` / `academic-paper-reviewer` / `academic-deep-research` version
     independently and legitimately keep their own earlier last-change dates, so forcing
     release-date alignment on them would be wrong (#377 out-of-scope)."""
     # check_skill_version_blocks() runs first and already parses the suite SKILL. If it recorded

@@ -2,7 +2,7 @@
 """Minimal Semantic Scholar API client wrapper.
 
 Implements the lookup contract documented at
-`deep-research/references/semantic_scholar_api_protocol.md` for the
+`academic-deep-research/references/semantic_scholar_api_protocol.md` for the
 v3.7.3 contamination-signals migration tool (#105). DOI-first, title-
 similarity fallback, 429 backoff per the protocol's retry budget.
 

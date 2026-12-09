@@ -69,7 +69,7 @@ class SimilarityTest(unittest.TestCase):
 
 
 #: The motivating ISTIC title, measured 2026-07-27 (see
-#: `deep-research/references/chinese_literature_api_protocol.md` §"Chinese title
+#: `academic-deep-research/references/chinese_literature_api_protocol.md` §"Chinese title
 #: matching"). Every entry in `_CN_LEGITIMATE_VARIANTS` is the SAME work; the
 #: shared ASCII-centric normalizer rejected all four before this fix.
 _CN_TITLE = "基于ProEXC的宫颈癌筛查研究"

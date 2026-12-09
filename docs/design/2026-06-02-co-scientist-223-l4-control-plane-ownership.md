@@ -55,7 +55,7 @@ ARS state writers:
   "one writer per state region", not "literally one agent writes the whole
   passport".
 - Checkpoint records: `pipeline_orchestrator_agent` after user confirmation.
-- INSIGHT Collection: produced in the **RESEARCH stage** (`deep-research`, socratic
+- INSIGHT Collection: produced in the **RESEARCH stage** (`academic-deep-research`, socratic
   mode — `socratic_mentor_agent` with the research-question and devil's-advocate
   agents), under the Stage-1 user-confirmed scope. It is a research-stage deliverable,
   not a write performed by `synthesis_agent`.
@@ -135,7 +135,7 @@ originating issue:
    writer of Material Passport state), as are orchestrator-written checkpoint records
    and orchestrator-led routing.
 2. **INSIGHT Collection attribution.** The issue listed it as a `synthesis_agent`
-   write "after Stage 1". Verified incorrect — INSIGHT Collection is a deep-research
+   write "after Stage 1". Verified incorrect — INSIGHT Collection is a academic-deep-research
    RESEARCH-stage artifact, and `synthesis_agent` is a Phase-3 integration agent that
    does not produce it. The "who may WRITE" list above reflects the corrected
    attribution.

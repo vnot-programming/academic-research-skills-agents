@@ -77,7 +77,7 @@ PROVENANCE_LANGUAGE_SURFACES = {
         "Cross-model generates a blind, separately executed critique",
         "Cross-model generates independent critique",
     ),
-    "deep-research/agents/devils_advocate_agent.md": (
+    "academic-deep-research/agents/devils_advocate_agent.md": (
         "needed for a blind, separately executed critique",
         "needed for an independent critique",
     ),

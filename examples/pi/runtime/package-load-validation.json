@@ -27,7 +27,7 @@
       "skill:academic-paper",
       "skill:academic-paper-reviewer",
       "skill:academic-pipeline",
-      "skill:deep-research"
+      "skill:academic-deep-research"
     ],
     "wrapper_commands": [
       "ars-pi-doctor",
@@ -60,7 +60,7 @@
       "skill:academic-paper",
       "skill:academic-paper-reviewer",
       "skill:academic-pipeline",
-      "skill:deep-research"
+      "skill:academic-deep-research"
     ],
     "wrapper_commands": [
       "ars-pi-doctor",

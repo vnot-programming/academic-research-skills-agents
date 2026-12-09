@@ -3,9 +3,9 @@
 Target spec: docs/design/2026-04-22-ars-v3.7.3-reading-check-probe-design.md §5.1.
 
 These are file-content lints (grep / regex / structure assertions) against:
-- deep-research/agents/socratic_mentor_agent.md §"Optional Reading Probe Layer"
-- deep-research/references/socratic_mode_protocol.md §"Reading Probe"
-- deep-research/SKILL.md §"Opt-in Reading Probe (v3.5.1)"
+- academic-deep-research/agents/socratic_mentor_agent.md §"Optional Reading Probe Layer"
+- academic-deep-research/references/socratic_mode_protocol.md §"Reading Probe"
+- academic-deep-research/SKILL.md §"Opt-in Reading Probe (v3.5.1)"
 - academic-pipeline/references/process_summary_protocol.md §"Reading Probe Outcomes"
 
 Pattern matches test_check_compliance_report.py — no LLM runtime, no subprocess fork,
@@ -25,9 +25,9 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-MENTOR_AGENT = REPO_ROOT / "deep-research" / "agents" / "socratic_mentor_agent.md"
-SOCRATIC_PROTOCOL = REPO_ROOT / "deep-research" / "references" / "socratic_mode_protocol.md"
-DEEP_RESEARCH_SKILL = REPO_ROOT / "deep-research" / "SKILL.md"
+MENTOR_AGENT = REPO_ROOT / "academic-deep-research" / "agents" / "socratic_mentor_agent.md"
+SOCRATIC_PROTOCOL = REPO_ROOT / "academic-deep-research" / "references" / "socratic_mode_protocol.md"
+DEEP_RESEARCH_SKILL = REPO_ROOT / "academic-deep-research" / "SKILL.md"
 SETUP_EN = REPO_ROOT / "docs" / "SETUP.md"
 SETUP_ZH = REPO_ROOT / "docs" / "SETUP.zh-TW.md"
 PIPELINE_PROCESS_SUMMARY = REPO_ROOT / "academic-pipeline" / "references" / "process_summary_protocol.md"

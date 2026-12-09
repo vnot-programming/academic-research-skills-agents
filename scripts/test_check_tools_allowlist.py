@@ -67,7 +67,7 @@ def make_tree(tmp_path: Path) -> Path:
 
 def first_pair() -> tuple[str, str]:
     """One (source, mirror) pair for symmetric-edit mutations."""
-    return ("deep-research/agents/research_architect_agent.md",
+    return ("academic-deep-research/agents/research_architect_agent.md",
             "agents/research_architect_agent.md")
 
 
@@ -826,9 +826,9 @@ def test_pinned_line_is_the_frozen_514_value():
 
 def test_allowlisted_files_are_the_three_pairs():
     assert set(ALLOWLISTED_FILES) == {
-        "deep-research/agents/report_compiler_agent.md",
-        "deep-research/agents/research_architect_agent.md",
-        "deep-research/agents/synthesis_agent.md",
+        "academic-deep-research/agents/report_compiler_agent.md",
+        "academic-deep-research/agents/research_architect_agent.md",
+        "academic-deep-research/agents/synthesis_agent.md",
         "agents/report_compiler_agent.md",
         "agents/research_architect_agent.md",
         "agents/synthesis_agent.md",

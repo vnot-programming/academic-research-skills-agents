@@ -82,7 +82,7 @@ class CheckV392PhaseBoundaryTests(unittest.TestCase):
         spec.loader.exec_module(module)
 
         self.assertIn(
-            "deep-research/agents/timeline_extraction_agent.md",
+            "academic-deep-research/agents/timeline_extraction_agent.md",
             module.BUCKET_A_AGENTS,
             "timeline_extraction_agent.md must be in BUCKET_A_AGENTS (v3.9.4 Phase 2 sibling)"
         )
@@ -180,8 +180,8 @@ class CanonicalEnforcementDefriftTests(unittest.TestCase):
         but assert it directly for a precise failure message."""
         module = self._load_module()
         repo_root = Path(__file__).resolve().parent.parent
-        v392_sample = (repo_root / "deep-research/agents/synthesis_agent.md").read_text(encoding="utf-8")
-        v394_sample = (repo_root / "deep-research/agents/timeline_extraction_agent.md").read_text(encoding="utf-8")
+        v392_sample = (repo_root / "academic-deep-research/agents/synthesis_agent.md").read_text(encoding="utf-8")
+        v394_sample = (repo_root / "academic-deep-research/agents/timeline_extraction_agent.md").read_text(encoding="utf-8")
         self.assertIn(module.CANONICAL_ENFORCEMENT["2"], v392_sample)
         self.assertIn(module.CANONICAL_ENFORCEMENT["4"], v394_sample)
 

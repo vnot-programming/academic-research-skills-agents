@@ -45,7 +45,7 @@ contract version bump in both consumers in the same commit.
 
 | task_family_id | pipeline_stage_ids (frozen mapping) | Pipeline anchor |
 |---|---|---|
-| `rq_formation` | `stage_0_socratic` | deep-research socratic / RQ Brief |
+| `rq_formation` | `stage_0_socratic` | academic-deep-research socratic / RQ Brief |
 | `retrieval` | `stage_1_corpus` | bibliography / corpus intake |
 | `methodology` | `stage_1_blueprint` | research_architect blueprint |
 | `synthesis` | `stage_1_synthesis` | synthesis_agent / INSIGHT collection |

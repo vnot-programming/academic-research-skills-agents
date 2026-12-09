@@ -14,7 +14,7 @@ drift before it can happen, mirroring check_v3_9_2_phase_boundary.py's 23/16 spl
 Three invariants:
 
   I1 — Roster size. The Bucket A roster is exactly 23 agents (20 B/C/D exempt = 43
-       records / 42 unique names per the classification table, sr-screener's four Bucket C
+       records / 42 unique names per the classification table, academic-sr-screener's four Bucket C
        agents included; the manifest covers the 23 Bucket A names only).
 
   I2 — Three-way name set equality. The set of:
@@ -47,17 +47,17 @@ MANIFEST_PATH = REPO_ROOT / "scripts" / "ars_phase_scope_manifest.json"
 # check_v3_9_2_phase_boundary.py's BUCKET_A_AGENTS — kept in lockstep by I1 (count) +
 # the symmetry of the two lints. If v3.9.x adds/removes a Bucket A agent, BOTH lists move.
 BUCKET_A_AGENT_FILES = [
-    # deep-research/agents/ (10)
-    "deep-research/agents/research_question_agent.md",
-    "deep-research/agents/research_architect_agent.md",
-    "deep-research/agents/bibliography_agent.md",
-    "deep-research/agents/source_verification_agent.md",
-    "deep-research/agents/synthesis_agent.md",
-    "deep-research/agents/timeline_extraction_agent.md",
-    "deep-research/agents/editor_in_chief_agent.md",
-    "deep-research/agents/ethics_review_agent.md",
-    "deep-research/agents/risk_of_bias_agent.md",
-    "deep-research/agents/meta_analysis_agent.md",
+    # academic-deep-research/agents/ (10)
+    "academic-deep-research/agents/research_question_agent.md",
+    "academic-deep-research/agents/research_architect_agent.md",
+    "academic-deep-research/agents/bibliography_agent.md",
+    "academic-deep-research/agents/source_verification_agent.md",
+    "academic-deep-research/agents/synthesis_agent.md",
+    "academic-deep-research/agents/timeline_extraction_agent.md",
+    "academic-deep-research/agents/editor_in_chief_agent.md",
+    "academic-deep-research/agents/ethics_review_agent.md",
+    "academic-deep-research/agents/risk_of_bias_agent.md",
+    "academic-deep-research/agents/meta_analysis_agent.md",
     # academic-paper/agents/ (7)
     "academic-paper/agents/literature_strategist_agent.md",
     "academic-paper/agents/structure_architect_agent.md",
@@ -77,13 +77,13 @@ BUCKET_A_AGENT_FILES = [
 
 # The 20 Bucket B/C/D agents that MUST NOT appear in the manifest.
 BUCKET_BCD_AGENT_FILES = [
-    "deep-research/agents/devils_advocate_agent.md",
-    "deep-research/agents/report_compiler_agent.md",
+    "academic-deep-research/agents/devils_advocate_agent.md",
+    "academic-deep-research/agents/report_compiler_agent.md",
     "academic-paper/agents/argument_builder_agent.md",
     "academic-paper/agents/visualization_agent.md",
-    "deep-research/agents/socratic_mentor_agent.md",
+    "academic-deep-research/agents/socratic_mentor_agent.md",
     "academic-paper/agents/socratic_mentor_agent.md",
-    "deep-research/agents/monitoring_agent.md",
+    "academic-deep-research/agents/monitoring_agent.md",
     "academic-paper/agents/revision_coach_agent.md",
     "academic-pipeline/agents/integrity_verification_agent.md",
     "academic-pipeline/agents/collaboration_depth_agent.md",
@@ -93,18 +93,18 @@ BUCKET_BCD_AGENT_FILES = [
     "academic-pipeline/agents/pipeline_orchestrator_agent.md",
     "academic-pipeline/agents/state_tracker_agent.md",
     "academic-paper-reviewer/agents/field_analyst_agent.md",
-    # Bucket C — sr-screener (screening phases outside the numbered phase-dir axis).
-    "sr-screener/agents/protocol_architect_agent.md",
-    "sr-screener/agents/screening_reviewer_agent.md",
-    "sr-screener/agents/qc_auditor_agent.md",
-    "sr-screener/agents/reporter_agent.md",
+    # Bucket C — academic-sr-screener (screening phases outside the numbered phase-dir axis).
+    "academic-sr-screener/agents/protocol_architect_agent.md",
+    "academic-sr-screener/agents/screening_reviewer_agent.md",
+    "academic-sr-screener/agents/qc_auditor_agent.md",
+    "academic-sr-screener/agents/reporter_agent.md",
 ]
 
-# Plugin-root agents/ mirrors whose source is NOT deep-research/agents/<same name>.
+# Plugin-root agents/ mirrors whose source is NOT academic-deep-research/agents/<same name>.
 # Keep in lockstep with MIRRORS in check_agents_mirror_sync.py; every name absent
-# here still maps to deep-research/agents/ and fails closed when unrostered.
+# here still maps to academic-deep-research/agents/ and fails closed when unrostered.
 MIRROR_SOURCE_OVERRIDES = {
-    "screening_reviewer_agent.md": "sr-screener/agents/screening_reviewer_agent.md",
+    "screening_reviewer_agent.md": "academic-sr-screener/agents/screening_reviewer_agent.md",
 }
 
 _NAME_RE = re.compile(r"^name:\s*(.+?)\s*$", re.MULTILINE)
@@ -173,16 +173,16 @@ def run_checks() -> list[str]:
     #     byte-identical COPIES of per-skill agent files — copies since #413 (relative
     #     symlinks broke Windows checkouts / zip installs); check_agents_mirror_sync.py
     #     pins the byte-equality. A mirror file introduces no new agent name: map it BY
-    #     NAME to its `deep-research/agents/...` source and check THAT against the roster.
+    #     NAME to its `academic-deep-research/agents/...` source and check THAT against the roster.
     #     A name with no rostered source still falls through to undeclared — the mapping
     #     is not an allowlist for anything dropped into `agents/`. LOAD-BEARING
-    #     assumption: every mirror sources from `deep-research/agents/<same name>`,
-    #     except the names listed in MIRROR_SOURCE_OVERRIDES (sr-screener's reviewer).
+    #     assumption: every mirror sources from `academic-deep-research/agents/<same name>`,
+    #     except the names listed in MIRROR_SOURCE_OVERRIDES (academic-sr-screener's reviewer).
     #     If a mirror of an agent living elsewhere is ever added, this rule and the
     #     MIRRORS roster in check_agents_mirror_sync.py would silently disagree — extend
     #     BOTH in lockstep (deliberately re-derived here, not imported:
     #     one-lint-one-invariant; the disagreement today fails CLOSED, pinned by the
-    #     non-deep-research-source negative test).
+    #     non-academic-deep-research-source negative test).
     #   * Anything else compares on the CANONICAL (resolved) workspace-relative path: a
     #     leftover symlink resolves to its rostered target (the pre-#413 shape, kept for
     #     generality), while a genuinely NEW standalone .md at any depth resolves to
@@ -204,7 +204,7 @@ def run_checks() -> list[str]:
             # agents/sub/agents/x.md is NOT a mirror (codex P2: remapping it
             # would fail open when its name collides with a rostered agent);
             # it falls through to the resolve path and flags as undeclared.
-            canon = MIRROR_SOURCE_OVERRIDES.get(md.name, f"deep-research/agents/{md.name}")
+            canon = MIRROR_SOURCE_OVERRIDES.get(md.name, f"academic-deep-research/agents/{md.name}")
         else:
             try:
                 canon = md.resolve().relative_to(REPO_ROOT).as_posix()

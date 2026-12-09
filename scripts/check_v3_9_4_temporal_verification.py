@@ -38,8 +38,8 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = REPO_ROOT / "shared/contracts/passport"
 
-BIBLIOGRAPHY_AGENT_PATH = REPO_ROOT / "deep-research/agents/bibliography_agent.md"
-BIBLIOGRAPHY_AGENT_SHA256 = "7d8f93dda16738b1fd66127148003222a40dc7191918a0c05cf059653ec82dea"  # #973 baseline: the Phase Boundary enforcement sentence states the write-scope guard's actual coverage condition; NO temporal/M6/M5 logic touched, ownership invariant intact. Previous accepted #916/#738/#660/#651/#548/#511 additions remain covered by the same rule.
+BIBLIOGRAPHY_AGENT_PATH = REPO_ROOT / "academic-deep-research/agents/bibliography_agent.md"
+BIBLIOGRAPHY_AGENT_SHA256 = "43bc7b772cd49152df2d0f7a3b63c277fd846d4c4c21c5ca2fed2d4faa5576c1"  # #973 baseline: the Phase Boundary enforcement sentence states the write-scope guard's actual coverage condition; NO temporal/M6/M5 logic touched, ownership invariant intact. Previous accepted #916/#738/#660/#651/#548/#511 additions remain covered by the same rule.
 
 
 def _validate(yaml_path: Path, schema_path: Path) -> list[str]:

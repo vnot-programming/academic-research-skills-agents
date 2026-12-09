@@ -46,7 +46,7 @@ test("real Pi runner handles structured prompts, legacy options and earlier over
         const runner = new ExtensionRunner(loaded.extensions, loaded.runtime, tempRoot, {}, {});
         const errors = [];
         runner.onError((error) => errors.push(error));
-        const names = ["deep-research", "academic-paper", "academic-paper-reviewer", "academic-pipeline"];
+        const names = ["academic-deep-research", "academic-paper", "academic-paper-reviewer", "academic-pipeline"];
         const options = {
           cwd: tempRoot,
           skills: [
@@ -54,7 +54,7 @@ test("real Pi runner handles structured prompts, legacy options and earlier over
               name, description: "ARS skill", filePath: resolve(repoRoot, name, "SKILL.md"),
               baseDir: resolve(repoRoot, name), source: "test",
             })),
-            { name: "deep-research", description: "Unrelated", filePath: "/missing/external/SKILL.md", baseDir: "/missing/external", source: "test" },
+            { name: "academic-deep-research", description: "Unrelated", filePath: "/missing/external/SKILL.md", baseDir: "/missing/external", source: "test" },
           ],
         };
         if (buildSystemPromptSections) options.sections = {};

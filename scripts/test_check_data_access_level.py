@@ -56,10 +56,10 @@ class TestLintScript(unittest.TestCase):
             _write_registered_fleet(root)
             _write_skill(
                 root,
-                "deep-research",
+                "academic-deep-research",
                 textwrap.dedent(
                     """\
-                    name: deep-research
+                    name: academic-deep-research
                     description: "test"
                     metadata:
                       version: "1.0"
@@ -77,10 +77,10 @@ class TestLintScript(unittest.TestCase):
             _write_registered_fleet(root)
             _write_skill(
                 root,
-                "deep-research",
+                "academic-deep-research",
                 textwrap.dedent(
                     """\
-                    name: deep-research
+                    name: academic-deep-research
                     description: "test"
                     metadata:
                       version: "1.0"
@@ -108,8 +108,8 @@ class TestLintScript(unittest.TestCase):
             _write_registered_fleet(root)
             _write_skill(
                 root,
-                "deep-research",
-                "name: deep-research\nmetadata: active\n",
+                "academic-deep-research",
+                "name: academic-deep-research\nmetadata: active\n",
             )
             result = _run(root)
             self.assertEqual(result.returncode, 1)
@@ -206,10 +206,10 @@ def test_unregistered_new_skill_fires(fixture_repo: Path) -> None:
 
 
 def test_pin_without_skill_dir_fires(fixture_repo: Path) -> None:
-    shutil.rmtree(fixture_repo / "deep-research")
+    shutil.rmtree(fixture_repo / "academic-deep-research")
     errors = run_all_checks(fixture_repo)
     assert any(
-        "deep-research" in e and "no top-level" in e for e in errors
+        "academic-deep-research" in e and "no top-level" in e for e in errors
     )
 
 

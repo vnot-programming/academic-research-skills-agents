@@ -8,9 +8,9 @@ import wrapper from "./wrapper.js";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const compatibilityMarker = "## Academic Research Skills compatibility for Pi";
-const arsSkillNames = ["deep-research", "academic-paper", "academic-paper-reviewer", "academic-pipeline"];
+const arsSkillNames = ["academic-deep-research", "academic-paper", "academic-paper-reviewer", "academic-pipeline"];
 const arsSkillLocations = arsSkillNames.map((name) => resolve(repoRoot, name, "SKILL.md"));
-const externalSkillLocation = "/example/external/deep-research/SKILL.md";
+const externalSkillLocation = "/example/external/academic-deep-research/SKILL.md";
 const escapeXml = (text) => text
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
@@ -27,7 +27,7 @@ const baseSystemPrompt = [
   "",
   "<available_skills>",
   ...arsSkillNames.map((name, index) => skillBlock(name, "ARS skill", arsSkillLocations[index])),
-  skillBlock("deep-research", "Unrelated skill with a colliding name", externalSkillLocation),
+  skillBlock("academic-deep-research", "Unrelated skill with a colliding name", externalSkillLocation),
   "</available_skills>",
 ].join("\n");
 
@@ -95,7 +95,7 @@ test("skill hiding does not cross into an adjacent skill block", () => {
     <name>${arsSkillNames[0]}</name>
     <description>ARS skill</description>
     <location>${arsSkillLocations[0]}</location></skill>`,
-    skillBlock("deep-research", "Unrelated skill", externalSkillLocation),
+    skillBlock("academic-deep-research", "Unrelated skill", externalSkillLocation),
     "</available_skills>",
   ].join("\n");
 
@@ -116,14 +116,14 @@ test("ordinary prompts hide ARS skills loaded through an XML-escaped symlink pat
     "",
     "<available_skills>",
     ...arsSkillNames.map((name, index) => skillBlock(name, "ARS skill", escapeXml(linkedLocations[index]))),
-    skillBlock("deep-research", "Unrelated missing skill", "/missing/deep-research/SKILL.md"),
+    skillBlock("academic-deep-research", "Unrelated missing skill", "/missing/academic-deep-research/SKILL.md"),
     "</available_skills>",
   ].join("\n");
 
   const result = runBeforeAgentStart(createHarness(), systemPrompt);
 
   for (const location of linkedLocations) assert.equal(result.includes(escapeXml(location)), false);
-  assert.equal(result.includes("/missing/deep-research/SKILL.md"), true);
+  assert.equal(result.includes("/missing/academic-deep-research/SKILL.md"), true);
 });
 
 test("/ars-* activates compatibility for the same agent run", () => {
@@ -234,7 +234,7 @@ function structuredOptions() {
   return {
     skills: [
       ...arsSkillNames.map((name, index) => ({ name, filePath: arsSkillLocations[index] })),
-      { name: "deep-research", filePath: externalSkillLocation },
+      { name: "academic-deep-research", filePath: externalSkillLocation },
     ],
     sections: { mcp_servers: "Keep the MCP server instructions." },
   };
@@ -256,7 +256,7 @@ test("structured inactive prompts filter package skills and preserve extension s
   const sections = options.sections;
   runStructuredBeforeAgentStart(createHarness(), options);
 
-  assert.deepEqual(options.skills, [{ name: "deep-research", filePath: externalSkillLocation }]);
+  assert.deepEqual(options.skills, [{ name: "academic-deep-research", filePath: externalSkillLocation }]);
   assert.equal(originalSkills.length, 5);
   assert.equal(options.sections, sections);
   assert.equal(options.sections.mcp_servers, "Keep the MCP server instructions.");
@@ -303,7 +303,7 @@ test("structured inactive filtering resolves symlinks and keeps missing or colli
   const options = structuredOptions();
   options.skills = [
     ...arsSkillNames.map((name) => ({ name, filePath: resolve(linkedRoot, name, "SKILL.md") })),
-    { name: "deep-research", filePath: externalSkillLocation },
+    { name: "academic-deep-research", filePath: externalSkillLocation },
     { name: "academic-paper", filePath: "/missing/academic-paper/SKILL.md" },
   ];
   runStructuredBeforeAgentStart(createHarness(), options);
@@ -323,7 +323,7 @@ test("stopping ARS removes its structured section but retains other extensions",
   runStructuredBeforeAgentStart(harness, options);
   assert.equal(options.sections.ars_compatibility, undefined);
   assert.equal(options.sections.mcp_servers, "Keep the MCP server instructions.");
-  assert.deepEqual(options.skills, [{ name: "deep-research", filePath: externalSkillLocation }]);
+  assert.deepEqual(options.skills, [{ name: "academic-deep-research", filePath: externalSkillLocation }]);
 });
 
 for (const active of [false, true]) {

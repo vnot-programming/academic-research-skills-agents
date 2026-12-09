@@ -82,7 +82,7 @@ lives or dies. A weak human baseline inflates an agent's apparent advantage.
   data privilege, not skill. Cross-references ground-truth isolation from v3.3.2.
 
 - **`skills_used`** (array, minItems 1): A benchmark running `academic-pipeline`
-  full-mode is not comparable to one running only `deep-research`. Both are ARS;
+  full-mode is not comparable to one running only `academic-deep-research`. Both are ARS;
   they're different scope claims.
 
 ### `metrics.scoring_independence`
@@ -171,7 +171,7 @@ or be apparent to any reader of the JSON.
 
 ## Future evolution
 
-Per-skill benchmark templates (a `deep-research`-specific template, an
+Per-skill benchmark templates (a `academic-deep-research`-specific template, an
 `academic-paper-reviewer`-specific template) are likely as v3.4 adds domain-specific
 evaluation protocols. The `cost_usd` field may split into `cost_usd_api` and
 `cost_usd_compute` once cloud execution costs become a factor. The

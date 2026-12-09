@@ -2,7 +2,7 @@
 """Chinese-language literature resolver client.
 
 Implements the lookup contract documented at
-`deep-research/references/chinese_literature_api_protocol.md`.
+`academic-deep-research/references/chinese_literature_api_protocol.md`.
 
 WHY THIS EXISTS (#595): `api.crossref.org` is ONE DOI registration agency (RA),
 not the DOI system. Real, resolvable Chinese-literature DOIs are registered with

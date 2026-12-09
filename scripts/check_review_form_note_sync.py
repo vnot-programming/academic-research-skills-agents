@@ -36,7 +36,7 @@ from _skill_lint import check_marker_copies  # noqa: E402
 
 CANONICAL = Path("shared/references/review_form_note.md")
 SURFACES = (
-    Path("deep-research/SKILL.md"),
+    Path("academic-deep-research/SKILL.md"),
     Path("academic-paper/SKILL.md"),
 )
 BEGIN = "<!-- review-form-note:begin -->"

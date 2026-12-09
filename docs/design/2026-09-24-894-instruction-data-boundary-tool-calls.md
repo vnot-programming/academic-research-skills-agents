@@ -99,7 +99,7 @@ Agents whose own lookups the block already covers: `source_verification_agent` a
 | The promotion entry gates (`scripts/cross_model_smoke_test.sh` and its Codex variant) | Health checks that send one fixed, known reference; not a path for manuscript data. |
 | `monitoring_agent` | It writes monitoring configurations and digest templates for the user to run; its Limitations say it cannot run monitoring itself or read full texts. Low consequence: advisory output. |
 | `research_architect_agent` | It records only the caller's declaration about a completed artifact; it has no shell and must not open the companion (#672). |
-| `intake_agent`, `visualization_agent`, `structure_architect_agent`, deep-research `socratic_mentor_agent`, `research_question_agent`, `state_tracker_agent`, `domain_reviewer_agent`, `devils_advocate_reviewer_agent` | Their keyword matches are output formats, citations of published work, or statements that no retrieval happens. None of them fetches third-party text itself. |
+| `intake_agent`, `visualization_agent`, `structure_architect_agent`, academic-deep-research `socratic_mentor_agent`, `research_question_agent`, `state_tracker_agent`, `domain_reviewer_agent`, `devils_advocate_reviewer_agent` | Their keyword matches are output formats, citations of published work, or statements that no retrieval happens. None of them fetches third-party text itself. |
 | The nine agents without a keyword match | No lookup in their task; their inputs are suite artifacts or the user's own text. |
 
 ## 5. The main session
@@ -151,7 +151,7 @@ assembled prompt.
 ## 8. Touch list
 
 - Agents: the five files in §4.1, and the plugin mirrors `agents/synthesis_agent.md`
-  and `agents/report_compiler_agent.md`, copied from their `deep-research/agents/`
+  and `agents/report_compiler_agent.md`, copied from their `academic-deep-research/agents/`
   sources.
 - `shared/cross_model_verification.md`: the copy inside the step-3 prompt.
 - Skills: the four `SKILL.md` files, and the whole-file lock on

@@ -10,7 +10,7 @@ reduction; only the socket is faked.
 
 **Every body here is fully synthetic.** They are authored from the publicly
 documented response shapes of the four upstreams — see
-`deep-research/references/chinese_literature_api_protocol.md`, which carries the
+`academic-deep-research/references/chinese_literature_api_protocol.md`, which carries the
 hand-verified live examples (re-verified 2026-07-27) these shapes are modelled
 on. Nothing in this directory contains a real record, a real person's name, or
 any credential.

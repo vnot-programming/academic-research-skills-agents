@@ -20,7 +20,7 @@ Pre-v3.7.3 passport entries lack `contamination_signals`. Without a backfill too
 ## 2. Spec anchors (frozen, do not re-litigate)
 
 - §3.2 Signal 1: `year >= 2024 AND venue ∈ {arXiv, bioRxiv, medRxiv, SSRN, Research Square, Preprints.org, ChemRxiv, EarthArXiv, OSF Preprints, TechRxiv}` (10-server closed list)
-- §3.2 Signal 2: SS API lookup per `deep-research/references/semantic_scholar_api_protocol.md`; OMIT field on `obtained_via=manual` (exemption); OMIT field on API degradation (absence ≠ negative confirmation)
+- §3.2 Signal 2: SS API lookup per `academic-deep-research/references/semantic_scholar_api_protocol.md`; OMIT field on `obtained_via=manual` (exemption); OMIT field on API degradation (absence ≠ negative confirmation)
 - §3.2 emission rules: emit object with both fields `false` when computed-and-clean; emit partial object when only one signal computable; never set `semantic_scholar_unmatched: false` on API degradation
 - Schema cross-field rules: 4 `allOf` branches already cover (a) manual + semantic_scholar_unmatched present = INVALID; (b) preprint_post_llm_inflection=true + year<2024 = INVALID
 
@@ -128,7 +128,7 @@ Pure additive — existing v3.7.3 ingest-time entries (which don't carry this fi
 
 | File | Reason |
 |---|---|
-| `deep-research/agents/bibliography_agent.md` | v3.7.3 spec frozen; ingest-time computation unchanged |
+| `academic-deep-research/agents/bibliography_agent.md` | v3.7.3 spec frozen; ingest-time computation unchanged |
 | `academic-pipeline/agents/pipeline_orchestrator_agent.md` | Finalizer behavior unchanged; migration is offline |
 | Existing `scripts/adapters/*` | Adapters produce ingest-time entries; migration is downstream |
 

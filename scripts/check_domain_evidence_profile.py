@@ -17,7 +17,7 @@ REPO_ROOT = Path.cwd()
 INTAKE = REPO_ROOT / "academic-paper" / "agents" / "intake_agent.md"
 PROFILES = REPO_ROOT / "academic-paper" / "references" / "domain_evidence_profiles.md"
 CONSUMER = REPO_ROOT / "academic-paper" / "agents" / "literature_strategist_agent.md"
-SQH = REPO_ROOT / "deep-research" / "references" / "source_quality_hierarchy.md"
+SQH = REPO_ROOT / "academic-deep-research" / "references" / "source_quality_hierarchy.md"
 
 SHIP_ENUM = ("general_social_science", "cs_ml", "humanities_interpretive", "unknown_user_defined")
 RESERVED = ("clinical", "wet_lab", "materials_physics", "legal_case_based", "education")
@@ -266,7 +266,7 @@ def check_c5() -> list[str]:
 def check_c6() -> list[str]:
     """R-5 leak guard: source_quality_hierarchy.md NOT modified by #259.
 
-    INVARIANT 9 requires the deep-research file to stay substance-identical. A
+    INVARIANT 9 requires the academic-deep-research file to stay substance-identical. A
     no-leaked-heading + heading-present check is too weak — editing the 6 table
     rows would pass. So we pin the `## Field-Specific Adjustments` block by
     SHA-256 against a baseline captured at plan time (the block is read-only for
@@ -275,7 +275,7 @@ def check_c6() -> list[str]:
     a conscious, reviewed act rather than a silent #259 leak. The digest below is
     pinned to the current repo state; since #259 does not touch this file, a clean
     implementation matches it as-is (no implementer action needed unless the
-    deep-research table legitimately changes for an unrelated reason).
+    academic-deep-research table legitimately changes for an unrelated reason).
     """
     import hashlib
     f: list[str] = []
@@ -295,7 +295,7 @@ def check_c6() -> list[str]:
     # Pinned digest of the normalized Field-Specific Adjustments block as it
     # stands at plan time (#259 does NOT touch this file — INVARIANT 9 — so this
     # value is stable for a clean implementation). If a future, unrelated change
-    # to deep-research's table is ever intentional, the implementer recomputes
+    # to academic-deep-research's table is ever intentional, the implementer recomputes
     # and updates this constant IN THE SAME COMMIT — making the edit a conscious,
     # reviewed act rather than a silent #259 leak. Recompute with the same
     # _heading_range + per-line rstrip normalization used above.
@@ -304,7 +304,7 @@ def check_c6() -> list[str]:
         f.append(
             f"C6: Field-Specific Adjustments block changed (R-5 violation): "
             f"got {digest}, expected {EXPECTED_FSA_SHA256}. #259 must not edit "
-            f"deep-research; if this change is intentional and unrelated, update "
+            f"academic-deep-research; if this change is intentional and unrelated, update "
             f"the pin in the same commit."
         )
     return f
@@ -373,7 +373,7 @@ def check_c8() -> list[str]:
     Unlike C1-C7 (documentation-surface presence), this check inspects a
     control-flow BOUND. The original directive
     `Execute the original Phase 0 full interview flow (Step 1-11).` bounded the
-    most common full-mode entry (a fresh paper with no deep-research handoff) at
+    most common full-mode entry (a fresh paper with no academic-deep-research handoff) at
     Step 11, orphaning the Step-12 profile producer: an agent following it stops
     at Step 11, never writes the PCR `Domain Evidence Profile` row, and the
     consumer silently takes the `[NO-PROFILE-NEUTRAL]` fallback — the feature

@@ -14,7 +14,7 @@ Passports are already the pipeline's only input port. If your previous paper was
 
 ## 2. Surface your own prior limitations as Socratic input
 
-The highest-value cross-paper carry is usually not the bibliography — it is the **Limitations section and the unresolved reviewer points** from the last paper. Bring them to RQ incubation (deep-research socratic mode) as material *you* supply:
+The highest-value cross-paper carry is usually not the bibliography — it is the **Limitations section and the unresolved reviewer points** from the last paper. Bring them to RQ incubation (academic-deep-research socratic mode) as material *you* supply:
 
 - Paste the prior limitations / reviewer comments and say what you think they imply. The Socratic mentor asks about *your* reading of them — gap-value, decision-impact, feasibility — exactly as it does for any scholar-supplied material.
 - ARS will **not** derive next-RQ candidates from your prior paper. That is the advisory-not-generation line (Kong L2, [design lesson](design/2026-06-08-kong-255-l2-advisory-not-generation.md)): it may surface patterns in what you wrote and ask; it must never propose, substitute, rank, expand, or select research questions for you. The next question stays authored by you.

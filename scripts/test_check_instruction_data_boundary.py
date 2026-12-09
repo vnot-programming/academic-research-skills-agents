@@ -21,8 +21,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKER = REPO_ROOT / "scripts" / "check_instruction_data_boundary.py"
 
 AUTHORITATIVE_REL = "shared/ground_truth_isolation_pattern.md"
-AGENT_REL = "deep-research/agents/source_verification_agent.md"
-AGENT2_REL = "deep-research/agents/bibliography_agent.md"
+AGENT_REL = "academic-deep-research/agents/source_verification_agent.md"
+AGENT2_REL = "academic-deep-research/agents/bibliography_agent.md"
 AGENT3_REL = "academic-paper/agents/revision_coach_agent.md"
 # #890 dispatch and passport-import surfaces.
 AGENTS_890_RELS = (
@@ -32,33 +32,33 @@ AGENTS_890_RELS = (
     "academic-paper/agents/literature_strategist_agent.md",
     "academic-paper-reviewer/agents/field_analyst_agent.md",
     "academic-paper-reviewer/agents/editorial_synthesizer_agent.md",
-    "deep-research/agents/risk_of_bias_agent.md",
-    "deep-research/agents/timeline_extraction_agent.md",
-    "deep-research/agents/editor_in_chief_agent.md",
-    "deep-research/agents/devils_advocate_agent.md",
-    "deep-research/agents/ethics_review_agent.md",
+    "academic-deep-research/agents/risk_of_bias_agent.md",
+    "academic-deep-research/agents/timeline_extraction_agent.md",
+    "academic-deep-research/agents/editor_in_chief_agent.md",
+    "academic-deep-research/agents/devils_advocate_agent.md",
+    "academic-deep-research/agents/ethics_review_agent.md",
     "shared/agents/compliance_agent.md",
 )
 # #894 receivers that read third-party text through their own tool calls.
 AGENTS_894_RELS = (
     "academic-paper/agents/formatter_agent.md",
     "academic-paper/agents/citation_compliance_agent.md",
-    "deep-research/agents/synthesis_agent.md",
+    "academic-deep-research/agents/synthesis_agent.md",
     "academic-paper/agents/draft_writer_agent.md",
-    "deep-research/agents/report_compiler_agent.md",
+    "academic-deep-research/agents/report_compiler_agent.md",
 )
 # #894 main-session home: the four SKILL.md files.
 SKILLS_894_RELS = (
     "academic-paper/SKILL.md",
     "academic-paper-reviewer/SKILL.md",
     "academic-pipeline/SKILL.md",
-    "deep-research/SKILL.md",
+    "academic-deep-research/SKILL.md",
 )
-# sr-screener: the reviewer subagent that reads record text, and the skill's
+# academic-sr-screener: the reviewer subagent that reads record text, and the skill's
 # SKILL.md (main-session home for quick mode).
 SR_SCREENER_RELS = (
-    "sr-screener/SKILL.md",
-    "sr-screener/agents/screening_reviewer_agent.md",
+    "academic-sr-screener/SKILL.md",
+    "academic-sr-screener/agents/screening_reviewer_agent.md",
 )
 # Listed here, not imported from the checker, so dropping a file from the
 # checker's HOTSPOT_AGENTS makes its parametrized cases below fail.

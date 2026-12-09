@@ -230,7 +230,7 @@ You: "status"
 - **English** — ユーザーが英語で書く場合のデフォルト
 - 学術論文用のバイリンガル要旨（中国語 + 英語）
 
-> **異なる言語を使用していますか?** ソクラテスモード（deep-research）と Plan モード（academic-paper）は **意図ベースのアクティベーション** を使用します — リクエストの意味を検出し、特定のキーワードではありません。これは **どの言語でも** 変更なしで動作することを意味します。
+> **異なる言語を使用していますか?** ソクラテスモード（academic-deep-research）と Plan モード（academic-paper）は **意図ベースのアクティベーション** を使用します — リクエストの意味を検出し、特定のキーワードではありません。これは **どの言語でも** 変更なしで動作することを意味します。
 >
 > ただし、一般的な `Trigger Keywords` セクション（スキルがそもそも有効化されるかを決定する）は依然として英語と繁體中文のキーワードを列挙しています。あなたの言語でスキルが確実に有効化されない場合、各 `SKILL.md` ファイルの `### Trigger Keywords` セクションにあなたの言語のキーワードを追加してマッチング信頼度を向上させることができます。
 
@@ -275,7 +275,7 @@ You: "status"
 
 ### SR-Screener（v1.0.0）
 
-`deep-research`（問い、プロトコル、検索）と `academic-paper`（レビュー論文の執筆）の間を担う 4 エージェントの文献スクリーニング。モード: protocol、quick、pilot、ta-screen、ft-screen、adjudicate、audit、report。盲検化された 2 つのレビュアー subagent（Read と Grep のみ）がユーザー確定済みのプロトコルで全レコードを判定し、第三レビュアーが「進める vs. 除外」の不一致を裁定します。標準ライブラリのみの Python スクリプトが RIS / PubMed .nbib / Web of Science / CSV エクスポートの解析、重複除去、バッチ化、統合を行い、スクリーニングログ、RIS グループ、PRISMA 2020 の数値、`[TO COMPLETE]` 欄付きの方法セクション草稿、`literature_corpus[]` ファイルを生成します。エージェントが従うルール（実行時の保証ではありません）: ユーザーがプロトコルを確定するまでスクリーニングしない、失敗した呼び出しを既定の「除外」にしない、数値を報告する前にレビューチームが判定を確認する。詳細は [`sr-screener/SKILL.md`](sr-screener/SKILL.md)。
+`academic-deep-research`（問い、プロトコル、検索）と `academic-paper`（レビュー論文の執筆）の間を担う 4 エージェントの文献スクリーニング。モード: protocol、quick、pilot、ta-screen、ft-screen、adjudicate、audit、report。盲検化された 2 つのレビュアー subagent（Read と Grep のみ）がユーザー確定済みのプロトコルで全レコードを判定し、第三レビュアーが「進める vs. 除外」の不一致を裁定します。標準ライブラリのみの Python スクリプトが RIS / PubMed .nbib / Web of Science / CSV エクスポートの解析、重複除去、バッチ化、統合を行い、スクリーニングログ、RIS グループ、PRISMA 2020 の数値、`[TO COMPLETE]` 欄付きの方法セクション草稿、`literature_corpus[]` ファイルを生成します。エージェントが従うルール（実行時の保証ではありません）: ユーザーがプロトコルを確定するまでスクリーニングしない、失敗した呼び出しを既定の「除外」にしない、数値を報告する前にレビューチームが判定を確認する。詳細は [`academic-sr-screener/SKILL.md`](academic-sr-screener/SKILL.md)。
 
 ---
 
@@ -293,19 +293,19 @@ You: "status"
 
 ### 何を変更したか（v3.0）
 
-**Devil's Advocate — 譲歩閾値プロトコル**（`deep-research` + `academic-paper-reviewer`）
+**Devil's Advocate — 譲歩閾値プロトコル**（`academic-deep-research` + `academic-paper-reviewer`）
 - DA は応答前にすべての反論を 1-5 スケールでスコアリングする必要があります
 - 譲歩はスコア ≥4（反論が証拠とともに核心攻撃に直接対処）でのみ許可
 - スコア ≤3: ポジションを保持し、元の攻撃を再述
 - アンチシコファンシールール: 連続譲歩なし、譲歩率追跡、各チェックポイント後のフレームロック検出
 
-**Socratic Mentor — 意図検出層**（`deep-research`）
+**Socratic Mentor — 意図検出層**（`academic-deep-research`）
 - 対話開始時と 3 ターンごとにユーザー意図を探索的 vs. 目標指向に分類
 - 探索モード: 自動収束を無効化、最大ラウンドを 60 に引き上げ、「まとめましょうか?」プロンプトを禁止
 - 目標指向モード: 標準の収束動作
 - 早期終了防止ルール: 探索モードでは、ユーザーが停止のタイミングを決定
 
-**Socratic Mentor — 対話健全性インジケーター**（`deep-research`）
+**Socratic Mentor — 対話健全性インジケーター**（`academic-deep-research`）
 - 5 ターンごとに 3 次元でサイレント自己評価: 持続的同意、対立回避、早期収束
 - 同意パターンが検出されると、挑戦的な質問を自動注入
 - ユーザーには不可視（ゲーミング防止のため）、ただしポストセッションレビュー用のログ利用可能

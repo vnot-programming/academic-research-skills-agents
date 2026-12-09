@@ -70,10 +70,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # reviewed against the #528 resolutions.
 # ---------------------------------------------------------------------------
 CONTENT_LOCKS = {
-    "academic-pipeline/SKILL.md": "5ac4493f5e7cadc42748cfa3f016aa7ff6a35ebd736d2b4f817a9269efe4ed47",
-    "academic-pipeline/agents/pipeline_orchestrator_agent.md": "856590701c76b12347d0709d713d6f1a281841dfa26ad9a9e8f8ba0232b56d87",
-    "academic-pipeline/agents/state_tracker_agent.md": "787b994b727235451ca885f5be51ce3590dca9fd7134c66f38ba6ac4287eca26",
-    "academic-pipeline/references/pipeline_state_machine.md": "50135e9240aa34b0e26362e7744c421dad754491024e63acd099b28f33987ef2",
+    "academic-pipeline/SKILL.md": "661b31742979f70c84fc1e7f0f57afae564490537a4548b3c0f3e9251e0c5ccd",
+    "academic-pipeline/agents/pipeline_orchestrator_agent.md": "d00dd75f57b4128b5afa8d20c918cc7e09b2ddc2a5633295bac1a8ae89d9ae34",
+    "academic-pipeline/agents/state_tracker_agent.md": "8fb2437f141dca6c9eba19972f5ddd8cc15600155e2927d06be5f7cc54c194d0",
+    "academic-pipeline/references/pipeline_state_machine.md": "869f357a36e38aa67fbd28664754dd02b87c6e7c1abd4284b0ef3f0de4362f47",
     "academic-pipeline/references/process_summary_protocol.md": "7d08bb1af9d53cfff2b43546ee21df7f3b5131c4f4bf72259b83c1de10b114f4",
 }
 
@@ -84,7 +84,7 @@ PROTO = "academic-pipeline/references/process_summary_protocol.md"
 
 # --- Invariant 1: Methodology Blueprint on all three Stage 1→2 surfaces ---
 INV1_FRAGMENTS = {
-    SKILL: "Stage 1  --> 2: deep-research handoff (RQ Brief + Methodology Blueprint + Bibliography + Synthesis)",
+    SKILL: "Stage 1  --> 2: academic-deep-research handoff (RQ Brief + Methodology Blueprint + Bibliography + Synthesis)",
     SM: "| checkpoint | Stage 2 | User confirms | handoff RQ Brief + Methodology Blueprint + Bibliography + Synthesis |",
     ORCH: "| Stage 1 -> 2 | RQ Brief, Methodology Blueprint, Annotated Bibliography, Synthesis Report |",
 }
@@ -260,7 +260,7 @@ TRACKER_GLOBAL_COMPLETED = "- `completed`"
 TRACKER_PREREQ_STAGE6_ROW = "| Stage 6 | None (Final Paper already delivered at Stage 5) |"
 # The skip-command validator only honors explicitly-skippable stages — the
 # decline path requires Stage 6 on the skippable list (codex round-8 P1).
-ORCH_SKIPPABLE_PIN = "- Skippable: Stage 1 (deep-research, if user provides own bibliography), Stage 4' (re-revise, if accepted), Stage 6 (process summary — declined at the Stage 5 completion checkpoint; marked `skipped`, pipeline still terminates `completed`)"
+ORCH_SKIPPABLE_PIN = "- Skippable: Stage 1 (academic-deep-research, if user provides own bibliography), Stage 4' (re-revise, if accepted), Stage 6 (process summary — declined at the Stage 5 completion checkpoint; marked `skipped`, pipeline still terminates `completed`)"
 # Both sides of the skip classification are pinned as complete lines — adding
 # Stage 6 to the non-skippable side would otherwise stay green while
 # contradicting the skippable declaration (codex round-9 P1).

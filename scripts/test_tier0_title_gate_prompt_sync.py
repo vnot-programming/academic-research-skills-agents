@@ -29,9 +29,9 @@ import pytest
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-AGENT = REPO_ROOT / "deep-research" / "agents" / "source_verification_agent.md"
+AGENT = REPO_ROOT / "academic-deep-research" / "agents" / "source_verification_agent.md"
 PROTOCOL = (
-    REPO_ROOT / "deep-research" / "references" / "semantic_scholar_api_protocol.md"
+    REPO_ROOT / "academic-deep-research" / "references" / "semantic_scholar_api_protocol.md"
 )
 
 TITLE_FORMS = (
@@ -252,7 +252,7 @@ S2_FAILURE_ROW = (
 SIBLING_PROTOCOLS = (
     {
         "name": "openalex",
-        "relative": "deep-research/references/openalex_api_protocol.md",
+        "relative": "academic-deep-research/references/openalex_api_protocol.md",
         "client": "openalex_client.py",
         "year_source": "The client reads the year from `publication_year`.",
         "generic": (
@@ -276,7 +276,7 @@ SIBLING_PROTOCOLS = (
     },
     {
         "name": "crossref",
-        "relative": "deep-research/references/crossref_api_protocol.md",
+        "relative": "academic-deep-research/references/crossref_api_protocol.md",
         "client": "crossref_client.py",
         "year_source": (
             "The client reads `date-parts[0][0]` from `issued`, then `published-print`, "
@@ -303,7 +303,7 @@ SIBLING_PROTOCOLS = (
     },
     {
         "name": "arxiv",
-        "relative": "deep-research/references/arxiv_api_protocol.md",
+        "relative": "academic-deep-research/references/arxiv_api_protocol.md",
         "client": "arxiv_client.py",
         "year_source": "The client reads the year from the leading four digits of `<published>`.",
         "generic": (

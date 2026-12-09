@@ -47,7 +47,7 @@ ALL_THREE_FIELDS_CLAUSE = "all three fields, the envelope grammar rejects a bare
 OWNER_CORRELATION_CLAUSE = "a `correlation_id` you choose"
 OWNER_DECISION_HEADER_CLAUSE = "`owner_decision` header"
 OWNERS = {
-    "deep-research/agents/research_architect_agent.md": (
+    "academic-deep-research/agents/research_architect_agent.md": (
         "`checkpoint_kind: design_freeze`",
         f"`owner_agent: {cmh.EXPECTED_OWNERS['design_freeze']}`",
         OWNER_CORRELATION_CLAUSE,

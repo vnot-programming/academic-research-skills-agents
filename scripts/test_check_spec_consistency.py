@@ -896,7 +896,7 @@ _SKILL_FIXTURES = {
     "academic-pipeline": ("3.12.0", "2026-06-08"),
     "academic-paper": ("3.2.0", "2026-06-01"),
     "academic-paper-reviewer": ("1.10.0", "2026-06-01"),
-    "deep-research": ("2.9.4", "2026-05-18"),
+    "academic-deep-research": ("2.9.4", "2026-05-18"),
 }
 
 
@@ -975,19 +975,19 @@ class TestSkillVersionTableConsistency(unittest.TestCase):
 
     def test_table_version_drift_fails(self) -> None:
         """A version (not date) drift between frontmatter and table also fails — for a third
-        skill (deep-research) to prove the check is not reviewer-specific."""
+        skill (academic-deep-research) to prove the check is not reviewer-specific."""
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             csc.ROOT = root
             _write_skill_fixtures(
-                root, overrides={"deep-research": {"tbl_ver": "2.9.3"}}
+                root, overrides={"academic-deep-research": {"tbl_ver": "2.9.3"}}
             )
 
             csc.check_skill_version_blocks()
 
             self.assertTrue(
                 any(
-                    "deep-research/SKILL.md" in e and "2.9.4" in e and "2.9.3" in e
+                    "academic-deep-research/SKILL.md" in e and "2.9.4" in e and "2.9.3" in e
                     for e in csc.ERRORS
                 ),
                 msg=f"expected frontmatter↔table version drift error in: {csc.ERRORS!r}",

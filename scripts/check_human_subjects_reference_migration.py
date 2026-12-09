@@ -17,12 +17,12 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-IRB_REFERENCE = Path("deep-research/references/irb_decision_tree.md")
-ETHICS_CHECKLIST = Path("deep-research/references/ethics_checklist.md")
+IRB_REFERENCE = Path("academic-deep-research/references/irb_decision_tree.md")
+ETHICS_CHECKLIST = Path("academic-deep-research/references/ethics_checklist.md")
 TERMINOLOGY_GLOSSARY = Path("shared/references/irb_terminology_glossary.md")
-DEEP_RESEARCH_SKILL = Path("deep-research/SKILL.md")
-ETHICS_AGENT = Path("deep-research/agents/ethics_review_agent.md")
-ARCHITECT_AGENT = Path("deep-research/agents/research_architect_agent.md")
+DEEP_RESEARCH_SKILL = Path("academic-deep-research/SKILL.md")
+ETHICS_AGENT = Path("academic-deep-research/agents/ethics_review_agent.md")
+ARCHITECT_AGENT = Path("academic-deep-research/agents/research_architect_agent.md")
 ARCHITECT_MIRROR = Path("agents/research_architect_agent.md")
 REGISTRY = Path("shared/human_subjects_authority_registry.json")
 

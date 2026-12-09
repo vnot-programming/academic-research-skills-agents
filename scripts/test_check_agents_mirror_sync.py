@@ -127,7 +127,7 @@ def test_missing_source_fails(tmp_path):
 # --- roster shape ---------------------------------------------------------------
 
 def test_roster_is_the_four_plugin_agents():
-    # v3.7.0 Phase 2.1 shipped the three deep-research agents; sr-screener
+    # v3.7.0 Phase 2.1 shipped the three academic-deep-research agents; academic-sr-screener
     # added its reviewer subagent. A roster edit is a deliberate
     # plugin-surface change, not drift.
     assert set(MIRRORS) == {
@@ -137,6 +137,6 @@ def test_roster_is_the_four_plugin_agents():
         "agents/screening_reviewer_agent.md",
     }
     assert MIRRORS["agents/screening_reviewer_agent.md"] == (
-        "sr-screener/agents/screening_reviewer_agent.md")
-    assert all(s.startswith("deep-research/agents/") for m, s in MIRRORS.items()
+        "academic-sr-screener/agents/screening_reviewer_agent.md")
+    assert all(s.startswith("academic-deep-research/agents/") for m, s in MIRRORS.items()
                if m != "agents/screening_reviewer_agent.md")

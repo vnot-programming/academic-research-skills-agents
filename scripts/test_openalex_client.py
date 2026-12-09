@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for OpenAlex client per deep-research/references/openalex_api_protocol.md."""
+"""Tests for OpenAlex client per academic-deep-research/references/openalex_api_protocol.md."""
 from __future__ import annotations
 
 import http.client

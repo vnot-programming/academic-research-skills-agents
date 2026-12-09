@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lint: plugin-root agents/ mirrors stay byte-identical REAL files (#413).
 
-agents/ held relative symlinks into deep-research/agents/ from v3.7.0 Phase
+agents/ held relative symlinks into academic-deep-research/agents/ from v3.7.0 Phase
 2.1 until #413: on Windows checkouts without developer mode / `core.symlinks`,
 and in zip-download installs, a relative symlink materialises as a one-line
 text file containing the link path — silently breaking the three plugin
@@ -20,12 +20,12 @@ Invariants:
   2. Every mirror is a regular file, never a symlink — the #413 regression.
      Checked before byte-equality (a symlink byte-matches its own target).
   3. Every mirror is byte-identical to its canonical source. To change an
-     agent: edit the SOURCE under deep-research/agents/, then re-copy
+     agent: edit the SOURCE under academic-deep-research/agents/, then re-copy
      (`cp <source> <mirror>`). Never edit the mirror.
 
 Related: check_version_consistency.py invariant 8 excludes agents/ from the
 unique-agent count, and check_v3_10_134_write_scope.py I5 maps agents/ files
-back to their deep-research sources — both rely on THIS lint pinning the
+back to their academic-deep-research sources — both rely on THIS lint pinning the
 mirror set to byte-identical aliases.
 """
 from __future__ import annotations
@@ -39,13 +39,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # of agents/*.md (invariant 1).
 MIRRORS = {
     "agents/report_compiler_agent.md":
-        "deep-research/agents/report_compiler_agent.md",
+        "academic-deep-research/agents/report_compiler_agent.md",
     "agents/research_architect_agent.md":
-        "deep-research/agents/research_architect_agent.md",
+        "academic-deep-research/agents/research_architect_agent.md",
     "agents/synthesis_agent.md":
-        "deep-research/agents/synthesis_agent.md",
+        "academic-deep-research/agents/synthesis_agent.md",
     "agents/screening_reviewer_agent.md":
-        "sr-screener/agents/screening_reviewer_agent.md",
+        "academic-sr-screener/agents/screening_reviewer_agent.md",
 }
 
 

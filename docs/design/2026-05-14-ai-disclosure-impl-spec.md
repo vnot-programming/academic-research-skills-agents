@@ -64,7 +64,7 @@ This terminology mapping is **load-bearing** for the test design: ARS lint valid
 |---|---|
 | `shared/contracts/passport/literature_corpus_entry.schema.json` | §4.1 #1 — G1 no-add |
 | `shared/handoff_schemas.md` | §4.1 #2 — Schema 9 fields used as-is |
-| `deep-research/agents/bibliography_agent.md` | §4.1 #3 — no entry-level disclosure to emit |
+| `academic-deep-research/agents/bibliography_agent.md` | §4.1 #3 — no entry-level disclosure to emit |
 | `academic-paper/agents/literature_strategist_agent.md` | §4.1 #3 — no entry-level disclosure to emit |
 | `scripts/check_ai_disclosure_schema.py` | §4.1 #4 — not created (no schema to validate) |
 | Any migration tooling | §4.1 #5 — no migration needed |

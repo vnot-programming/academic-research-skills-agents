@@ -29,16 +29,16 @@ derivation-backed under the dirtiest-input rule:
   dispatch (post-Gate-2.5) — Stage 3' re-review consumes a freshly
   revised manuscript before Stage 4.5 — and the rule quantifies over
   ALL entry paths.
-- `deep-research: raw` — #773 re-affirmed on its inputs: raw user
+- `academic-deep-research: raw` — #773 re-affirmed on its inputs: raw user
   queries and unverified web/database search results are its core
   intake. A ceiling argument additionally applies (`raw` is the
   dirtiest value, so no re-derivation could move it further).
-- `sr-screener: raw` — derived at the skill's addition. Every mode
+- `academic-sr-screener: raw` — derived at the skill's addition. Every mode
   ingests third-party bibliographic records (database exports, pasted
   abstracts) or full-text PDFs, and `protocol` mode ingests the user's
   unvetted proposal or registry text; none of it passes an integrity
   gate before the reviewers read it. Same ceiling argument as
-  deep-research.
+  academic-deep-research.
 
 Changing any pin must be a deliberate, reviewed re-application of the rule,
 and a new top-level skill must be registered here before it passes.
@@ -63,8 +63,8 @@ EXPECTED_LEVELS = {
     "academic-paper": "raw",
     "academic-paper-reviewer": "raw",
     "academic-pipeline": "raw",
-    "deep-research": "raw",
-    "sr-screener": "raw",
+    "academic-deep-research": "raw",
+    "academic-sr-screener": "raw",
 }
 
 # The pins themselves must stay inside the closed vocabulary.
