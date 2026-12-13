@@ -7,7 +7,7 @@
 
 > **포크 안내:** [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents)에서 유지 관리됩니다([Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) 포크, CC BY-NC 4.0). **Scopus Search API 클라이언트(`scripts/scopus_client.py`)**, **Scopus 대상 저널 탐색 스킬(`academic-journal-finder`) + Stdio MCP 서버(`scripts/scopus_journal_finder_mcp.py`)** 확장을 포함하며 Web of Science, ERIC, IEEE, PubMed 연동을 확장할 예정입니다. 후원은 [Saweria](https://saweria.co/vnot01)에서 가능합니다.
 
-[English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md)
+[English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md) | [Bahasa Indonesia](README.id-ID.md) | [ภาษาไทย](README.th-TH.md)
 
 학술 연구를 위한 Claude Code 통합 스킬 모음으로, 연구 설계부터 논문 작성·검토·출판 준비까지의 전체 워크플로를 지원합니다.
 

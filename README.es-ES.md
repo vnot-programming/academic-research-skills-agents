@@ -7,7 +7,7 @@
 
 > **Nota del fork:** Mantenido en [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) (fork de [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills), CC BY-NC 4.0) con extensiones para la **API de búsqueda de Scopus (`scripts/scopus_client.py`)**, la skill **Buscador de revistas objetivo de Scopus (`academic-journal-finder`) + servidor MCP Stdio (`scripts/scopus_journal_finder_mcp.py`)** e integraciones planificadas para Web of Science, ERIC, IEEE y PubMed. Apoya este fork en [Saweria](https://saweria.co/vnot01).
 
-[English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [한국어](README.ko-KR.md) | [Português](README.pt-BR.md)
+[English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [한국어](README.ko-KR.md) | [Português](README.pt-BR.md) | [Bahasa Indonesia](README.id-ID.md) | [ภาษาไทย](README.th-TH.md)
 
 Un conjunto completo de skills para Claude Code dedicadas a la investigación académica, que cubre todo el flujo desde la investigación hasta la publicación.
 

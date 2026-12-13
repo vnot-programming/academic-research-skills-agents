@@ -7,7 +7,7 @@
 
 > **フォークに関するお知らせ:** [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) で保守されています（[Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) の CC BY-NC 4.0 フォーク）。**Scopus Search API クライアント（`scripts/scopus_client.py`）**、**Scopus 対象ジャーナル探索スキル（`academic-journal-finder`）＋ Stdio MCP サーバー（`scripts/scopus_journal_finder_mcp.py`）**を追加しており、Web of Science・ERIC・IEEE・PubMed 連携を拡張予定です。支援は [Saweria](https://saweria.co/vnot01) から。
 
-[English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md)
+[English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md) | [Bahasa Indonesia](README.id-ID.md) | [ภาษาไทย](README.th-TH.md)
 
 学術研究のための Claude Code スキル統合スイート。研究から論文公開までの全工程をカバーします。
 

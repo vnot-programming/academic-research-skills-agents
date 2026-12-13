@@ -7,7 +7,7 @@
 
 > **分支說明：** 本倉庫維護於 [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents)（分支自 [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)，採 CC BY-NC 4.0 授權），新增 **Scopus 檢索 API 用戶端（`scripts/scopus_client.py`）**、**Scopus 目標期刊檢索技能（`academic-journal-finder`）+ Stdio MCP 伺服器（`scripts/scopus_journal_finder_mcp.py`）**，並規劃擴展 Web of Science、ERIC、IEEE、PubMed 等資料庫整合。歡迎透過 [Saweria](https://saweria.co/vnot01) 支持此分支。
 
-[English](README.md) | [简体中文版](README.zh-CN.md) | [日本語版](README.ja-JP.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md)
+[English](README.md) | [简体中文版](README.zh-CN.md) | [日本語版](README.ja-JP.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md) | [Bahasa Indonesia](README.id-ID.md) | [ภาษาไทย](README.th-TH.md)
 
 一套完整的學術研究 Claude Code 技能包，涵蓋從研究到論文出版的全流程。
 
