@@ -9,7 +9,7 @@
     {
       "name": "academic-research-skills",
       "source": "./",
-      "description": "6 skills + 38 modes + Material Passport pipeline. Includes v3.6.7 cross-model audit gate and v3.6.8 generator-evaluator contract.",
+      "description": "7 skills + 43 modes + Material Passport pipeline. Includes v3.6.7 cross-model audit gate and v3.6.8 generator-evaluator contract.",
       "version": "3.24.5",
       "license": "CC-BY-NC-4.0",
       "skills": [
@@ -18,7 +18,8 @@
         "./academic-pipeline",
         "./academic-deep-research",
         "./academic-sr-screener",
-        "./academic-journal-finder"
+        "./academic-journal-finder",
+        "./academic-integrity-checker"
       ]
     }
   ]

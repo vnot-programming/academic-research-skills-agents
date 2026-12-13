@@ -18,6 +18,7 @@ SKILLS = (
     "academic-pipeline",
     "academic-sr-screener",
     "academic-journal-finder",
+    "academic-integrity-checker",
 )
 MAX_LENGTH = 1024
 

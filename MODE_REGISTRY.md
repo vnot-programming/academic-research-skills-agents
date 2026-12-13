@@ -1,6 +1,6 @@
 # Mode Registry
 
-Single source of truth for all modes across the ARS suite. **38 modes** across 6 skills.
+Single source of truth for all modes across the ARS suite. **43 modes** across 7 skills.
 
 When adding or modifying modes, update this file first — SKILL.md files and CLAUDE.md should reference this registry.
 
@@ -76,16 +76,26 @@ Last updated: v3.24.5 (2026-11-26)
 | `lookup` | Fidelity | Verified single-journal metrics card by ISSN or name (OpenAlex + DOAJ + Elsevier Serial Title API / SJR CSV) | Low | "lookup journal metrics", "cek kuartil jurnal", "estimasi APC jurnal" |
 | `compare` | Fidelity | Side-by-side decision matrix across candidate venues with cost/speed/quartile trade-offs | Medium | "compare target journals", "bandingkan jurnal target" |
 
+## academic-integrity-checker (5 modes)
+
+| Mode | Spectrum | Output | Oversight | Triggers |
+|------|----------|--------|-----------|----------|
+| `compare` | Fidelity | Pairwise 2-article Turnitin-style similarity report (verbatim spans, k-shingling/Winnowing, TF-IDF, optional LiteLLM embeddings) + bundle folder with both originals | Medium | "compare two articles", "bandingkan dua artikel", "pairwise similarity" |
+| `published` | Fidelity | 1-article vs published scientific journals similarity report (OpenAlex, Crossref, Europe PMC, arXiv, optional Scopus) + explicit coverage boundary + bundle folder | Medium | "check published similarity", "cek plagiarisme jurnal", "cek turnitin" |
+| `ai-detect` | Fidelity | Heuristic AI-writing signal & stylometry audit (burstiness, MATTR-50, AI-isms, tortured phrases) + ethical academic revision recommendations | Low | "ai detection", "cek ai writing", "audit stylometry" |
+| `citations` | Fidelity | Hallucination & citation integrity audit (orphans, DOI/title verification, retractions, claim-vs-abstract grounding, uncited assertions) | Medium | "cek halusinasi sitasi", "audit citations", "verify references" |
+| `full-report` | Fidelity | Complete Turnitin-style audit bundle (`originals/` + `integrity_report.md`/`.json`/`.html`) across all pillars | Medium | "full integrity report", "laporan turnitin lengkap", "turnitin check" |
+
 ---
 
 ## Summary
 
 | Metric | Count |
 |--------|-------|
-| Total modes | 38 |
-| Fidelity | 28 (74%) |
-| Balanced | 7 (18%) |
-| Originality | 3 (8%) |
+| Total modes | 43 |
+| Fidelity | 33 (77%) |
+| Balanced | 7 (16%) |
+| Originality | 3 (7%) |
 
 ### Oversight levels
 

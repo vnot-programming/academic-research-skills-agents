@@ -7,7 +7,7 @@
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
 
-> **Catatan Fork:** Dikelola di [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) (fork dari [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills), lisensi CC BY-NC 4.0) dengan ekstensi **Scopus Search API (`scripts/scopus_client.py`)**, skill **Scopus Target Journal Finder (`academic-journal-finder`) + Stdio MCP Server (`scripts/scopus_journal_finder_mcp.py`)**, serta rencana integrasi Web of Science, ERIC, IEEE, dan PubMed. Dukung pengembangan fork ini melalui [Saweria](https://saweria.co/vnot01).
+> **Catatan Fork:** Dikelola di [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) (fork dari [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills), lisensi CC BY-NC 4.0) dengan ekstensi **Scopus Search API (`scripts/scopus_client.py`)**, skill **Scopus Target Journal Finder (`academic-journal-finder`) + Stdio MCP Server (`scripts/scopus_journal_finder_mcp.py`)**, skill **Academic Integrity Checker (`academic-integrity-checker`, mirip Turnitin: cek similarity 2 artikel & vs jurnal terpublish, deteksi sinyal AI, cek halusinasi & sitasi) + Stdio MCP Server (`scripts/academic_integrity_checker_mcp.py`)**, serta rencana integrasi Web of Science, ERIC, IEEE, dan PubMed. Dukung pengembangan fork ini melalui [Saweria](https://saweria.co/vnot01).
 
 **Kata kunci:** `academic-research`, `agentic-ai`, `literature-review`, `systematic-review`, `peer-review`, `scopus`, `journal-finder`, `web-of-science`, `pubmed`, `ieee`, `eric`, `scholarly-publishing`
 
@@ -56,14 +56,14 @@ Setelah terpasang, coba `/ars-plan` untuk menyusun struktur naskah melalui dialo
 ```bash
 git clone https://github.com/vnot-programming/academic-research-skills-agents.git ~/academic-research-skills
 
-# Pasang seluruh 6 skill (contoh untuk .claude/skills/ atau ~/.agents/skills/)
+# Pasang seluruh 7 skill (contoh untuk .claude/skills/ atau ~/.agents/skills/)
 mkdir -p ~/.agents/skills
-for s in academic-deep-research academic-paper academic-paper-reviewer academic-pipeline academic-sr-screener academic-journal-finder; do
+for s in academic-deep-research academic-paper academic-paper-reviewer academic-pipeline academic-sr-screener academic-journal-finder academic-integrity-checker; do
   ln -sfn ~/academic-research-skills/$s ~/.agents/skills/$s
 done
 ```
 
-**Konfigurasi Stdio MCP Server (`academic-journal-finder`):**
+**Konfigurasi Stdio MCP Server (`academic-journal-finder` & `academic-integrity-checker`):**
 
 Tambahkan blok berikut ke `mcp_config.json` Anda (lihat juga [tools/Antigravity/mcp_config.example.json](tools/Antigravity/mcp_config.example.json)):
 
@@ -78,6 +78,19 @@ Tambahkan blok berikut ke `mcp_config.json` Anda (lihat juga [tools/Antigravity/
       "env": {
         "SCOPUS_API_KEY": "",
         "SCOPUS_SJR_CSV": ""
+      }
+    },
+    "academic-integrity-checker": {
+      "command": "python3",
+      "args": [
+        "/path/to/academic-research-skills/scripts/academic_integrity_checker_mcp.py"
+      ],
+      "env": {
+        "LITELLM_BASE_URL": "http://<LITELLM_HOST>:4000/v1",
+        "LITELLM_API_KEY": "",
+        "LITELLM_EMBEDDING_MODEL": "",
+        "LITELLM_CHAT_MODEL": "",
+        "SCOPUS_API_KEY": ""
       }
     }
   }
@@ -100,6 +113,7 @@ Tambahkan blok berikut ke `mcp_config.json` Anda (lihat juga [tools/Antigravity/
 - **Academic Pipeline (`academic-pipeline`)** — orkestrator 10 tahap dengan checkpoint adaptif, verifikasi integritas wajib (Stage 2.5 & 4.5), *Material Passport*, `repro_lock`, dan *Experiment Provenance Intake*.
 - **SR-Screener (`academic-sr-screener`)** — screening sistematis berbasis protokol dengan 2 AI reviewer *blinded* + adjudikator ketiga, kode eksklusi terurut, hitungan PRISMA 2020, ekspor RIS EndNote/Zotero, dan handoff `literature_corpus[]`.
 - **Academic Journal Finder (`academic-journal-finder`) + Stdio MCP Server** *(ekstensi fork `vnot-programming`)* — pencarian dan evaluasi jurnal target terindeks Scopus dengan mesin hibrida multi-sumber (**OpenAlex Works→Sources**, **DOAJ Public API**, opsional **Elsevier Scopus Serial Title API**, opsional **SCImago/Scopus CSV lokal**) serta gerbang verifikasi live halaman penerbit untuk menghasilkan tabel 6 kolom yang akurat tanpa halusinasi metrik: `Nama Jurnal | Penerbit | Kuartil (Scopus) | Estimasi APC* | Durasi Accepting | URL`.
+- **Academic Integrity Checker (`academic-integrity-checker`) + Stdio MCP Server** *(ekstensi fork `vnot-programming`)* — audit integritas akademik mirip Turnitin untuk `.md/.txt/.docx/.pdf`: perbandingan **2 artikel** (exact verbatim spans, k-shingling/Winnowing, TF-IDF, plus opsional **LiteLLM OpenAI-compatible embeddings**), perbandingan **1 artikel vs jurnal ilmiah terpublish** (OpenAlex, Crossref, Europe PMC, arXiv, opsional Scopus), **deteksi sinyal AI heuristik** (burstiness, MATTR-50, AI-isms, tortured phrases) dengan saran revisi etis, **audit halusinasi & sitasi** (DOI mismatch, retraksi, claim-vs-abstract grounding), serta otomatis membuat **folder bundle laporan** berisi salinan file asli (`originals/`) dan laporan lengkap (`integrity_report.md`, `.json`, `.html`).
 
 **Batas Integritas & Verifikasi:** ARS memeriksa naskah dan proses yang dilaporkan (keberadaan sitasi, keselarasan klaim–sumber, metodologi, kesesuaian tabel/gambar), namun tidak membuktikan keaslian data mentah atau keterulangan eksperimen lapangan. Lihat [POSITIONING.md](POSITIONING.md#integrity-checks-and-the-empirical-work-boundary).
 
@@ -123,7 +137,7 @@ Tambahkan blok berikut ke `mcp_config.json` Anda (lihat juga [tools/Antigravity/
 "Review naskah ini" (lalu lampirkan/tempel naskah Anda)
 ```
 
-### Contoh per Skill (6 Skill, 38 Mode)
+### Contoh per Skill (7 Skill, 43 Mode)
 
 - **`academic-deep-research` (8 mode):** `full`, `quick`, `systematic-review`, `socratic`, `fact-check`, `lit-review`, `three-way-scan`, `review`.
 - **`academic-paper` (11 mode):** `full`, `plan`, `outline-only`, `revision`, `revision-coach`, `abstract-only`, `lit-review`, `format-convert`, `citation-check`, `disclosure`, `rebuttal-audit`.
@@ -135,6 +149,13 @@ Tambahkan blok berikut ke `mcp_config.json` Anda (lihat juga [tools/Antigravity/
   - `lookup`: *"Cek kuartil Scopus, APC, dan durasi review jurnal Cleaner Waste Systems (ISSN 2772-9125)"*
   - `compare`: *"Bandingkan 5 jurnal target terbaik antara Elsevier, Springer, dan IEEE berdasarkan biaya APC dan kecepatan review"*
   - CLI langsung: `python3 scripts/scopus_journal_finder.py from-manuscript --file draft.md --limit 10 --format markdown`
+- **`academic-integrity-checker` (5 mode + 6 MCP tools):**
+  - `compare`: *"Bandingkan dua artikel draft_v1.docx dan draft_v2.docx untuk cek similarity & plagiarisme"*
+  - `published`: *"Cek kemiripan naskah draft.md terhadap artikel jurnal ilmiah terpublish"*
+  - `ai-detect`: *"Cek sinyal tulisan AI, AI-ism, dan tortured phrase pada naskah draft.md beserta saran revisinya"*
+  - `citations`: *"Audit seluruh sitasi, DOI, retraksi, dan potensi halusinasi referensi di draft.md"*
+  - `full-report`: *"Jalankan cek integritas lengkap mirip Turnitin untuk draft.md dan simpan bundle file asli + laporan"*
+  - CLI langsung: `python3 scripts/academic_integrity_checker.py report --file draft.md`
 
 ### Format Sitasi & Struktur Naskah yang Didukung
 - **Format Sitasi:** APA 7.0 (default), Chicago (Notes & Author-Date), MLA, IEEE, Vancouver.
@@ -162,6 +183,9 @@ Screening 4 agen antara `academic-deep-research` dan `academic-paper` (8 mode: `
 ### Academic Journal Finder (v1.0.0) + Stdio MCP Server
 Pencarian dan evaluasi jurnal target terindeks Scopus (ekstensi fork `vnot-programming`). Mode: `match`, `lookup`, `compare`. Mesin Python standar ([`scripts/scopus_journal_finder.py`](scripts/scopus_journal_finder.py)) menggabungkan agregasi OpenAlex Works→Sources, DOAJ Public API (APC resmi Gold/Diamond OA & `publication_time_weeks`), Elsevier Scopus Serial Title API opsional (`SCOPUS_API_KEY` untuk CiteScore & kuartil Q1–Q4), dan SCImago/Scopus CSV lokal opsional (`SCOPUS_SJR_CSV`), dipasangkan dengan Stdio MCP Server JSON-RPC 2.0 tanpa dependensi eksternal ([`scripts/scopus_journal_finder_mcp.py`](scripts/scopus_journal_finder_mcp.py)) yang menyediakan tool `find_target_journals`, `lookup_journal_metrics`, `extract_manuscript_profile`, dan `search_scopus_articles`. Menerapkan *HTTPS host allow-listing* dan menandai setiap metrik yang belum terverifikasi di `verification_gaps` agar wajib dikonfirmasi ke halaman resmi penerbit sebelum mengeluarkan tabel 6 kolom (`Nama Jurnal`, `Penerbit`, `Kuartil (Scopus)`, `Estimasi APC*`, `Durasi Accepting`, `URL`). Lihat [`academic-journal-finder/SKILL.md`](academic-journal-finder/SKILL.md) dan [`academic-journal-finder/references/journal_metrics_protocol.md`](academic-journal-finder/references/journal_metrics_protocol.md).
 
+### Academic Integrity Checker (v1.0.0) + Stdio MCP Server
+Audit integritas akademik mirip Turnitin (ekstensi fork `vnot-programming`). Mode: `compare`, `published`, `ai-detect`, `citations`, `full-report`. Mesin hibrida ([`scripts/academic_integrity_checker.py`](scripts/academic_integrity_checker.py)) mendukung `.md`, `.txt`, `.docx` (parser OOXML bawaan), dan `.pdf` (`pypdf`/`pdftotext`), dilengkapi integrasi opsional **LiteLLM OpenAI-compatible** (`/v1/embeddings` & `/v1/chat/completions`) serta pencarian langsung ke OpenAlex, Crossref, Europe PMC, arXiv, dan Scopus opsional. Setiap laporan otomatis membuat folder baru berisi salinan file asli (`originals/`) dan laporan (`integrity_report.md`, `.json`, `.html`), dipasangkan dengan Stdio MCP Server tanpa dependensi eksternal ([`scripts/academic_integrity_checker_mcp.py`](scripts/academic_integrity_checker_mcp.py)). Lihat [`academic-integrity-checker/SKILL.md`](academic-integrity-checker/SKILL.md) dan [`academic-integrity-checker/references/integrity_protocol.md`](academic-integrity-checker/references/integrity_protocol.md).
+
 ---
 
 ## Lisensi & Atribusi
@@ -181,7 +205,7 @@ Extended by vnot-programming (https://github.com/vnot-programming/academic-resea
 
 Riwayat lengkap rilis tersedia di [CHANGELOG.md](CHANGELOG.md).
 
-- **Unreleased (Fork Extensions `vnot-programming`, 2026-12):** Menambahkan skill `academic-journal-finder` v1.0.0, mesin pencarian jurnal target multi-sumber (`scripts/scopus_journal_finder.py`), Stdio MCP Server (`scripts/scopus_journal_finder_mcp.py`), klien Elsevier Scopus Search API (`scripts/scopus_client.py`), serta lokalisasi README Bahasa Indonesia (`README.id-ID.md`) dan Bahasa Thailand (`README.th-TH.md`).
+- **Unreleased (Fork Extensions `vnot-programming`, 2026-12):** Menambahkan skill `academic-integrity-checker` v1.0.0 + Stdio MCP Server (`scripts/academic_integrity_checker.py`, `scripts/academic_integrity_checker_mcp.py`) dengan fitur mirip Turnitin (perbandingan 2 artikel, perbandingan 1 artikel vs jurnal terpublish, deteksi sinyal AI heuristik + saran revisi etis, audit halusinasi & sitasi, integrasi opsional LiteLLM OpenAI-compatible, serta bundle folder file asli + laporan MD/JSON/HTML), skill `academic-journal-finder` v1.0.0 + Stdio MCP Server, klien Elsevier Scopus Search API (`scripts/scopus_client.py`), serta lokalisasi README Bahasa Indonesia (`README.id-ID.md`) dan Bahasa Thailand (`README.th-TH.md`).
 - **v3.24.5 (2026-11-26):** Pengecekan ulang sitasi setelah revisi, aturan *exact-title* Tier 0, pemeriksaan premis klaim pada `source_verification_agent`, dan penyempurnaan *formatter* & resolver.
 - **v3.24.4 (2026-11-19):** Varian *committee-correspondence* untuk komite etik riset, temuan di bawah konsensus (`CORROBORATED` / `SINGLE-REVIEWER`) pada roadmap & surat penulis, dan dukungan verifikator cross-model baru.
 - **v3.24.3 (2026-11-14):** Surat penulis dalam bahasa pengguna pada review `full`, peningkatan *field analyst*, serta penghitungan teks CJK pada pemeriksaan Phase 1.

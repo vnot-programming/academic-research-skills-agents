@@ -64,13 +64,14 @@ def _errors(root: Path) -> str:
 def test_repository_passes() -> None:
     result = run_script(LINT, "--root", str(REPO_ROOT))
     assert result.returncode == 0, result.stderr
-    assert "7 copies match" in result.stdout
+    assert "8 copies match" in result.stdout
 
 
 def test_copies_are_claude_md_and_every_skill() -> None:
     assert copies(REPO_ROOT) == [
         CLAUDE_MD,
         Path("academic-deep-research/SKILL.md"),
+        Path("academic-integrity-checker/SKILL.md"),
         Path("academic-journal-finder/SKILL.md"),
         Path("academic-paper/SKILL.md"),
         Path("academic-paper-reviewer/SKILL.md"),

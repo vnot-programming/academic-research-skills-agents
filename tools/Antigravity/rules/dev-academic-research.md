@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: Terapkan rule ini setiap kali bekerja, memodifikasi, menguji, atau menggunakan proyek Academic Research Skills for Agentic AI (<PROJECT_ROOT>) beserta 6 skill akademiknya (academic-pipeline, academic-deep-research, academic-sr-screener, academic-paper, academic-paper-reviewer, academic-journal-finder), MCP server academic-journal-finder, dan integrasi database akademik (Scopus, Web of Science, ERIC, IEEE Xplore, PubMed).
+description: Terapkan rule ini setiap kali bekerja, memodifikasi, menguji, atau menggunakan proyek Academic Research Skills for Agentic AI (<PROJECT_ROOT>) beserta 7 skill akademiknya (academic-pipeline, academic-deep-research, academic-sr-screener, academic-paper, academic-paper-reviewer, academic-journal-finder, academic-integrity-checker), MCP server academic-journal-finder & academic-integrity-checker, dan integrasi database akademik (Scopus, Web of Science, ERIC, IEEE Xplore, PubMed).
 ---
 
 # Academic Research Skills for Agentic AI Rules
@@ -12,7 +12,7 @@ description: Terapkan rule ini setiap kali bekerja, memodifikasi, menguji, atau 
 - **Support / Sponsorship:** `https://saweria.co/vnot01` (dikonfigurasi di `.github/FUNDING.yml`, `README.md`, `NOTICE.md`, dan `LICENSE`)
 
 ## 2. Daftar Skill Utama & Referensi Instalasi Antigravity
-Seluruh 6 skill utama dipasang di `~/.agents/skills/` (atau melalui symlink ke `<PROJECT_ROOT>`) agar perubahan dan folder `shared/` / `scripts/` selalu sinkron, dilengkapi Stdio MCP Server `academic-journal-finder` (`scripts/scopus_journal_finder_mcp.py`, lihat `tools/Antigravity/mcp_config.example.json`):
+Seluruh 7 skill utama dipasang di `~/.agents/skills/` (atau melalui symlink ke `<PROJECT_ROOT>`) agar perubahan dan folder `shared/` / `scripts/` selalu sinkron, dilengkapi Stdio MCP Server `academic-journal-finder` (`scripts/scopus_journal_finder_mcp.py`) dan `academic-integrity-checker` (`scripts/academic_integrity_checker_mcp.py`, lihat `tools/Antigravity/mcp_config.example.json`):
 
 | Nama Skill | Lokasi Sumber | Lokasi di Antigravity IDE | Fungsi Utama |
 | :--- | :--- | :--- | :--- |
@@ -22,9 +22,10 @@ Seluruh 6 skill utama dipasang di `~/.agents/skills/` (atau melalui symlink ke `
 | **`academic-paper`** | `<PROJECT_ROOT>/academic-paper/SKILL.md` | `~/.agents/skills/academic-paper/SKILL.md` | Penulisan naskah akademik, kalibrasi gaya, verifikasi sitasi, dan rebuttal |
 | **`academic-paper-reviewer`** | `<PROJECT_ROOT>/academic-paper-reviewer/SKILL.md` | `~/.agents/skills/academic-paper-reviewer/SKILL.md` | Peer review multi-perspektif (5-seat panel + Devil's Advocate) |
 | **`academic-journal-finder`** | `<PROJECT_ROOT>/academic-journal-finder/SKILL.md` | `~/.agents/skills/academic-journal-finder/SKILL.md` | Pencarian & evaluasi jurnal target terindeks Scopus (Q1–Q4, APC, durasi accepting, URL) + Stdio MCP Server |
+| **`academic-integrity-checker`** | `<PROJECT_ROOT>/academic-integrity-checker/SKILL.md` | `~/.agents/skills/academic-integrity-checker/SKILL.md` | Audit integritas mirip Turnitin (similarity 2 artikel & vs jurnal terpublish, sinyal AI heuristik, halusinasi & sitasi, folder bundle laporan) + Stdio MCP Server |
 
 ## 3. Aturan Penamaan & Pemeliharaan Kontrak
-1. **Standar Nama Skill:** Selalu gunakan nama standar `academic-pipeline`, `academic-deep-research`, `academic-sr-screener`, `academic-paper`, `academic-paper-reviewer`, dan `academic-journal-finder`. Jangan menggunakan nama lama (`deep-research` atau `sr-screener`) di kode, dokumentasi, maupun referensi lintas skill.
+1. **Standar Nama Skill:** Selalu gunakan nama standar `academic-pipeline`, `academic-deep-research`, `academic-sr-screener`, `academic-paper`, `academic-paper-reviewer`, `academic-journal-finder`, dan `academic-integrity-checker`. Jangan menggunakan nama lama (`deep-research` atau `sr-screener`) di kode, dokumentasi, maupun referensi lintas skill.
 2. **Hash Pinning (SHA-256) & Routing Sync:** Setiap modifikasi pada prompt agen, kontrak pipeline, atau skrip resolver wajib memperbarui hash SHA-256 yang di-pin jika berubah (antara lain di `scripts/check_pipeline_boundary_semantics.py`, `scripts/check_v3_9_4_temporal_verification.py`, `scripts/check_670_revision_roadmap_integration.py`, `scripts/check_claim_standing_candidate_ledger_integration.py`, `scripts/test_resolve_human_subjects_authority.py`, dan `evals/heldout/within_session_ideation_diversity/nonproduction_variant.json`) serta memastikan `scripts/test_check_routing_core_sync.py` tetap sinkron.
 3. **Pengujian (`pytest`):** Jalankan test menggunakan virtual environment Python (`<VENV_PATH>`) dengan `PATH` venv aktif agar subproses `python` pada test adapter dapat ditemukan:
    ```bash
@@ -37,6 +38,13 @@ Seluruh 6 skill utama dipasang di `~/.agents/skills/` (atau melalui symlink ke `
 - **Tools MCP:** `find_target_journals`, `lookup_journal_metrics`, `extract_manuscript_profile`, dan `search_scopus_articles`.
 - **CLI Langsung:** `scripts/scopus_journal_finder.py` (`from-manuscript`, `find`, `lookup`) dan `scripts/scopus_client.py` (`search`, `doi`, `title`).
 - **Aturan Anti-Halusinasi Metrik Jurnal:** Setiap field yang masuk `verification_gaps` (`scopus_quartile`, `apc_official_fee`, `acceptance_duration`) wajib diverifikasi langsung terhadap SCImagoJR / halaman resmi penerbit sebelum menyajikan tabel 6 kolom (`Nama Jurnal | Penerbit | Kuartil (Scopus) | Estimasi APC* | Durasi Accepting | URL`).
+
+## 4B. MCP Server & CLI Academic Integrity Checker (`academic-integrity-checker`)
+- **MCP Server (Stdio, Zero External Deps):** `<PROJECT_ROOT>/scripts/academic_integrity_checker_mcp.py` (contoh konfigurasi di `tools/Antigravity/mcp_config.example.json`).
+- **Tools MCP:** `compare_two_articles`, `check_published_similarity`, `detect_ai_writing_signals`, `audit_citations_and_hallucinations`, `run_integrity_report`, dan `check_litellm_status`.
+- **CLI Langsung:** `scripts/academic_integrity_checker.py` (`compare`, `published`, `ai-detect`, `citations`, `report`, `litellm-status`).
+- **Integrasi LiteLLM (Opsional):** Menggunakan OpenAI-compatible gateway melalui env `LITELLM_BASE_URL`, `LITELLM_API_KEY`, `LITELLM_EMBEDDING_MODEL`, dan `LITELLM_CHAT_MODEL` (graceful fallback ke mesin lokal jika belum disiapkan).
+- **Aturan Bundle Folder Laporan:** Setiap laporan wajib membuat folder baru berisi salinan file asli (`originals/`) dan laporan (`integrity_report.md`, `integrity_report.json`, `integrity_report.html`).
 
 ## 5. Roadmap Ekstensi Database Akademik
 Pengembangan lanjutan pada fork ini difokuskan pada penambahan/ekstensi integrasi pencarian, pengambilan metadata, dan verifikasi literatur untuk:
