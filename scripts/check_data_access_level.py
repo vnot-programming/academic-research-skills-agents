@@ -65,6 +65,7 @@ EXPECTED_LEVELS = {
     "academic-pipeline": "raw",
     "academic-deep-research": "raw",
     "academic-sr-screener": "raw",
+    "academic-journal-finder": "raw",
 }
 
 # The pins themselves must stay inside the closed vocabulary.

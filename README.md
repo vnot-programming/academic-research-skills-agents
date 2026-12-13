@@ -7,7 +7,7 @@
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
 
-> **Fork Notice:** Maintained at [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) (forked from [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills), CC BY-NC 4.0) with planned extensions for Scopus, Web of Science, ERIC, IEEE, PubMed, and more. Support this fork via [Saweria](https://saweria.co/vnot01).
+> **Fork Notice:** Maintained at [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) (forked from [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills), CC BY-NC 4.0) with extensions for **Scopus Search API (`scripts/scopus_client.py`)**, **Scopus Target Journal Finder Skill (`academic-journal-finder`) + Stdio MCP Server (`scripts/scopus_journal_finder_mcp.py`)**, and planned integrations for Web of Science, ERIC, IEEE, and PubMed. Support this fork via [Saweria](https://saweria.co/vnot01).
 
 **Keywords:** `academic-research`, `agentic-ai`, `literature-review`, `systematic-review`, `peer-review`, `scopus`, `web-of-science`, `pubmed`, `ieee`, `eric`, `scholarly-publishing`
 

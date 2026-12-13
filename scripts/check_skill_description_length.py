@@ -11,7 +11,14 @@ from pathlib import Path
 
 import yaml
 
-SKILLS = ("academic-deep-research", "academic-paper", "academic-paper-reviewer", "academic-pipeline", "academic-sr-screener")
+SKILLS = (
+    "academic-deep-research",
+    "academic-paper",
+    "academic-paper-reviewer",
+    "academic-pipeline",
+    "academic-sr-screener",
+    "academic-journal-finder",
+)
 MAX_LENGTH = 1024
 
 

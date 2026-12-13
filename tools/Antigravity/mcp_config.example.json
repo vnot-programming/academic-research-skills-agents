@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "academic-journal-finder": {
+      "command": "python3",
+      "args": [
+        "<PATH_TO_REPO>/academic-research-skills/scripts/scopus_journal_finder_mcp.py"
+      ],
+      "env": {
+        "SCOPUS_API_KEY": "",
+        "SCOPUS_SJR_CSV": ""
+      }
+    }
+  }
+}

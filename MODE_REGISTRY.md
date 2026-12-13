@@ -1,6 +1,6 @@
 # Mode Registry
 
-Single source of truth for all modes across the ARS suite. **35 modes** across 5 skills.
+Single source of truth for all modes across the ARS suite. **38 modes** across 6 skills.
 
 When adding or modifying modes, update this file first — SKILL.md files and CLAUDE.md should reference this registry.
 
@@ -68,16 +68,24 @@ Last updated: v3.24.5 (2026-11-26)
 | `audit` | Fidelity | Exclusions a senior reviewer would advance, advisory | Medium | "audit my exclusions", "double-check excluded records" |
 | `report` | Fidelity | PRISMA 2020 counts, methods draft, RIS exports, `literature_corpus[]` handoff | Medium | "PRISMA flow numbers", "methods paragraph for the screening" |
 
+## academic-journal-finder (3 modes)
+
+| Mode | Spectrum | Output | Oversight | Triggers |
+|------|----------|--------|-----------|----------|
+| `match` | Fidelity | Ranked 6-column target journal table (Nama Jurnal, Penerbit, Kuartil Scopus, Estimasi APC*, Durasi Accepting, URL) | Medium | "find target journal", "cari jurnal target", "rekomendasi jurnal scopus" |
+| `lookup` | Fidelity | Verified single-journal metrics card by ISSN or name (OpenAlex + DOAJ + Elsevier Serial Title API / SJR CSV) | Low | "lookup journal metrics", "cek kuartil jurnal", "estimasi APC jurnal" |
+| `compare` | Fidelity | Side-by-side decision matrix across candidate venues with cost/speed/quartile trade-offs | Medium | "compare target journals", "bandingkan jurnal target" |
+
 ---
 
 ## Summary
 
 | Metric | Count |
 |--------|-------|
-| Total modes | 35 |
-| Fidelity | 25 (71%) |
-| Balanced | 7 (20%) |
-| Originality | 3 (9%) |
+| Total modes | 38 |
+| Fidelity | 28 (74%) |
+| Balanced | 7 (18%) |
+| Originality | 3 (8%) |
 
 ### Oversight levels
 

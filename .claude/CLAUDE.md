@@ -11,6 +11,7 @@ A suite of Claude Code skills for rigorous academic research, paper writing, pee
 | `academic-paper-reviewer` v1.11.1 | Multi-perspective paper review (5 reviewers + optional cross-model DA critique) | full, re-review, quick, methodology-focus, guided, calibration |
 | `academic-pipeline` v3.24.5 | Full pipeline orchestrator | (coordinates all above) |
 | `academic-sr-screener` v1.0.0 | Protocol-driven study screening (2 blinded AI reviewers + adjudicator) | protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report |
+| `academic-journal-finder` v1.0.0 | Scopus target journal discovery & quartile/APC/turnaround verification (+ Stdio MCP server) | match, lookup, compare |
 
 ## v3.24.5 Key Additions (a citation re-check after revision + an exact-title Tier 0 rule + a premise check for a claim the user names)
 
