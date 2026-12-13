@@ -461,3 +461,48 @@ def test_mcp_server_stdio_roundtrip(tmp_path: Path) -> None:
     assert Path(cmp_res["bundle"]["originals_dir"]).is_dir()
     # 5. unknown tool -> JSON-RPC -32601
     assert responses[4]["error"]["code"] == -32601
+
+
+def test_litellm_client_mcp_config_fallback_and_precedence(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = tmp_path / "mcp_config.json"
+    cfg.write_text(
+        json.dumps(
+            {
+                "mcpServers": {
+                    "academic-integrity-checker": {
+                        "env": {
+                            "LITELLM_BASE_URL": "https://example.invalid/v1",
+                            "LITELLM_API_KEY": "placeholder-key",
+                            "LITELLM_EMBEDDING_MODEL": "embed-from-mcp",
+                            "LITELLM_CHAT_MODEL": "chat-from-mcp",
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("ARS_MCP_CONFIG_PATH", str(cfg))
+    for k in ("LITELLM_BASE_URL", "LITELLM_API_KEY", "LITELLM_EMBEDDING_MODEL", "LITELLM_CHAT_MODEL"):
+        monkeypatch.delenv(k, raising=False)
+
+    # 1. Fallback to mcp_config.json when env vars unset
+    c_mcp = LiteLLMClient()
+    assert c_mcp.base_url == "https://example.invalid/v1"
+    assert c_mcp.embedding_model == "embed-from-mcp"
+    assert c_mcp.chat_model == "chat-from-mcp"
+    assert c_mcp.config_source == "mcp_config"
+
+    # 2. Process env overrides mcp_config.json
+    monkeypatch.setenv("LITELLM_BASE_URL", "https://override.invalid")
+    c_env = LiteLLMClient()
+    assert c_env.base_url == "https://override.invalid/v1"
+    assert c_env.config_source == "env"
+
+    # 3. Explicit constructor arg overrides both
+    c_exp = LiteLLMClient(base_url="")
+    assert c_exp.base_url == ""
+    assert c_exp.config_source == "explicit"
+

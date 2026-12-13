@@ -580,14 +580,47 @@ def load_document(
 # ---------------------------------------------------------------------------
 
 
+def _load_mcp_config_env(server_name: str = "academic-integrity-checker") -> dict[str, str]:
+    """Read optional fallback `env` block from local Antigravity `mcp_config.json`.
+
+    Allows direct CLI runs (`academic_integrity_checker.py ...`) to inherit the
+    user's local MCP `env` settings when shell environment variables are not
+    exported. Explicit constructor arguments and process `os.environ` always
+    take precedence. Never raises on missing/unreadable/malformed config files.
+    """
+    cfg_override = os.environ.get("ARS_MCP_CONFIG_PATH", "").strip()
+    cfg_path = (
+        Path(cfg_override).expanduser()
+        if cfg_override
+        else Path.home() / ".gemini" / "config" / "mcp_config.json"
+    )
+    if not cfg_path.is_file():
+        return {}
+    try:
+        data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    servers = data.get("mcpServers") if isinstance(data, dict) else None
+    if not isinstance(servers, dict):
+        return {}
+    entry = servers.get(server_name)
+    if not isinstance(entry, dict):
+        return {}
+    env_block = entry.get("env")
+    if not isinstance(env_block, dict):
+        return {}
+    return {str(k): str(v) for k, v in env_block.items() if isinstance(v, str)}
+
+
 class LiteLLMClient:
     """OpenAI-compatible client targeting a user-configured LiteLLM gateway.
 
-    Environment variables (never hardcoded in source):
-      - `LITELLM_BASE_URL`: e.g. `http://<litellm-host>:4000/v1` or `http://localhost:4000`
-      - `LITELLM_API_KEY`: optional Bearer key
-      - `LITELLM_EMBEDDING_MODEL`: optional model alias for `/v1/embeddings`
-      - `LITELLM_CHAT_MODEL`: optional model alias for `/v1/chat/completions`
+    Precedence:
+      1. Explicit constructor arguments
+      2. Process environment variables (`LITELLM_BASE_URL`, `LITELLM_API_KEY`,
+         `LITELLM_EMBEDDING_MODEL`, `LITELLM_CHAT_MODEL`)
+      3. Local MCP config fallback (`~/.gemini/config/mcp_config.json` ->
+         `mcpServers["academic-integrity-checker"]["env"]`, or `ARS_MCP_CONFIG_PATH`)
     """
 
     def __init__(
@@ -598,16 +631,31 @@ class LiteLLMClient:
         chat_model: str | None = None,
         timeout: float = 20.0,
         urlopen: Callable[..., Any] | None = None,
+        use_mcp_config_fallback: bool = True,
     ) -> None:
-        raw_url = (base_url if base_url is not None else os.environ.get("LITELLM_BASE_URL", "")).strip()
+        mcp_env = _load_mcp_config_env() if use_mcp_config_fallback else {}
+
+        def _resolve(explicit: str | None, env_key: str) -> tuple[str, str]:
+            if explicit is not None:
+                return explicit.strip(), "explicit"
+            env_val = os.environ.get(env_key, "").strip()
+            if env_val:
+                return env_val, "env"
+            mcp_val = mcp_env.get(env_key, "").strip()
+            if mcp_val:
+                return mcp_val, "mcp_config"
+            return "", "unset"
+
+        raw_url, url_src = _resolve(base_url, "LITELLM_BASE_URL")
+        resolved_key, _ = _resolve(api_key, "LITELLM_API_KEY")
+        resolved_emb, _ = _resolve(embedding_model, "LITELLM_EMBEDDING_MODEL")
+        resolved_chat, _ = _resolve(chat_model, "LITELLM_CHAT_MODEL")
+
         self.base_url = self._normalize_base_url(raw_url)
-        self.api_key = (api_key if api_key is not None else os.environ.get("LITELLM_API_KEY", "")).strip()
-        self.embedding_model = (
-            embedding_model if embedding_model is not None else os.environ.get("LITELLM_EMBEDDING_MODEL", "")
-        ).strip()
-        self.chat_model = (
-            chat_model if chat_model is not None else os.environ.get("LITELLM_CHAT_MODEL", "")
-        ).strip()
+        self.api_key = resolved_key
+        self.embedding_model = resolved_emb
+        self.chat_model = resolved_chat
+        self.config_source = url_src
         self.timeout = timeout
         self._urlopen = urlopen or urllib.request.urlopen
 
@@ -679,7 +727,9 @@ class LiteLLMClient:
 
         return {
             "configured": True,
+            "config_source": self.config_source,
             "base_url": self.base_url,
+            "api_key_set": bool(self.api_key),
             "reachable": liveness_ok,
             "embedding_model": self.embedding_model or None,
             "chat_model": self.chat_model or None,
