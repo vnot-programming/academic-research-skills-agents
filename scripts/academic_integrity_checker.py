@@ -1068,12 +1068,12 @@ def compare_two_articles(
                     best_idx_b = idx_b
                     best_lex = lex
                     best_sem = sem
-            if best_idx_b >= 0 and (best_lex >= 0.35 or (best_sem is not None and best_sem >= 0.80)):
+            if best_idx_b >= 0 and (best_lex >= 0.35 or (best_sem is not None and best_sem >= 0.70)):
                 if best_lex >= 0.75:
                     mtype = "VERBATIM_OR_NEAR_EXACT"
                 elif best_lex >= 0.45:
                     mtype = "MOSAIC_PATCHWRITING"
-                elif best_sem is not None and best_sem >= 0.82:
+                elif best_sem is not None and best_sem >= 0.70:
                     mtype = "SEMANTIC_PARAPHRASE"
                 else:
                     mtype = "MODERATE_LEXICAL_OVERLAP"
@@ -1153,6 +1153,12 @@ def compare_two_articles(
             "shingle_jaccard_pct": jaccard_pct,
             "winnowing_jaccard_pct": winnow_jaccard_pct,
             "tfidf_document_cosine_pct": tfidf_doc_pct,
+            "max_semantic_cosine": round(
+                max((m["semantic_cosine"] for m in paragraph_matches if m["semantic_cosine"] is not None), default=0.0),
+                4,
+            )
+            if emb_a is not None
+            else None,
             "matched_span_count": len(spans),
             "flagged_paragraph_pairs": len(paragraph_matches),
         },
@@ -1780,12 +1786,12 @@ def check_published_similarity(
                         }
 
         # Include candidate if it shows verbatim span, moderate lexical overlap, or high semantic similarity
-        if spans or best_lex >= 0.28 or best_sent_sim >= 0.30 or (best_sem is not None and best_sem >= 0.82):
+        if spans or best_lex >= 0.28 or best_sent_sim >= 0.30 or (best_sem is not None and best_sem >= 0.70):
             if spans and any(sp["word_count"] >= 10 for sp in spans):
                 match_type = "VERBATIM_PASSAGE"
             elif spans or best_sent_sim >= 0.45:
                 match_type = "MOSAIC_OR_NEAR_VERBATIM"
-            elif best_sem is not None and best_sem >= 0.82 and best_lex < 0.35:
+            elif best_sem is not None and best_sem >= 0.70 and best_lex < 0.35:
                 match_type = "SEMANTIC_PARAPHRASE"
             else:
                 match_type = "TOPICAL_OR_LEXICAL_OVERLAP"
