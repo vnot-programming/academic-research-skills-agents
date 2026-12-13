@@ -26,7 +26,8 @@ end-of-life posture are stated in [GOVERNANCE.md](GOVERNANCE.md).
 This repository (`vnot-programming/academic-research-skills-agents`) is a modified fork of [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) (CC BY-NC 4.0), maintained by `vnot-programming` (`vnot01`).
 
 **Planned & ongoing modifications:**
-- Standardized skill naming (`academic-deep-research`, `academic-sr-screener`, `academic-paper`, `academic-paper-reviewer`, `academic-pipeline`)
+- Standardized skill naming (`academic-deep-research`, `academic-sr-screener`, `academic-paper`, `academic-paper-reviewer`, `academic-pipeline`, `academic-journal-finder`)
+- Scopus Search API client (`scripts/scopus_client.py`), Scopus Target Journal Finder skill (`academic-journal-finder`), and zero-dependency Stdio MCP server (`scripts/scopus_journal_finder_mcp.py`)
 - Extended academic database integrations (Scopus, Web of Science, ERIC, IEEE Xplore, PubMed, and related sources)
 
 **Support / Donations:** https://saweria.co/vnot01

@@ -3,7 +3,9 @@
 [![Version](https://img.shields.io/badge/version-v3.24.5-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.24.5)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
-[![Sponsor](https://img.shields.io/badge/sponsor-Buy%20Me%20a%20Coffee-orange?logo=buy-me-a-coffee)](https://buymeacoffee.com/crucify020v)
+[![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
+
+> **Aviso de fork:** Mantido em [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) (fork de [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills), CC BY-NC 4.0) com extensões para a **API de busca Scopus (`scripts/scopus_client.py`)**, a skill **Buscador de periódicos-alvo Scopus (`academic-journal-finder`) + servidor MCP Stdio (`scripts/scopus_journal_finder_mcp.py`)** e integrações planejadas para Web of Science, ERIC, IEEE e PubMed. Apoie este fork via [Saweria](https://saweria.co/vnot01).
 
 [English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md)
 
@@ -298,6 +300,10 @@ Orquestrador de 10 etapas com verificação de integridade, revisão em duas fas
 ### SR-Screener (v1.0.0)
 
 Triagem de estudos com 4 agentes entre o `academic-deep-research` (pergunta, protocolo, busca) e o `academic-paper` (redação da revisão). Modos: protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report. Dois subagentes revisores cegos (apenas Read e Grep) avaliam cada registro com base no protocolo confirmado pelo usuário, um terceiro revisor resolve os conflitos entre avançar e excluir, e scripts em Python que usam só a biblioteca padrão leem exportações RIS / PubMed .nbib / Web of Science / CSV, removem duplicatas, dividem em lotes, combinam e geram o registro da triagem, os grupos RIS, as contagens PRISMA 2020, um rascunho da seção de métodos com campos `[TO COMPLETE]` e um arquivo `literature_corpus[]`. Regras que os agentes seguem (não garantias em tempo de execução): nenhum registro é triado antes de o usuário confirmar o protocolo, nenhuma chamada com falha vira uma "exclusão" padrão, e a equipe de revisão verifica as decisões antes que os números sejam relatados. Veja [`academic-sr-screener/SKILL.md`](academic-sr-screener/SKILL.md).
+
+### Academic Journal Finder (v1.0.0) + Servidor MCP Stdio
+
+Descoberta e avaliação de periódicos-alvo indexados na Scopus (extensão do fork `vnot-programming`). Modos: `match`, `lookup`, `compare`. O motor em Python com biblioteca padrão ([`scripts/scopus_journal_finder.py`](scripts/scopus_journal_finder.py)) combina agregação OpenAlex Works→Sources, API pública do DOAJ (APC oficial de acesso aberto e `publication_time_weeks`), API Elsevier Scopus Serial Title opcional (`SCOPUS_API_KEY` para CiteScore e quartis Q1–Q4) e CSV local de SCImago/Scopus opcional (`SCOPUS_SJR_CSV`), acompanhado de um servidor MCP Stdio JSON-RPC 2.0 sem dependências externas ([`scripts/scopus_journal_finder_mcp.py`](scripts/scopus_journal_finder_mcp.py)) que expõe `find_target_journals`, `lookup_journal_metrics`, `extract_manuscript_profile` e `search_scopus_articles`. Aplica allow-list HTTPS e sinaliza lacunas em `verification_gaps` antes de emitir a tabela de 6 colunas (nome do periódico, editora, quartil Scopus, estimativa de APC, tempo de aceitação e URL). Veja [`academic-journal-finder/SKILL.md`](academic-journal-finder/SKILL.md).
 
 ---
 

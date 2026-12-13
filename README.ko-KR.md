@@ -3,7 +3,9 @@
 [![Version](https://img.shields.io/badge/version-v3.24.5-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.24.5)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
-[![Sponsor](https://img.shields.io/badge/sponsor-Buy%20Me%20a%20Coffee-orange?logo=buy-me-a-coffee)](https://buymeacoffee.com/crucify020v)
+[![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
+
+> **포크 안내:** [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents)에서 유지 관리됩니다([Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) 포크, CC BY-NC 4.0). **Scopus Search API 클라이언트(`scripts/scopus_client.py`)**, **Scopus 대상 저널 탐색 스킬(`academic-journal-finder`) + Stdio MCP 서버(`scripts/scopus_journal_finder_mcp.py`)** 확장을 포함하며 Web of Science, ERIC, IEEE, PubMed 연동을 확장할 예정입니다. 후원은 [Saweria](https://saweria.co/vnot01)에서 가능합니다.
 
 [English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md)
 
@@ -282,6 +284,10 @@ You: "status"
 ### SR-Screener (v1.0.0)
 
 `academic-deep-research`(질문, 프로토콜, 검색)와 `academic-paper`(고찰 논문 작성) 사이를 맡는 4개 에이전트의 문헌 선별. 모드: protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report. 눈가림된 두 심사자 subagent(Read와 Grep만 사용)가 사용자가 확정한 프로토콜로 모든 레코드를 판정하고, 제3 심사자가 "진행 vs. 제외" 불일치를 조정합니다. 표준 라이브러리만 쓰는 Python 스크립트가 RIS / PubMed .nbib / Web of Science / CSV 내보내기 파일을 파싱하고 중복 제거, 배치 구성, 병합을 한 뒤 선별 기록, RIS 그룹, PRISMA 2020 수치, `[TO COMPLETE]` 칸이 있는 방법 섹션 초안, `literature_corpus[]` 파일을 만듭니다. 에이전트가 따르는 규칙(실행 시 보장이 아님): 사용자가 프로토콜을 확정하기 전에는 선별하지 않고, 실패한 호출을 기본 "제외"로 처리하지 않으며, 수치를 보고하기 전에 연구팀이 판정을 확인합니다. 자세한 내용은 [`academic-sr-screener/SKILL.md`](academic-sr-screener/SKILL.md).
+
+### Academic Journal Finder (v1.0.0) + Stdio MCP 서버
+
+Scopus 등재 투고 대상 저널 탐색 및 평가 스킬(`vnot-programming` 포크 확장). 모드: `match`, `lookup`, `compare`. 표준 라이브러리 기반 Python 엔진([`scripts/scopus_journal_finder.py`](scripts/scopus_journal_finder.py))이 OpenAlex Works→Sources 집계, DOAJ 공개 API(공식 OA APC 및 `publication_time_weeks`), 선택적 Elsevier Scopus Serial Title API(`SCOPUS_API_KEY` 기반 CiteScore 및 Q1–Q4), 선택적 로컬 SCImago/Scopus CSV(`SCOPUS_SJR_CSV`)를 결합합니다. 또한 외부 의존성이 없는 JSON-RPC 2.0 Stdio MCP 서버([`scripts/scopus_journal_finder_mcp.py`](scripts/scopus_journal_finder_mcp.py))가 `find_target_journals`, `lookup_journal_metrics`, `extract_manuscript_profile`, `search_scopus_articles` 도구를 제공하며, 미검증 지표는 `verification_gaps`로 명시한 뒤 6열 저널 비교표(저널명, 출판사, Scopus 사분위, 예상 APC, 게재 소요 기간, URL)를 생성합니다. 자세한 내용은 [`academic-journal-finder/SKILL.md`](academic-journal-finder/SKILL.md).
 
 ---
 

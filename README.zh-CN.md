@@ -3,7 +3,9 @@
 [![Version](https://img.shields.io/badge/version-v3.24.5-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.24.5)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
-[![Sponsor](https://img.shields.io/badge/sponsor-Buy%20Me%20a%20Coffee-orange?logo=buy-me-a-coffee)](https://buymeacoffee.com/crucify020v)
+[![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
+
+> **分支说明：** 本仓库维护于 [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents)（基于 [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)，遵循 CC BY-NC 4.0 协议），新增 **Scopus 检索 API 客户端（`scripts/scopus_client.py`）**、**Scopus 目标期刊检索技能（`academic-journal-finder`）+ Stdio MCP 服务器（`scripts/scopus_journal_finder_mcp.py`）**，并规划扩展 Web of Science、ERIC、IEEE、PubMed 等数据库集成。欢迎通过 [Saweria](https://saweria.co/vnot01) 支持此分支。
 
 [English](README.md) | [繁體中文版](README.zh-TW.md) | [日本語版](README.ja-JP.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md)
 
@@ -276,6 +278,10 @@ ARS Stage 2 写作      →  用验证过的实验结果撰写论文
 ### SR-Screener (v1.0.0)
 
 4 个 agent 的研究筛选，位于 `academic-deep-research`（问题、计划书、检索）与 `academic-paper`（撰写综述）之间。模式：protocol、quick、pilot、ta-screen、ft-screen、adjudicate、audit、report。两位盲审的审查者 subagent（只能用 Read 与 Grep）按用户确认的筛选规则审每一条记录，第三位审查者裁决"晋级 vs. 排除"的冲突；只用标准库的 Python 脚本负责解析 RIS / PubMed .nbib / Web of Science / CSV 导出文件、去重、分批、合并，并产出筛选记录表、RIS 分组、PRISMA 2020 数字、含 `[TO COMPLETE]` 字段的方法段草稿，以及 `literature_corpus[]` 文件。Agent 遵守的规则（不是运行时保证）：用户确认筛选规则前不筛任何记录、失败的调用不会被当成默认"排除"、数字发表前由研究团队核查决定。详见 [`academic-sr-screener/SKILL.md`](academic-sr-screener/SKILL.md)。
+
+### Academic Journal Finder (v1.0.0) + Stdio MCP 服务器
+
+面向 Scopus 收录期刊的目标期刊发现与评估技能（`vnot-programming` 分支扩展）。模式：`match`、`lookup`、`compare`。基于 Python 标准库的混合引擎（[`scripts/scopus_journal_finder.py`](scripts/scopus_journal_finder.py)）整合 OpenAlex Works→Sources 聚合、DOAJ 公开 API（官方开放获取 APC 与 `publication_time_weeks`）、可选 Elsevier Scopus Serial Title API（`SCOPUS_API_KEY` 获取 CiteScore 与 Q1–Q4 分区）以及可选本地 SCImago/Scopus CSV（`SCOPUS_SJR_CSV`）；同时提供零外部依赖的 JSON-RPC 2.0 Stdio MCP 服务器（[`scripts/scopus_journal_finder_mcp.py`](scripts/scopus_journal_finder_mcp.py)），暴露 `find_target_journals`、`lookup_journal_metrics`、`extract_manuscript_profile` 和 `search_scopus_articles` 四个工具，严格执行 HTTPS 主机白名单并在 `verification_gaps` 中标明需人工核验的字段，输出 6 列目标期刊表（期刊名、出版社、Scopus 分区、预估 APC、录用周期、官方 URL）。详见 [`academic-journal-finder/SKILL.md`](academic-journal-finder/SKILL.md)。
 
 ---
 

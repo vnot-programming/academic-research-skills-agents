@@ -9,9 +9,9 @@ Get from zero to your first AI-assisted research in 3 steps.
 curl -fsSL https://claude.ai/install.sh | bash
 
 # Clone this repo somewhere stable
-git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+git clone https://github.com/vnot-programming/academic-research-skills-agents.git ~/academic-research-skills
 
-# Install each of the five skills into your project's .claude/skills/
+# Install each of the six skills into your project's .claude/skills/
 cd /path/to/your/project
 mkdir -p .claude/skills
 ln -s ~/academic-research-skills/academic-deep-research .claude/skills/academic-deep-research
@@ -19,6 +19,7 @@ ln -s ~/academic-research-skills/academic-paper .claude/skills/academic-paper
 ln -s ~/academic-research-skills/academic-paper-reviewer .claude/skills/academic-paper-reviewer
 ln -s ~/academic-research-skills/academic-pipeline .claude/skills/academic-pipeline
 ln -s ~/academic-research-skills/academic-sr-screener .claude/skills/academic-sr-screener
+ln -s ~/academic-research-skills/academic-journal-finder .claude/skills/academic-journal-finder
 
 # academic-sr-screener's reviewer subagent (for dual-review screening runs)
 mkdir -p .claude/agents

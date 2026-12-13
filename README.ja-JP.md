@@ -3,7 +3,9 @@
 [![Version](https://img.shields.io/badge/version-v3.24.5-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.24.5)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
-[![Sponsor](https://img.shields.io/badge/sponsor-Buy%20Me%20a%20Coffee-orange?logo=buy-me-a-coffee)](https://buymeacoffee.com/crucify020v)
+[![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
+
+> **フォークに関するお知らせ:** [vnot-programming/academic-research-skills-agents](https://github.com/vnot-programming/academic-research-skills-agents) で保守されています（[Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) の CC BY-NC 4.0 フォーク）。**Scopus Search API クライアント（`scripts/scopus_client.py`）**、**Scopus 対象ジャーナル探索スキル（`academic-journal-finder`）＋ Stdio MCP サーバー（`scripts/scopus_journal_finder_mcp.py`）**を追加しており、Web of Science・ERIC・IEEE・PubMed 連携を拡張予定です。支援は [Saweria](https://saweria.co/vnot01) から。
 
 [English](README.md) | [简体中文版](README.zh-CN.md) | [繁體中文版](README.zh-TW.md) | [한국어](README.ko-KR.md) | [Español](README.es-ES.md) | [Português](README.pt-BR.md)
 
@@ -276,6 +278,10 @@ You: "status"
 ### SR-Screener（v1.0.0）
 
 `academic-deep-research`（問い、プロトコル、検索）と `academic-paper`（レビュー論文の執筆）の間を担う 4 エージェントの文献スクリーニング。モード: protocol、quick、pilot、ta-screen、ft-screen、adjudicate、audit、report。盲検化された 2 つのレビュアー subagent（Read と Grep のみ）がユーザー確定済みのプロトコルで全レコードを判定し、第三レビュアーが「進める vs. 除外」の不一致を裁定します。標準ライブラリのみの Python スクリプトが RIS / PubMed .nbib / Web of Science / CSV エクスポートの解析、重複除去、バッチ化、統合を行い、スクリーニングログ、RIS グループ、PRISMA 2020 の数値、`[TO COMPLETE]` 欄付きの方法セクション草稿、`literature_corpus[]` ファイルを生成します。エージェントが従うルール（実行時の保証ではありません）: ユーザーがプロトコルを確定するまでスクリーニングしない、失敗した呼び出しを既定の「除外」にしない、数値を報告する前にレビューチームが判定を確認する。詳細は [`academic-sr-screener/SKILL.md`](academic-sr-screener/SKILL.md)。
+
+### Academic Journal Finder（v1.0.0）+ Stdio MCP サーバー
+
+Scopus 収録の投稿先ジャーナル探索・評価スキル（`vnot-programming` フォーク拡張）。モード: `match`、`lookup`、`compare`。標準ライブラリのみの Python エンジン（[`scripts/scopus_journal_finder.py`](scripts/scopus_journal_finder.py)）が OpenAlex Works→Sources 集計、DOAJ 公開 API（公式 OA APC および `publication_time_weeks`）、任意の Elsevier Scopus Serial Title API（`SCOPUS_API_KEY` による CiteScore・Q1–Q4 判定）、および任意のローカル SCImago/Scopus CSV（`SCOPUS_SJR_CSV`）を統合します。さらに依存関係ゼロの JSON-RPC 2.0 Stdio MCP サーバー（[`scripts/scopus_journal_finder_mcp.py`](scripts/scopus_journal_finder_mcp.py)）により `find_target_journals`、`lookup_journal_metrics`、`extract_manuscript_profile`、`search_scopus_articles` を提供し、未検証項目は `verification_gaps` として明示した上で 6 列のジャーナル比較表を出力します。詳細は [`academic-journal-finder/SKILL.md`](academic-journal-finder/SKILL.md)。
 
 ---
 

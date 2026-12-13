@@ -32,7 +32,13 @@ Seluruh 6 skill utama dipasang di `~/.agents/skills/` (atau melalui symlink ke `
    PATH="<VENV_PATH>/bin:$PATH" pytest -q
    ```
 
-## 4. Roadmap Ekstensi Database Akademik
+## 4. MCP Server & CLI Jurnal Target Scopus (`academic-journal-finder`)
+- **MCP Server (Stdio, Zero External Deps):** `<PROJECT_ROOT>/scripts/scopus_journal_finder_mcp.py` (contoh konfigurasi di `tools/Antigravity/mcp_config.example.json` untuk `~/.gemini/config/mcp_config.json`).
+- **Tools MCP:** `find_target_journals`, `lookup_journal_metrics`, `extract_manuscript_profile`, dan `search_scopus_articles`.
+- **CLI Langsung:** `scripts/scopus_journal_finder.py` (`from-manuscript`, `find`, `lookup`) dan `scripts/scopus_client.py` (`search`, `doi`, `title`).
+- **Aturan Anti-Halusinasi Metrik Jurnal:** Setiap field yang masuk `verification_gaps` (`scopus_quartile`, `apc_official_fee`, `acceptance_duration`) wajib diverifikasi langsung terhadap SCImagoJR / halaman resmi penerbit sebelum menyajikan tabel 6 kolom (`Nama Jurnal | Penerbit | Kuartil (Scopus) | Estimasi APC* | Durasi Accepting | URL`).
+
+## 5. Roadmap Ekstensi Database Akademik
 Pengembangan lanjutan pada fork ini difokuskan pada penambahan/ekstensi integrasi pencarian, pengambilan metadata, dan verifikasi literatur untuk:
 - **Scopus**
 - **Web of Science (WoS)**
@@ -41,6 +47,6 @@ Pengembangan lanjutan pada fork ini difokuskan pada penambahan/ekstensi integras
 - **PubMed**
 - Serta sumber indeksasi akademik terkait lainnya.
 
-## 5. Kepatuhan Lisensi (CC BY-NC 4.0)
+## 6. Kepatuhan Lisensi (CC BY-NC 4.0)
 - Pertahankan atribusi hak cipta penulis asli (`Cheng-I Wu` / `Imbad0202`) di `LICENSE` dan `NOTICE.md`.
 - Cantumkan catatan modifikasi/ekstensi `vnot-programming` dan tautan dukungan `https://saweria.co/vnot01` pada perubahan baru.
