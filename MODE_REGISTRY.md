@@ -4,7 +4,7 @@ Single source of truth for all modes across the ARS suite. **43 modes** across 7
 
 When adding or modifying modes, update this file first — SKILL.md files and CLAUDE.md should reference this registry.
 
-Last updated: v3.24.5 (2026-11-26)
+Last updated: v3.25.0 (2026-12-15)
 
 ---
 

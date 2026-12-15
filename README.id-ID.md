@@ -2,7 +2,7 @@
 
 **Academic Research Skills for Agentic AI: riset → penulisan → peer review → revisi → finalisasi**
 
-[![Version](https://img.shields.io/badge/version-v3.24.5-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.24.5)
+[![Version](https://img.shields.io/badge/version-v3.25.0-blue)](https://github.com/vnot-programming/academic-research-skills-agents/releases/tag/v3.25.0)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
@@ -174,7 +174,7 @@ Pipeline penulisan 12 agen dengan 11 mode (`full`, `plan`, `outline-only`, `revi
 ### Academic Paper Reviewer (v1.11.1)
 Peer review multi-perspektif 7 agen dengan penilaian naratif berbasis kriteria dan bukti. Mode: `full`, `re-review`, `quick`, `methodology-focus`, `guided`, `calibration`.
 
-### Academic Pipeline (v3.24.5)
+### Academic Pipeline (v3.25.0)
 Orkestrator 10 tahap dengan verifikasi integritas wajib (Stage 2.5 + 4.5), review dua tahap, *R&R Traceability Matrix* (Schema 11), *Compliance Agent* (PRISMA-trAIce + RAISE), dan *Collaboration Depth Observer*.
 
 ### SR-Screener (v1.0.0)
@@ -205,7 +205,6 @@ Extended by vnot-programming (https://github.com/vnot-programming/academic-resea
 
 Riwayat lengkap rilis tersedia di [CHANGELOG.md](CHANGELOG.md).
 
-- **Unreleased (Fork Extensions `vnot-programming`, 2026-12):** Menambahkan skill `academic-integrity-checker` v1.0.0 + Stdio MCP Server (`scripts/academic_integrity_checker.py`, `scripts/academic_integrity_checker_mcp.py`) dengan fitur mirip Turnitin (perbandingan 2 artikel, perbandingan 1 artikel vs jurnal terpublish, deteksi sinyal AI heuristik + saran revisi etis, audit halusinasi & sitasi, integrasi opsional LiteLLM OpenAI-compatible, serta bundle folder file asli + laporan MD/JSON/HTML), skill `academic-journal-finder` v1.0.0 + Stdio MCP Server, klien Elsevier Scopus Search API (`scripts/scopus_client.py`), serta lokalisasi README Bahasa Indonesia (`README.id-ID.md`) dan Bahasa Thailand (`README.th-TH.md`).
+- **v3.25.0 (2026-12-15):** Merilis 2 skill baru (`academic-journal-finder` v1.0.0 dan `academic-integrity-checker` v1.0.0 — total 7 skill, 43 mode), 2 Stdio MCP Server tanpa dependensi eksternal (`scripts/scopus_journal_finder_mcp.py`, `scripts/academic_integrity_checker_mcp.py`) termasuk kalibrasi threshold parafrase semantik LiteLLM `0.70` & auto-fallback `mcp_config.json`, klien Elsevier Scopus Search API (`scripts/scopus_client.py`), lokalisasi `README.id-ID.md` & `README.th-TH.md`, serta pembaruan hulu (Writing Quality Check §D, cek retraksi DOI opsional, dan perbaikan resolver/formatter/Windows).
 - **v3.24.5 (2026-11-26):** Pengecekan ulang sitasi setelah revisi, aturan *exact-title* Tier 0, pemeriksaan premis klaim pada `source_verification_agent`, dan penyempurnaan *formatter* & resolver.
 - **v3.24.4 (2026-11-19):** Varian *committee-correspondence* untuk komite etik riset, temuan di bawah konsensus (`CORROBORATED` / `SINGLE-REVIEWER`) pada roadmap & surat penulis, dan dukungan verifikator cross-model baru.
-- **v3.24.3 (2026-11-14):** Surat penulis dalam bahasa pengguna pada review `full`, peningkatan *field analyst*, serta penghitungan teks CJK pada pemeriksaan Phase 1.

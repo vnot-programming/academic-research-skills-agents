@@ -675,7 +675,7 @@ def _check_agent_count_claim(root: Path) -> list[str]:
         p.resolve()
         for p in root.rglob("*_agent.md")
         if ".git" not in p.parts
-        and p.relative_to(root).parts[0] != "agents"  # plugin-root mirror = aliases (#413)
+        and p.relative_to(root).parts[0] not in {"agents", "tools"}  # mirror aliases (#413) & IDE bundles
     })
     return [
         f"{plugin_json}: description claims an agent count of {claimed} "

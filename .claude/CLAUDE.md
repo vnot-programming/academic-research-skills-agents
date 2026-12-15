@@ -9,10 +9,16 @@ A suite of Claude Code skills for rigorous academic research, paper writing, pee
 | `academic-deep-research` v2.12.1 | 13-agent research team | full, quick, socratic, review, lit-review, three-way-scan, fact-check, systematic-review |
 | `academic-paper` v3.3.1 | 12-agent paper writing | full, plan, outline-only, revision, revision-coach, abstract-only, lit-review, format-convert, citation-check, disclosure, rebuttal-audit |
 | `academic-paper-reviewer` v1.11.1 | Multi-perspective paper review (5 reviewers + optional cross-model DA critique) | full, re-review, quick, methodology-focus, guided, calibration |
-| `academic-pipeline` v3.24.5 | Full pipeline orchestrator | (coordinates all above) |
+| `academic-pipeline` v3.25.0 | Full pipeline orchestrator | (coordinates all above) |
 | `academic-sr-screener` v1.0.0 | Protocol-driven study screening (2 blinded AI reviewers + adjudicator) | protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report |
 | `academic-journal-finder` v1.0.0 | Scopus target journal discovery & quartile/APC/turnaround verification (+ Stdio MCP server) | match, lookup, compare |
 | `academic-integrity-checker` v1.0.0 | Turnitin-style similarity (2-article & vs published journals), heuristic AI-signal audit, hallucination & citation check (+ Stdio MCP server) | compare, published, ai-detect, citations, full-report |
+
+## v3.25.0 Key Additions (Scopus Target Journal Finder + Academic Integrity Checker + 2 Stdio MCP servers + Scopus Search API + id-ID & th-TH READMEs)
+
+- **Sixth skill `academic-journal-finder` v1.0.0 + zero-dependency Stdio MCP server (`scripts/scopus_journal_finder.py`, `scripts/scopus_journal_finder_mcp.py`).** 3 modes (`match`, `lookup`, `compare`) combining OpenAlex Works→Sources aggregation, DOAJ Public API, optional Elsevier Scopus Serial Title API (`SCOPUS_API_KEY`), and optional local SCImago CSV (`SCOPUS_SJR_CSV`) with explicit `verification_gaps` flags for 6-column target-journal tables.
+- **Seventh skill `academic-integrity-checker` v1.0.0 + zero-dependency Stdio MCP server (`scripts/academic_integrity_checker.py`, `scripts/academic_integrity_checker_mcp.py`).** 5 modes (`compare`, `published`, `ai-detect`, `citations`, `full-report`) for Turnitin-style pairwise similarity, open-index published-journal checks, heuristic AI-writing signal audits, DOI/citation hallucination triangulation, optional LiteLLM semantic embeddings (0.70 calibrated threshold + `max_semantic_cosine` + CLI `mcp_config.json` fallback), and self-contained report bundles (`originals/` + MD/JSON/HTML).
+- **Elsevier Scopus Search API client (`scripts/scopus_client.py`), Indonesian (`README.id-ID.md`) & Thai (`README.th-TH.md`) READMEs, and upstream additions/fixes.** Includes Writing Quality Check §D additions (#1246), opt-in DOI retraction list check (#1108), Gemini 4 Neon panel-claim judge, and upstream resolver/formatter/Windows fixes (#1184, #1187, #1192–#1195, #1198, #1201, #1209–#1211, #1215).
 
 ## v3.24.5 Key Additions (a citation re-check after revision + an exact-title Tier 0 rule + a premise check for a claim the user names)
 
@@ -472,7 +478,7 @@ Materials: Editorial Decision Letter, Revision Roadmap, Per-reviewer detailed co
 Materials in: screening protocol source (proposal, PROSPERO record, or `systematic-review` mode protocol), database exports (RIS, PubMed .nbib, Web of Science, CSV), full-text PDFs. Materials out: `*_literature_corpus.yaml` (`literature_corpus[]` entries for the Material Passport), PRISMA 2020 counts, methods draft, exclusion reasons, screening log.
 
 ## Version Info
-- **Suite version**: 3.24.5 (per CHANGELOG.md)
-- **Last Updated**: 2026-11-26
+- **Suite version**: 3.25.0 (per CHANGELOG.md)
+- **Last Updated**: 2026-12-15
 - **Author**: Cheng-I Wu
 - **License**: CC-BY-NC 4.0

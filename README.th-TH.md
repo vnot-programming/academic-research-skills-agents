@@ -2,7 +2,7 @@
 
 **Academic Research Skills for Agentic AI: วิจัย → เขียนบทความ → ตรวจสอบโดยผู้ทรงคุณวุฒิ → แก้ไขปรับปรุง → จัดรูปแบบพร้อมส่งตีพิมพ์**
 
-[![Version](https://img.shields.io/badge/version-v3.24.5-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.24.5)
+[![Version](https://img.shields.io/badge/version-v3.25.0-blue)](https://github.com/vnot-programming/academic-research-skills-agents/releases/tag/v3.25.0)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
@@ -153,7 +153,7 @@ done
 ### Academic Paper Reviewer (v1.11.1)
 การประเมินบทความหลายมุมมองด้วย 7 เอเจนต์แบบอ้างอิงหลักฐานตามเกณฑ์ (6 โหมด: `full`, `re-review`, `quick`, `methodology-focus`, `guided`, `calibration`)
 
-### Academic Pipeline (v3.24.5)
+### Academic Pipeline (v3.25.0)
 ตัวประสานงาน 10 ขั้นตอน พร้อมด่านตรวจสอบความถูกต้องบังคับ (Stage 2.5 และ 4.5), *R&R Traceability Matrix* (Schema 11), *Compliance Agent* (PRISMA-trAIce + RAISE) และ *Collaboration Depth Observer*
 
 ### SR-Screener (v1.0.0)
@@ -161,6 +161,9 @@ done
 
 ### Academic Journal Finder (v1.0.0) + Stdio MCP Server
 สกิลค้นหาและประเมินวารสารเป้าหมายที่อยู่ในฐานข้อมูล Scopus (ส่วนขยายของ fork `vnot-programming`) ประกอบด้วย 3 โหมด (`match`, `lookup`, `compare`) ใช้เอนจิน Python มาตรฐาน ([`scripts/scopus_journal_finder.py`](scripts/scopus_journal_finder.py)) ที่ผสานการรวมแหล่งตีพิมพ์จาก OpenAlex Works→Sources, DOAJ Public API (ค่า APC อย่างเป็นทางการและ `publication_time_weeks`), Elsevier Scopus Serial Title API แบบเลือกใช้ (`SCOPUS_API_KEY` สำหรับ CiteScore และควอร์ไทล์ Q1–Q4) และไฟล์ SCImago/Scopus CSV ในเครื่อง (`SCOPUS_SJR_CSV`) ควบคู่กับเซิร์ฟเวอร์ MCP แบบ Stdio JSON-RPC 2.0 ที่ไม่ต้องติดตั้งแพ็กเกจเสริม ([`scripts/scopus_journal_finder_mcp.py`](scripts/scopus_journal_finder_mcp.py)) ซึ่งเปิดให้เรียกใช้เครื่องมือ `find_target_journals`, `lookup_journal_metrics`, `extract_manuscript_profile` และ `search_scopus_articles` พร้อมระบบจำกัดโดเมน HTTPS และระบุช่องที่ยังต้องยืนยันใน `verification_gaps` ก่อนแสดงตาราง 6 คอลัมน์ ดูรายละเอียดใน [`academic-journal-finder/SKILL.md`](academic-journal-finder/SKILL.md) และ [`academic-journal-finder/references/journal_metrics_protocol.md`](academic-journal-finder/references/journal_metrics_protocol.md)
+
+### Academic Integrity Checker (v1.0.0) + Stdio MCP Server
+สกิลตรวจสอบความซ้ำซ้อนและความถูกต้องทางวิชาการสไตล์ Turnitin (ส่วนขยายของ fork `vnot-programming`) ประกอบด้วย 5 โหมด (`compare`, `published`, `ai-detect`, `citations`, `full-report`) ใช้เอนจินไฮบริด ([`scripts/academic_integrity_checker.py`](scripts/academic_integrity_checker.py)) รองรับ `.md`, `.txt`, `.docx` และ `.pdf` พร้อมการเชื่อมต่อ **LiteLLM OpenAI-compatible** แบบเลือกใช้, การตรวจสอบกับ OpenAlex / Crossref / Europe PMC / arXiv / Scopus, โฟลเดอร์บันเดิลรายงาน (`originals/` + `integrity_report.md`/`.json`/`.html`) และเซิร์ฟเวอร์ Stdio MCP ([`scripts/academic_integrity_checker_mcp.py`](scripts/academic_integrity_checker_mcp.py)) ดูรายละเอียดใน [`academic-integrity-checker/SKILL.md`](academic-integrity-checker/SKILL.md)
 
 ---
 
@@ -181,7 +184,6 @@ Extended by vnot-programming (https://github.com/vnot-programming/academic-resea
 
 ดูประวัติการเปลี่ยนแปลงฉบับเต็มได้ที่ [CHANGELOG.md](CHANGELOG.md)
 
-- **Unreleased (ส่วนขยาย fork `vnot-programming`, 2026-12):** เพิ่มสกิล `academic-journal-finder` v1.0.0, เอนจินค้นหาวารสารเป้าหมายหลายแหล่ง (`scripts/scopus_journal_finder.py`), Stdio MCP Server (`scripts/scopus_journal_finder_mcp.py`), ไคลเอนต์ Elsevier Scopus Search API (`scripts/scopus_client.py`) รวมถึงคู่มือภาษาอินโดนีเซีย (`README.id-ID.md`) และภาษาไทย (`README.th-TH.md`)
+- **v3.25.0 (2026-12-15):** เปิดตัว 2 สกิลใหม่ (`academic-journal-finder` v1.0.0 และ `academic-integrity-checker` v1.0.0 — รวม 7 สกิล 43 โหมด), 2 Stdio MCP Server แบบไร้แพ็กเกจเสริม (`scripts/scopus_journal_finder_mcp.py`, `scripts/academic_integrity_checker_mcp.py`), ไคลเอนต์ Elsevier Scopus Search API (`scripts/scopus_client.py`), คู่มือภาษาอินโดนีเซียและภาษาไทย (`README.id-ID.md`, `README.th-TH.md`) และการแก้ไขตัวจัดรูปแบบ/รีโซลเวอร์จากต้นน้ำ
 - **v3.24.5 (2026-11-26):** เพิ่มการตรวจสอบการอ้างอิงซ้ำหลังการแก้ไข กฎ *exact-title* ระดับ Tier 0 การตรวจข้อสมมติฐานของข้อกล่าวอ้าง และการปรับปรุงตัวจัดรูปแบบ
 - **v3.24.4 (2026-11-19):** เพิ่มแนวทางตอบกลับคณะกรรมการจริยธรรมการวิจัย รายงานข้อค้นพบต่ำกว่าเกณฑ์ฉันทามติ (`CORROBORATED` / `SINGLE-REVIEWER`) และการอัปเดตตัวตรวจสอบข้ามโมเดล
-- **v3.24.3 (2026-11-14):** เพิ่มจดหมายถึงผู้เขียนในภาษาของผู้ใช้สำหรับการรีวิวแบบ `full` ปรับปรุง *field analyst* และการนับข้อความ CJK ใน Phase 1
