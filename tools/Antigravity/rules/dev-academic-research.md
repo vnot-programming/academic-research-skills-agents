@@ -46,7 +46,25 @@ Seluruh 7 skill utama dipasang di `~/.agents/skills/` (atau melalui symlink ke `
 - **Integrasi LiteLLM (Opsional):** Menggunakan OpenAI-compatible gateway melalui env `LITELLM_BASE_URL`, `LITELLM_API_KEY`, `LITELLM_EMBEDDING_MODEL`, dan `LITELLM_CHAT_MODEL` (graceful fallback ke mesin lokal jika belum disiapkan).
 - **Aturan Bundle Folder Laporan:** Setiap laporan wajib membuat folder baru berisi salinan file asli (`originals/`) dan laporan (`integrity_report.md`, `integrity_report.json`, `integrity_report.html`).
 
-## 5. Roadmap Ekstensi Database Akademik
+## 5. Protokol Release & Otomatisasi GitHub Release (`.github/workflows/release.yml`)
+Setiap kali user meminta atau mengonfirmasi pembuatan **release** (`vX.Y.Z`) untuk `academic-research-skills`:
+1. **Promosi Changelog & Sinkronisasi Versi:** Promosikan entri `## [Unreleased]` di `CHANGELOG.md` ke `## [X.Y.Z] - YYYY-MM-DD`, lalu sinkronkan versi suite (`X.Y.Z`) di `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.claude/CLAUDE.md`, `CITATION.cff`, `POSITIONING.md`, `MODE_REGISTRY.md`, `docs/ARCHITECTURE.md`, `academic-pipeline/SKILL.md` (+ salinan `tools/Antigravity/skills/academic-pipeline/SKILL.md`), seluruh 9 README multibahasa, serta perbarui SHA-256 lock di `scripts/check_pipeline_boundary_semantics.py` dan daftar versi di `scripts/check_spec_consistency.py`.
+2. **Verifikasi Pre-Release Wajib:** Jalankan seluruh lint sebelum tag:
+   ```bash
+   cd <PROJECT_ROOT>
+   PYTHONPATH=scripts <VENV_PATH>/bin/python scripts/check_version_consistency.py --tag vX.Y.Z
+   <VENV_PATH>/bin/python scripts/check_spec_consistency.py
+   <VENV_PATH>/bin/python scripts/check_workflow_classification.py
+   ```
+3. **Eksekusi Wajib Setelah User Confirm Release:** Setelah user mengonfirmasi untuk melakukan release, agent **WAJIB** melakukan commit, membuat annotated tag, push branch `main`, dan **menjalankan `git push origin vX.Y.Z`**:
+   ```bash
+   git tag -a vX.Y.Z -m "Release vX.Y.Z"
+   git push origin main
+   git push origin vX.Y.Z
+   ```
+   Perintah `git push origin vX.Y.Z` otomatis memicu workflow `.github/workflows/release.yml` di GitHub Actions untuk menerbitkan halaman **GitHub Release** beserta catatan dari `CHANGELOG.md` memakai `GITHUB_TOKEN` bawaan (tanpa memerlukan PAT eksternal).
+
+## 6. Roadmap Ekstensi Database Akademik
 Pengembangan lanjutan pada fork ini difokuskan pada penambahan/ekstensi integrasi pencarian, pengambilan metadata, dan verifikasi literatur untuk:
 - **Scopus**
 - **Web of Science (WoS)**
@@ -55,6 +73,6 @@ Pengembangan lanjutan pada fork ini difokuskan pada penambahan/ekstensi integras
 - **PubMed**
 - Serta sumber indeksasi akademik terkait lainnya.
 
-## 6. Kepatuhan Lisensi (CC BY-NC 4.0)
+## 7. Kepatuhan Lisensi (CC BY-NC 4.0)
 - Pertahankan atribusi hak cipta penulis asli (`Cheng-I Wu` / `Imbad0202`) di `LICENSE` dan `NOTICE.md`.
 - Cantumkan catatan modifikasi/ekstensi `vnot-programming` dan tautan dukungan `https://saweria.co/vnot01` pada perubahan baru.

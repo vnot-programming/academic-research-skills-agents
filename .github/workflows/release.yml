@@ -1,0 +1,123 @@
+name: GitHub Release
+
+# Automatically publishes a GitHub Release whenever a `v*` tag is pushed
+# (`git push origin vX.Y.Z`), or when manually triggered via workflow_dispatch.
+# Uses the built-in GITHUB_TOKEN (`contents: write`) so no external PAT is needed
+# and organization OAuth App restrictions are respected cleanly.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to publish/update (e.g. v3.25.0)"
+        required: true
+        type: string
+
+concurrency:
+  group: github-release-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve target release tag
+        id: resolve_tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$REF_NAME"
+          fi
+          case "$TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *)
+              echo "::error::Invalid release tag format: $TAG (expected vX.Y.Z)"
+              exit 1
+              ;;
+          esac
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Check out repository at target tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.resolve_tag.outputs.tag }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install verification dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Verify tag matches suite version and CHANGELOG
+        env:
+          PYTHONPATH: scripts
+          RELEASE_TAG: ${{ steps.resolve_tag.outputs.tag }}
+        run: python3 scripts/check_version_consistency.py --tag "$RELEASE_TAG"
+
+      - name: Extract release title and notes from CHANGELOG.md
+        id: notes
+        env:
+          RELEASE_TAG: ${{ steps.resolve_tag.outputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+
+          tag = os.environ["RELEASE_TAG"]
+          version = tag.lstrip("v")
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+
+          heading_re = re.compile(
+              r"^##\s+\[" + re.escape(version) + r"\]([^\n]*)\n", re.MULTILINE
+          )
+          m = heading_re.search(text)
+          if not m:
+              raise SystemExit(f"CHANGELOG.md has no section for [{version}]")
+
+          suffix = m.group(1).strip()
+          # Strip leading "- YYYY-MM-DD — " or "- YYYY-MM-DD" for clean release title
+          title_suffix = re.sub(r"^-\s*\d{4}-\d{2}-\d{2}\s*[—-]?\s*", "", suffix).strip()
+          title = f"{tag} — {title_suffix}" if title_suffix else tag
+
+          body_start = m.end()
+          next_h2 = re.search(r"^##\s+\[", text[body_start:], re.MULTILINE)
+          body = text[body_start : body_start + next_h2.start()] if next_h2 else text[body_start:]
+          body = body.strip() + f"\n\n---\nFull Changelog: `CHANGELOG.md` ({tag})\n"
+
+          pathlib.Path("/tmp/release_notes.md").write_text(body, encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"title={title}\n")
+          PY
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.resolve_tag.outputs.tag }}
+          RELEASE_TITLE: ${{ steps.notes.outputs.title }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" \
+              --title "$RELEASE_TITLE" \
+              --notes-file /tmp/release_notes.md
+          else
+            gh release create "$RELEASE_TAG" \
+              --title "$RELEASE_TITLE" \
+              --notes-file /tmp/release_notes.md \
+              --verify-tag
+          fi
