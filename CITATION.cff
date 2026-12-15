@@ -3,34 +3,55 @@
 # project-wide commitment — future versions may carry different terms.
 # See https://citation-file-format.github.io/ for the schema.
 cff-version: 1.2.0
-title: Academic Research Skills for Claude Code
+title: "Academic Research Skills for Agentic AI: research → write → review → revise → finalize"
 message: >-
   If you use this software in your research, please cite it
   using the metadata from this file.
 type: software
 authors:
-  - family-names: Wu
-    given-names: Cheng-I
-    orcid: https://orcid.org/0009-0008-9523-0103
-repository-code: https://github.com/Imbad0202/academic-research-skills
-url: https://github.com/Imbad0202/academic-research-skills
+  - family-names: Laksana
+    given-names: Feri Febria
+    orcid: https://orcid.org/0000-0001-9168-8020
+    affiliation: Kasetsart University; Universitas Nahdlatul Ulama Yogyakarta
+repository-code: https://github.com/vnot-programming/academic-research-skills-agents
+url: https://github.com/vnot-programming/academic-research-skills-agents
 abstract: >-
-  A source-available academic research copilot framework for
-  noncommercial scholarly use. A suite of Claude Code skills that
-  assists human researchers through the full research-to-publication
-  pipeline: research, write, integrity-check, review, revise, finalize.
+  Academic Research Skills for Agentic AI: research → write → review → revise →
+  finalize. Multi-agent pipeline for systematic reviews (PRISMA), citation
+  verification, peer review, and Scopus/WoS/ERIC/IEEE/PubMed integration.
 keywords:
   - academic-research
-  - claude-code
-  - research-workflow
-  - literature-review
+  - academic-writing
+  - agent-skills
+  - agentic-ai
+  - ai-agents
   - citation-verification
+  - literature-review
+  - meta-analysis
   - peer-review
-  - scholarly-writing
+  - prisma-2020
+  - scholarly-publishing
+  - systematic-review
+  - tools-and-automation
 license: CC-BY-NC-4.0
 version: 3.25.0
 date-released: 2026-12-15
-# Zenodo concept DOI — represents all versions, always resolves to the latest.
-# (Per-release version DOIs are minted by Zenodo automatically; citing the
-#  concept DOI above always resolves to the latest version.)
-doi: 10.5281/zenodo.20696614
+doi: 10.5281/zenodo.25231733
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25231733
+    description: Zenodo software archive DOI for this fork distribution
+  - type: url
+    value: https://saweria.co/vnot01
+    description: Project sponsorship and community support
+references:
+  - type: software
+    title: Academic Research Skills for Claude Code
+    authors:
+      - family-names: Wu
+        given-names: Cheng-I
+        orcid: https://orcid.org/0009-0008-9523-0103
+    repository-code: https://github.com/Imbad0202/academic-research-skills
+    doi: 10.5281/zenodo.20696614
+    license: CC-BY-NC-4.0
+    notes: Original upstream project adapted and extended under CC-BY-NC-4.0.

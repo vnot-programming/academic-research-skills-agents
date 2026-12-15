@@ -1,7 +1,7 @@
 # Claude Code를 위한 Academic Research Skills
 
 [![Version](https://img.shields.io/badge/version-v3.25.0-blue)](https://github.com/vnot-programming/academic-research-skills-agents/releases/tag/v3.25.0)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25231733-blue)](https://doi.org/10.5281/zenodo.25231733)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
 
