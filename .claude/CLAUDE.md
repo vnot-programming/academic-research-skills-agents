@@ -9,10 +9,15 @@ A suite of Claude Code skills for rigorous academic research, paper writing, pee
 | `academic-deep-research` v2.12.1 | 13-agent research team | full, quick, socratic, review, lit-review, three-way-scan, fact-check, systematic-review |
 | `academic-paper` v3.3.1 | 12-agent paper writing | full, plan, outline-only, revision, revision-coach, abstract-only, lit-review, format-convert, citation-check, disclosure, rebuttal-audit |
 | `academic-paper-reviewer` v1.11.1 | Multi-perspective paper review (5 reviewers + optional cross-model DA critique) | full, re-review, quick, methodology-focus, guided, calibration |
-| `academic-pipeline` v3.25.0 | Full pipeline orchestrator | (coordinates all above) |
+| `academic-pipeline` v3.25.1 | Full pipeline orchestrator | (coordinates all above) |
 | `academic-sr-screener` v1.0.0 | Protocol-driven study screening (2 blinded AI reviewers + adjudicator) | protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report |
 | `academic-journal-finder` v1.0.0 | Scopus target journal discovery & quartile/APC/turnaround verification (+ Stdio MCP server) | match, lookup, compare |
 | `academic-integrity-checker` v1.0.0 | Turnitin-style similarity (2-article & vs published journals), heuristic AI-signal audit, hallucination & citation check (+ Stdio MCP server) | compare, published, ai-detect, citations, full-report |
+
+## v3.25.1 Key Additions (Zenodo CITATION.cff metadata + automated GitHub Release workflow + fork DOI & title alignment)
+
+- **Zenodo & GitHub citation metadata (`CITATION.cff`, `POSITIONING.md`, all 9 READMEs).** Updated software title to `Academic Research Skills for Agentic AI: research → write → review → revise → finalize`, ORCID `0000-0001-9168-8020`, Zenodo DOI `10.5281/zenodo.25231733`, 13 topic keywords, and CC BY-NC 4.0 upstream attribution in CFF `references`.
+- **Automated GitHub Release workflow (`.github/workflows/release.yml`).** Publishes/updates GitHub Releases automatically on `git push origin vX.Y.Z` using built-in `GITHUB_TOKEN` after passing `check_version_consistency.py --tag`.
 
 ## v3.25.0 Key Additions (Scopus Target Journal Finder + Academic Integrity Checker + 2 Stdio MCP servers + Scopus Search API + id-ID & th-TH READMEs)
 
@@ -478,7 +483,7 @@ Materials: Editorial Decision Letter, Revision Roadmap, Per-reviewer detailed co
 Materials in: screening protocol source (proposal, PROSPERO record, or `systematic-review` mode protocol), database exports (RIS, PubMed .nbib, Web of Science, CSV), full-text PDFs. Materials out: `*_literature_corpus.yaml` (`literature_corpus[]` entries for the Material Passport), PRISMA 2020 counts, methods draft, exclusion reasons, screening log.
 
 ## Version Info
-- **Suite version**: 3.25.0 (per CHANGELOG.md)
+- **Suite version**: 3.25.1 (per CHANGELOG.md)
 - **Last Updated**: 2026-12-15
 - **Author**: Cheng-I Wu
 - **License**: CC-BY-NC 4.0

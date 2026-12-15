@@ -6,6 +6,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.25.1] - 2026-12-15 — Zenodo CITATION.cff metadata, automated GitHub Release workflow, and fork DOI & title alignment
+
+> **Patch release preparing clean Zenodo + GitHub citation archiving and automated release publishing:** Updates `CITATION.cff` (CFF 1.2.0) with the fork title (`Academic Research Skills for Agentic AI: research → write → review → revise → finalize`), primary author ORCID (`https://orcid.org/0000-0001-9168-8020`), Zenodo DOI (`10.5281/zenodo.25231733`), 13 topic keywords, sponsorship identifier (`https://saweria.co/vnot01`), and upstream CC BY-NC 4.0 `references` attribution; updates `POSITIONING.md` and DOI badges across all 9 localized READMEs; and includes `.github/workflows/release.yml` for automated `GITHUB_TOKEN`-based GitHub Releases on every `v*` tag push (classified in `docs/ARCHITECTURE.md` §7.1).
+
+### Added
+
+- **Automated GitHub Release workflow (`.github/workflows/release.yml`).** Publishes or updates GitHub Releases automatically on `push: tags: ["v*"]` (and `workflow_dispatch`) using the built-in `GITHUB_TOKEN` (`contents: write`), enforcing `scripts/check_version_consistency.py --tag` before extracting release notes from `CHANGELOG.md`. Registered in `docs/ARCHITECTURE.md` §7.1 (15 workflows).
+
+### Changed
+
+- **Zenodo & GitHub Citation Metadata (`CITATION.cff`, `POSITIONING.md`, and all 9 READMEs).** Updated software title to `Academic Research Skills for Agentic AI: research → write → review → revise → finalize`, updated author metadata (`Feri Febria Laksana`, ORCID `0000-0001-9168-8020`), updated Zenodo DOI to `10.5281/zenodo.25231733`, added 13 repository keywords and Saweria identifier, and preserved upstream CC BY-NC 4.0 attribution (`Cheng-I Wu`, `10.5281/zenodo.20696614`) in CFF `references`.
+
 ## [3.25.0] - 2026-12-15 — Scopus Target Journal Finder, Academic Integrity Checker, 2 Stdio MCP servers, Scopus Search API, Indonesian & Thai READMEs, and upstream resolver/formatter repairs
 
 > **Two new top-level skills (`academic-journal-finder` v1.0.0 and `academic-integrity-checker` v1.0.0 — 7 skills, 43 modes total), two zero-dependency Stdio MCP servers, direct Elsevier Scopus Search API support, Bahasa Indonesia & Thai READMEs, plus upstream retraction-list, Writing Quality Check, and resolver/formatter fixes:** Adds `academic-journal-finder` (`scripts/scopus_journal_finder.py` + `scripts/scopus_journal_finder_mcp.py`, 3 modes: `match`, `lookup`, `compare`) combining OpenAlex Works→Sources, DOAJ API, optional Elsevier Serial Title API, and optional local SCImago CSV with explicit `verification_gaps` for 6-column target-journal tables; adds `academic-integrity-checker` (`scripts/academic_integrity_checker.py` + `scripts/academic_integrity_checker_mcp.py`, 5 modes: `compare`, `published`, `ai-detect`, `citations`, `full-report`) for Turnitin-style pairwise similarity, open-index published-journal probing, heuristic AI-writing signal audits, DOI/citation hallucination triangulation, optional LiteLLM semantic embeddings (calibrated 0.70 threshold, `max_semantic_cosine`, and CLI `mcp_config.json` fallback), and self-contained report bundles (`originals/` + MD/JSON/HTML); adds Elsevier Scopus Search API (`scripts/scopus_client.py`); adds `README.id-ID.md` and `README.th-TH.md` across all 9 localized READMEs; and includes upstream additions (#1246, #1108, Gemini 4 Neon panel-claim judge) and resolver/formatter/Windows fixes (#1137, #1142, #1184, #1187, #1192–#1195, #1198, #1201, #1209–#1211, #1215, #1025, #1130).

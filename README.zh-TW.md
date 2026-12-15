@@ -1,6 +1,6 @@
 # Academic Research Skills for Agentic AI
 
-[![Version](https://img.shields.io/badge/version-v3.25.0-blue)](https://github.com/vnot-programming/academic-research-skills-agents/releases/tag/v3.25.0)
+[![Version](https://img.shields.io/badge/version-v3.25.1-blue)](https://github.com/vnot-programming/academic-research-skills-agents/releases/tag/v3.25.1)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25231733-blue)](https://doi.org/10.5281/zenodo.25231733)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
@@ -281,7 +281,7 @@ ARS Stage 2 寫作      →  用驗證過的實驗結果撰寫論文
 
 7 個 Agent 的多視角審查，採 **逐準則、證據錨定的敘事判斷**。模式：full、re-review、quick、methodology-focus、guided、calibration。目前 live review 與 Schema 6 package 一律為 `NOT_CALIBRATED`；完整 calibration 可產生有界候選 profile，但尚未接上 live review。不得以固定總分對照接受、小修、大修或退稿。第一輪審查面板 vs. 契約治理再審派送的分界：見 ARCHITECTURE.md §3 Stage 3 / Stage 3'。
 
-### Academic Pipeline (v3.25.0)
+### Academic Pipeline (v3.25.1)
 
 10 階段調度器，含誠信驗證、兩階段審查、蘇格拉底指導、協作品質評估。Pipeline 規則（由 agent 依流程遵守，不是執行期保證）：每個階段都需使用者確認 checkpoint；誠信驗證（Stage 2.5 + 4.5）為 MANDATORY 且沒有不留紀錄的繞過路徑（所有覆寫都須記錄使用者理由、供 Stage 6 使用）；R&R 追溯矩陣（Schema 11）把每一項審查意見對應到作者的修訂宣稱，並記錄複審是否驗證通過。v3.4 新增 Compliance Agent（PRISMA-trAIce + RAISE）於 Stage 2.5 / 4.5。v3.5 新增 **協作深度觀察員**（`collaboration_depth_agent`，僅諮詢性質、永不阻擋流程）於每一次 FULL/SLIM checkpoint 與 pipeline 完成時。MANDATORY 誠信閘門（2.5 / 4.5）明確跳過觀察員，避免稀釋合規檢查。理論基礎：Wang & Zhang (2026), IJETHE 23:11。逐階段矩陣（agent、產出物、閘門）：見 ARCHITECTURE.md §3。
 
@@ -357,6 +357,10 @@ https://github.com/Imbad0202/academic-research-skills
 
 這裡只列最近三個版本。完整更新紀錄在英文版 [CHANGELOG.md](CHANGELOG.md)。到 v3.21.2 為止的繁體中文版本摘要已凍結存放於 [docs/changelog-archive/zh-TW.md](docs/changelog-archive/zh-TW.md)，之後不再更新。
 
+### v3.25.1（2026-12-15）— Zenodo CITATION.cff 中繼資料、GitHub Release 自動工作流程與分支 DOI/標題同步
+
+> **面向 Zenodo 與 GitHub 引用歸檔及自動發佈的修補版本：** 更新 `CITATION.cff`（CFF 1.2.0）為分支標題（`Academic Research Skills for Agentic AI: research → write → review → revise → finalize`）、ORCID（`0000-0001-9168-8020`）、Zenodo DOI（`10.5281/zenodo.25231733`）、13 個主題關鍵字、Saweria 連結及 `references` 中的上游 CC BY-NC 4.0 署名；同步更新 `POSITIONING.md` 與 9 份多語 README 的 DOI 徽章；並納入推送 `v*` 標籤時以 `GITHUB_TOKEN` 自動發佈 GitHub Release 的 `.github/workflows/release.yml`。
+
 ### v3.25.0（2026-12-15）— Scopus 目標期刊檢索、Academic Integrity Checker、2 個 Stdio MCP 伺服器、Scopus Search API 與印尼語/泰語 README
 
 > **新增兩項頂層技能（`academic-journal-finder` v1.0.0 與 `academic-integrity-checker` v1.0.0，總計 7 項技能、43 種模式）、兩個零外部相依 Stdio MCP 伺服器、Elsevier Scopus Search API 用戶端（`scripts/scopus_client.py`）、印尼語（`README.id-ID.md`）與泰語（`README.th-TH.md`）README，以及上游撤稿查核、Writing Quality Check 與解析器/formatter 修復：** 新增 `academic-journal-finder`（3 種模式：`match`、`lookup`、`compare`）與 Turnitin 風格的 `academic-integrity-checker`（5 種模式：`compare`、`published`、`ai-detect`、`citations`、`full-report`，含校準後的 0.70 LiteLLM 語意改寫門檻、`max_semantic_cosine`、CLI `mcp_config.json` 自動回退與自包含報告資料夾），並同步整合上游改進（#1246、#1108、#1184、#1187、#1192–#1195、#1198、#1201、#1209–#1211、#1215）。
@@ -364,8 +368,4 @@ https://github.com/Imbad0202/academic-research-skills
 ### v3.24.5（2026-11-26）— 修稿後重新查核引用、Tier 0 改用完全相符的標題規則，以及檢查使用者指定主張的前提
 
 > **引用、來源查核與 formatter 修復，加上一個使用者要求才會執行的新步驟；沒有新 skill 或模式，提示層的改動未經量測：**在 `academic-paper` `full` 模式中，Phase 6 的修稿回合或 Option A 修改只要新增、刪除或改動了引用或參考文獻條目，Phase 7 前就會重新查核引用，formatter 改用重新查核後的稿件與參考文獻清單（#1071）。使用者在修稿回合以外、於對話中要求的引用修改不在此範圍，記在 #1145。formatter 會保留已回報的不一致所要求保留的引用或參考文獻條目，但保留的條目仍須符合目標格式；確切的例外規則見 CHANGELOG 條目（#1152、#1155、#1161）。這些引用與 formatter 規則屬提示層。Tier 0 提示只在正規化後的標題完全相同時，才接受標題搜尋或 DOI 找到的結果，並另外要求第一作者姓氏相符（#1146）。作者比對，以及 DOI 結果的完全標題比對，都屬提示層；腳本沒有為這兩項比對修改。OpenAlex、Crossref 與 arXiv 的協定文件現在說明同一條標題搜尋的完全標題規則（#1148）。Semantic Scholar、OpenAlex 與 Crossref 的 DOI 查詢，以及 arXiv ID 查詢，任一方標題正規化後為空字串，就不採用該結果（#1163、#1166）。針對受查 DOI 的 Crossref 撤稿與恢復通知，最新時間相同時，不論輸入順序都回傳 `disputed`（#1150）。日期粗略到無法排出先後的 Crossref 撤稿與恢復通知回傳 `disputed`；只有年份或年月的通知日期，也不再當成確切的通知日期回報（#1154、#1170）。OpenAlex、Crossref 與 arXiv 在收到狀態列之前請求就失敗，或狀態列格式錯誤時，拋出原有的 unavailable 錯誤；Semantic Scholar 收到格式錯誤的狀態列後，同一批次不再送出請求（#1181）。參考文獻標題為 null 或正規化後為空時，OpenAlex、Crossref 與 arXiv 不做標題搜尋（#1171、#1177、#1180）。formatter 的詞數（word count）變動達 1% 以上時會觸發逐節比對，變動本身不再判定不通過（#1162）。formatter 的 Vancouver 文中引用編號使用圓括號，IEEE 使用方括號；只有在盲審版本中，完整性檢查才允許依 Author Information 步驟移除全部作者資訊；輸入的作者名單已經截短、又取得不到必須列出的姓名時，formatter 不自行補上，改為提出內容問題（#1172）。這些 formatter 規則屬提示層。使用者要求檢查某個主張的前提時，`source_verification_agent` 會列出一到四個前提，逐一對照通過 Reference Existence Verification 的來源並標記結果；它不判定主張成立與否，屬於提示層的單一 agent 評估（#1128、#1133）。條件超過四個的主張可能拆分不完整，而且不會標示拆分不完整；沒有任何前提被標為必要時，`Reading` 可能寫出所有必要前提都成立，即使沒有任何前提獲得支持；沒有支持的前提仍會被標出，整個主張也仍要經過兩個獨立來源的交叉查核。較小的修復：Phase 6 的審查輸入寫明每一輪審的是哪份稿件（#1136）；Phase 6a 的 lint 指示允許 #684 的 pointer authority（#1143）；兩處委員會來函的指引改成與 Activation gate 一致（#1123、#1132）；`timeline_extraction_agent` 不再引用不存在的檢查（#1129）；resume 或 compaction 之後，SessionStart 公告改用 plugin agent 目前的名稱（#1168）；arXiv 協定文件寫明，沒有 arXiv ID 的引用會略過 arXiv resolver（#1178）。README 列出給 DeepSeek Harness（DSH）用的姊妹發行版，它沒有移植 Claude Code hooks，ARS 維護者也沒有稽核或執行它的程式碼（#1126）；三份翻譯版 README 補上 `rebuttal-audit` 範例（#1176）。
-
-### v3.24.4（2026-11-19）— 委員會來函變體只限研究倫理審查、未達共識門檻的意見進入 roadmap 與信件，以及 GPT-6.2 Astra 成為建議的 OpenAI 查核模型
-
-> **審查、revision-coach、跨模型查核與 Windows 修復；沒有新 skill 或模式，提示層的改動未經量測：**`revision-coach` 的委員會來函變體現在只處理一種意見：研究涉及人類參與者、其資料或其生物檢體，而由對該研究有正式審查權的機構，在正式的研究倫理審查或人類受試者保護審查中提出的意見。教練採用這個變體前，回覆開頭先引用使用者指名該機構的原話；使用者自己的發言沒有指名時，教練會先問是哪個機構、在什麼審查中提出（#907）。預先登錄的 eval 執行用的是這些規則較早的文字，最終規則還沒在 plugin eval 中跑過，重測記在 #1122。這道關卡的已知限制（例如使用者指名了機構、但審查性質不明）列在 #1123。信件新增 Below the Consensus Bar 一節，列出第一輪中四位非 DA 審查者有兩位提出且無衝突、或只有一位提出的意見；`revision-roadmap/1.1` 給這些意見 `CORROBORATED` 與 `SINGLE-REVIEWER` 兩個等級，`revision-roadmap/1.0` 的 roadmap 仍可讀取，但無法記錄這兩個值（#1100）。Devil's Advocate 會把核心主張所依賴、卻沒有支持的前提列成一條 issue row；單一審查者的意見也出現在 DA 的 issue row 時，synthesizer 會加上標記，這個標記不會提高該意見的等級，也不代表有獨立判斷（#1098）。`reviewer_full` contract 的雜湊值改變，所以舊雜湊值下的 seeded-defect 執行結果不能直接比較。領域分析者會指出由哪個審查席位檢查稿件假設誰受益、誰承擔代價，或寫 `Seat: none` 並說明缺口（#1098）。領域審查者以稿件標明的日期判斷文獻涵蓋；稿件沒有標明日期、以及文獻可能晚於稿件時怎麼處理，CHANGELOG 條目有說明（#1107 的一部分）。GPT-6.2 Astra 成為暫定的跨模型查核模型，也是建議的 OpenAI id；它只在 ChatGPT 訂閱的引文查核傳輸上通過入門冒煙測試，沒有 Promotion Bakeoff 紀錄，GPT-6.2 的 system card 也還沒為 ARS 稽核。在 Responses API 路徑上，`openai_effort_guard.sh` 會在請求送出前拒絕它的 `none`、`minimal` 與 `ultra` 推理強度。五個不跟隨 symlink 的檔案讀取器在 Windows 上不再直接失敗；inquiry branch ledger 在無法開啟目錄時會跳過目錄 fsync，所以在 Windows 上 rename 後立刻當機，可能遺失新的目錄項目（#1092）。Windows 路徑是盡力而為、不是原子操作，不會檢查路徑上的每一層目錄（信任哪些目錄見 CHANGELOG 條目），檢查到的 reparse point 一律拒絕（包含雲端同步的佔位檔），而且只在其他主機上以模擬方式測試，沒有在 Windows 上實際執行過。inquiry branch ledger alpha 仍拒絕在 Windows 上執行；參照中含冒號的 binding manifest 現在在任何平台上都無法通過驗證。Chicago、MLA、IEEE 與 Vancouver 格式的論文，`citation_compliance_agent` 在完整修正上線前回報問題、不自動修正，部分回報仍可能有誤（#1093）。`academic-paper` `full` 修稿循環的每種結束方式現在都有一個明確的下一步（#1087），修稿 token 檢查遇到很長的一串大寫字母或數字不再卡住（#1088），MLA 9th 轉換會保留條目已有的 DOI（#1095）。跨模型查核的文件、註解，以及查核模型提示中的 `NOT_FOUND` 定義，現在寫的是檢查實際顯示的結果（#1111、#1113、#1114、#1116）；審查範例也示範了 Coverage 與 Stakeholder Coverage 規則（#1085）。
 

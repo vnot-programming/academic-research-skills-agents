@@ -96,7 +96,7 @@ These reflect our policy intent. See the [CC BY-NC 4.0 license](https://creative
 If you use ARS in your research, please cite it:
 
 ```
-Laksana, F. F. (2026). Academic Research Skills for Agentic AI: research → write → review → revise → finalize (Version 3.25.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25231733
+Laksana, F. F. (2026). Academic Research Skills for Agentic AI: research → write → review → revise → finalize (Version 3.25.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25231733
 ```
 
 *Adapted and extended under CC BY-NC 4.0 from original upstream Academic Research Skills by Cheng-I Wu (https://doi.org/10.5281/zenodo.20696614).*

@@ -2,7 +2,7 @@
 
 **Academic Research Skills for Agentic AI: วิจัย → เขียนบทความ → ตรวจสอบโดยผู้ทรงคุณวุฒิ → แก้ไขปรับปรุง → จัดรูปแบบพร้อมส่งตีพิมพ์**
 
-[![Version](https://img.shields.io/badge/version-v3.25.0-blue)](https://github.com/vnot-programming/academic-research-skills-agents/releases/tag/v3.25.0)
+[![Version](https://img.shields.io/badge/version-v3.25.1-blue)](https://github.com/vnot-programming/academic-research-skills-agents/releases/tag/v3.25.1)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25231733-blue)](https://doi.org/10.5281/zenodo.25231733)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/support-Saweria-orange)](https://saweria.co/vnot01)
@@ -153,7 +153,7 @@ done
 ### Academic Paper Reviewer (v1.11.1)
 การประเมินบทความหลายมุมมองด้วย 7 เอเจนต์แบบอ้างอิงหลักฐานตามเกณฑ์ (6 โหมด: `full`, `re-review`, `quick`, `methodology-focus`, `guided`, `calibration`)
 
-### Academic Pipeline (v3.25.0)
+### Academic Pipeline (v3.25.1)
 ตัวประสานงาน 10 ขั้นตอน พร้อมด่านตรวจสอบความถูกต้องบังคับ (Stage 2.5 และ 4.5), *R&R Traceability Matrix* (Schema 11), *Compliance Agent* (PRISMA-trAIce + RAISE) และ *Collaboration Depth Observer*
 
 ### SR-Screener (v1.0.0)
@@ -184,6 +184,6 @@ Extended by vnot-programming (https://github.com/vnot-programming/academic-resea
 
 ดูประวัติการเปลี่ยนแปลงฉบับเต็มได้ที่ [CHANGELOG.md](CHANGELOG.md)
 
+- **v3.25.1 (2026-12-15):** อัปเดตข้อมูลอ้างอิง Zenodo และ GitHub (`CITATION.cff`, `POSITIONING.md`, ป้าย DOI `10.5281/zenodo.25231733` ใน README ทั้ง 9 ภาษา, ORCID `0000-0001-9168-8020`) และเพิ่มเวิร์กโฟลว์เผยแพร่ GitHub Release อัตโนมัติ (`.github/workflows/release.yml`)
 - **v3.25.0 (2026-12-15):** เปิดตัว 2 สกิลใหม่ (`academic-journal-finder` v1.0.0 และ `academic-integrity-checker` v1.0.0 — รวม 7 สกิล 43 โหมด), 2 Stdio MCP Server แบบไร้แพ็กเกจเสริม (`scripts/scopus_journal_finder_mcp.py`, `scripts/academic_integrity_checker_mcp.py`), ไคลเอนต์ Elsevier Scopus Search API (`scripts/scopus_client.py`), คู่มือภาษาอินโดนีเซียและภาษาไทย (`README.id-ID.md`, `README.th-TH.md`) และการแก้ไขตัวจัดรูปแบบ/รีโซลเวอร์จากต้นน้ำ
 - **v3.24.5 (2026-11-26):** เพิ่มการตรวจสอบการอ้างอิงซ้ำหลังการแก้ไข กฎ *exact-title* ระดับ Tier 0 การตรวจข้อสมมติฐานของข้อกล่าวอ้าง และการปรับปรุงตัวจัดรูปแบบ
-- **v3.24.4 (2026-11-19):** เพิ่มแนวทางตอบกลับคณะกรรมการจริยธรรมการวิจัย รายงานข้อค้นพบต่ำกว่าเกณฑ์ฉันทามติ (`CORROBORATED` / `SINGLE-REVIEWER`) และการอัปเดตตัวตรวจสอบข้ามโมเดล
